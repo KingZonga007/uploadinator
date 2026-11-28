@@ -1,0 +1,28 @@
+{
+  "request": {
+    "command": "check"
+  },
+  "ok": true,
+  "result": {
+    "drive": {
+      "ok": true,
+      "videos": [
+        "134W Better is one day.mp4"
+      ],
+      "posted_folder": true
+    },
+    "youtube": {
+      "ok": true,
+      "channel": [
+        "West Coast Revival"
+      ]
+    },
+    "meta": {
+      "ok": true,
+      "page": "West Coast Revival",
+      "instagram": "westcoastrevival"
+    }
+  },
+  "log": [],
+  "finished_at": "2026-11-28T22:32:12.524148+00:00"
+}

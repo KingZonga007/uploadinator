@@ -1,0 +1,26 @@
+{
+  "request": {
+    "command": "check"
+  },
+  "ok": true,
+  "result": {
+    "drive": {
+      "ok": true,
+      "videos": [],
+      "posted_folder": true
+    },
+    "youtube": {
+      "ok": true,
+      "channel": [
+        "West Coast Revival"
+      ]
+    },
+    "meta": {
+      "ok": true,
+      "page": "West Coast Revival",
+      "instagram": "westcoastrevival"
+    }
+  },
+  "log": [],
+  "finished_at": "2026-11-28T21:22:39.618323+00:00"
+}

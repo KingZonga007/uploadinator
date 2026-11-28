@@ -260,9 +260,13 @@ def cloud_tick():
     """Every 10 minutes: Meta scheduling and Instagram posts, devotional posts, comment replies, finish."""
     import os
     from uploadinator import cloud as C
-    if not C.settings().get("enabled") or not os.getenv("YOUTUBE_REFRESH_TOKEN"):
-        _out({"skipped": "cloud runs are off (cloud.json enabled is false, or secrets are missing)"})
+    if not C.settings().get("enabled"):
+        _out({"skipped": "cloud runs are off (cloud.json enabled is false)"})
         return
+    missing = [k for k in C.SECRETS if not os.getenv(k)]
+    if missing:
+        _out({"errors": [f"missing secrets: {', '.join(missing)}"]})
+        sys.exit(1)
     from uploadinator import comments as CM
     from uploadinator import devo_posts as D
     from uploadinator.devo_card import render
@@ -293,20 +297,22 @@ def cloud_request(path):
     import contextlib
     from pathlib import Path as P
     from uploadinator import cloud as C
-    req = json.loads(P(path).read_text())
     buf = io.StringIO()
-    ok = True
+    ok, req = True, None
     try:
+        req = json.loads(P(path).read_text())
         with contextlib.redirect_stdout(buf):
             cmd = req.get("command")
+            if cmd == "upload" and not C.settings().get("enabled"):
+                raise RuntimeError("cloud runs are off (cloud.json enabled is false)")
             if cmd == "upload":
                 drive = _env_drive()
                 if drive is None:
                     raise RuntimeError("Drive is not configured")
                 r = C.upload(date.fromisoformat(req["start"]), drive, _env_youtube(), S.fetch_episodes())
                 ok = not any(row["errors"] for row in r["log"] if row["file"] in r["new"])
-            elif cmd == "mark-related":
-                s = S.mark(C.STATE, req["file"], "related")
+            elif cmd in ("mark-related", "mark-meta"):
+                s = S.mark(C.STATE, req["file"], cmd.split("-")[1])
                 r = S.summary({s.file: s})[0]
             elif cmd == "status":
                 r = S.summary(S.load_log(C.STATE))
@@ -321,9 +327,10 @@ def cloud_request(path):
               "finished_at": datetime.now(timezone.utc).isoformat()}
     out = P("requests") / "results" / (P(path).stem + ".json")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=2))
+    text = C.redact(json.dumps(result, indent=2))
+    out.write_text(text)
     P(path).unlink()
-    click.echo(C.redact(json.dumps(result, indent=2)))
+    click.echo(text)
     if not ok:
         sys.exit(1)
 

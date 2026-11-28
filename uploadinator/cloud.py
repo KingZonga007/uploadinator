@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 import os
-import re
+import shutil
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Optional
@@ -26,6 +26,8 @@ TIMERS = "timers.json"
 DEVOS_EVERY = timedelta(hours=1)
 COMMENTS_EVERY = timedelta(hours=2)
 POSTED = "Posted"
+SECRETS = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "META_PAGE_ID",
+           "META_PAGE_TOKEN", "META_IG_USER_ID", "GOOGLE_SERVICE_ACCOUNT_JSON")
 
 
 def settings() -> dict:
@@ -34,11 +36,7 @@ def settings() -> dict:
     return json.loads(p.read_text()) if p.exists() else {}
 
 
-def redact(text: str) -> str:
-    """Public Actions logs: never print tokens, even inside error messages."""
-    text = re.sub(r"EAA[A-Za-z0-9]{20,}", "[token]", str(text))
-    text = re.sub(r"1//[A-Za-z0-9_\-]{20,}", "[token]", text)
-    return re.sub(r"ya29\.[A-Za-z0-9_\-.]{20,}", "[token]", text)
+redact = S.redact
 
 
 def log(msg: str) -> None:
@@ -98,7 +96,7 @@ class Drive:
             dl = MediaIoBaseDownload(fh, req, chunksize=16 * 1024 * 1024)
             done = False
             while not done:
-                _, done = dl.next_chunk()
+                _, done = dl.next_chunk(num_retries=5)
         return dest
 
     def move_to_posted(self, file_id: str) -> None:
@@ -150,7 +148,10 @@ def upload(start: date, drive: Drive, youtube, episodes: dict, now: Optional[dat
     for msg in skipped:
         log(f"Skipped: {msg}")
     path_for = downloader(drive, listing)
-    result = S.youtube_run(STATE, youtube, echo=log, path_for=path_for)
+    try:
+        result = S.youtube_run(STATE, youtube, echo=log, path_for=path_for)
+    finally:
+        shutil.rmtree(WORK, ignore_errors=True)  # runner disk is limited; big batches add up
     return {"new": [s.file for s in new], "skipped": skipped, "log": S.summary(result)}
 
 
@@ -175,8 +176,13 @@ def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_f
     if S.load_log(STATE) and drive is not None and meta_client is not None:
         try:
             listing = drive.videos()
-            S.meta_run(STATE, meta_client, now=now, echo=log, path_for=downloader(drive, listing))
+            before = {n: set(v.errors) for n, v in S.load_log(STATE).items()}
+            after = S.meta_run(STATE, meta_client, now=now, echo=log, path_for=downloader(drive, listing))
             report["meta"] = "ok"
+            for n, v in after.items():  # new problems fail the run once, so GitHub emails Ryan
+                for e in v.errors:
+                    if e not in before.get(n, set()):
+                        report["errors"].append(f"{n}: {redact(e)}")
         except Exception as e:  # noqa: BLE001
             report["errors"].append(f"meta: {redact(e)}")
 

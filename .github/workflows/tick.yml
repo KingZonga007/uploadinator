@@ -17,9 +17,11 @@ permissions:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      # The run may have queued behind another; always start from the newest state.
+      - run: git pull -q --rebase origin main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,6 +37,25 @@ jobs:
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: python -W ignore -m uploadinator cloud tick
+      # A request pushed while another run was busy can be dropped from the queue; pick it up here.
+      - name: Pending requests
+        if: always()
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          status=0
+          shopt -s nullglob
+          for f in requests/*.json; do
+            echo "== $f"
+            python -W ignore -m uploadinator cloud request "$f" || status=1
+          done
+          exit $status
       - name: Save state
         if: always()
         run: scripts/save-state.sh "tick"

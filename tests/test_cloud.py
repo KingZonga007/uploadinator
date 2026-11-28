@@ -34,7 +34,7 @@ class FakeInsert:
     def __init__(self, vid):
         self.vid = vid
 
-    def next_chunk(self):
+    def next_chunk(self, num_retries=0):
         return None, {"id": self.vid}
 
 
@@ -273,3 +273,121 @@ def test_tick_does_nothing_while_switched_off(tmp_path, monkeypatch):
     (tmp_path / "cloud.json").write_text(json.dumps({"enabled": False}))
     r = CliRunner().invoke(main, ["cloud", "tick"])
     assert r.exit_code == 0 and "skipped" in r.output
+
+
+# ---------- QA fixes (Nov 28): each test reproduces a finding before the fix ----------
+
+LEAK = "Max retries exceeded with url: /v23.0/123?fields=status_code&access_token=EAA" + "Z" * 40
+
+
+class FailingMeta(FakeMeta):
+    def fb_schedule(self, path, caption, title, when):
+        raise ConnectionError(LEAK)
+
+
+def test_redact_hides_any_access_token_query_value():
+    s = C.redact("url?fields=x&access_token=abc123secret&b=2")
+    assert "abc123secret" not in s and "access_token=[token]" in s
+
+
+def test_meta_errors_never_reach_committed_state_with_a_token():
+    now = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    _seed(now, timedelta(days=5))
+    _tick(FakeDrive({"134W Better is one day.mp4": b"v"}), FailingMeta(), now)
+    raw = (C.STATE / S.LOG_NAME).read_text()
+    assert "EAA" not in raw and "facebook:" in raw
+
+
+def test_repeated_failure_is_logged_once_and_reported_as_a_tick_error():
+    now = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    _seed(now, timedelta(days=5))
+    drive = FakeDrive({"134W Better is one day.mp4": b"v"})
+    r1, _ = _tick(drive, FailingMeta(), now)
+    r2, _ = _tick(drive, FailingMeta(), now + timedelta(minutes=10))
+    s = S.load_log(C.STATE)["134W Better is one day.mp4"]
+    assert len([e for e in s.errors if e.startswith("facebook:")]) == 1
+    assert any("134W" in e and "facebook" in e for e in r1["errors"])  # tick exits 1, GitHub emails
+    # success later clears the stale error
+    _tick(drive, FakeMeta(), now + timedelta(minutes=20))
+    s = S.load_log(C.STATE)["134W Better is one day.mp4"]
+    assert s.fb_post_id and not [e for e in s.errors if e.startswith("facebook:")]
+
+
+def test_youtube_upload_retries_transient_chunk_errors(monkeypatch):
+    seen = {}
+    orig = FakeInsert.next_chunk
+
+    def next_chunk(self, num_retries=0):
+        seen["retries"] = num_retries
+        return orig(self, num_retries)
+    monkeypatch.setattr(FakeInsert, "next_chunk", next_chunk)
+    _upload(FakeDrive({"134W Better is one day.mp4": b"v"}))
+    assert seen["retries"] >= 3
+
+
+def test_upload_cleans_downloaded_files():
+    _upload(FakeDrive({"134W Better is one day.mp4": b"v"}))
+    assert not any(C.WORK.glob("*.mp4")) if C.WORK.exists() else True
+
+
+def _cli(tmp_path, monkeypatch, enabled=True):
+    from click.testing import CliRunner
+    from uploadinator.cli import main
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(C, "STATE", tmp_path / "state")
+    (tmp_path / "state").mkdir(exist_ok=True)
+    (tmp_path / "cloud.json").write_text(json.dumps({"enabled": enabled}))
+    (tmp_path / "requests").mkdir(exist_ok=True)
+    return CliRunner(), main
+
+
+def test_malformed_request_still_writes_a_result_and_clears(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch)
+    bad = tmp_path / "requests" / "broken.json"
+    bad.write_text("{not json")
+    r = runner.invoke(main, ["cloud", "request", str(bad)])
+    assert r.exit_code == 1 and not bad.exists()
+    assert not json.loads((tmp_path / "requests" / "results" / "broken.json").read_text())["ok"]
+
+
+def test_request_mark_meta_lets_a_missed_post_finish(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch)
+    now = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    _seed(now, timedelta(days=3))
+    req = tmp_path / "requests" / "m.json"
+    req.write_text(json.dumps({"command": "mark-meta", "file": "134W Better is one day.mp4"}))
+    r = runner.invoke(main, ["cloud", "request", str(req)])
+    assert r.exit_code == 0, r.output
+    assert S.load_log(C.STATE)["134W Better is one day.mp4"].meta_done
+
+
+def test_upload_request_refused_while_switched_off(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch, enabled=False)
+    req = tmp_path / "requests" / "u.json"
+    req.write_text(json.dumps({"command": "upload", "start": "2030-01-07"}))
+    r = runner.invoke(main, ["cloud", "request", str(req)])
+    assert r.exit_code == 1
+    res = json.loads((tmp_path / "requests" / "results" / "u.json").read_text())
+    assert "off" in res["result"]["error"]
+
+
+def test_request_result_file_is_redacted(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch)
+    now = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    _seed(now, timedelta(days=3))
+    log = S.load_log(C.STATE)
+    log["134W Better is one day.mp4"].errors.append("facebook: access_token=EAA" + "Q" * 40)
+    p = C.STATE / S.LOG_NAME
+    p.write_text(json.dumps({k: S.asdict(v) for k, v in log.items()}))  # bypass save_log on purpose
+    req = tmp_path / "requests" / "s.json"
+    req.write_text(json.dumps({"command": "status"}))
+    runner.invoke(main, ["cloud", "request", str(req)])
+    assert "EAA" not in (tmp_path / "requests" / "results" / "s.json").read_text()
+
+
+def test_tick_fails_loudly_when_enabled_but_secrets_missing(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch)
+    for k in ("YOUTUBE_REFRESH_TOKEN", "META_PAGE_TOKEN", "GOOGLE_SERVICE_ACCOUNT_JSON"):
+        monkeypatch.delenv(k, raising=False)
+    r = runner.invoke(main, ["cloud", "tick"])
+    assert r.exit_code == 1 and "YOUTUBE_REFRESH_TOKEN" in r.output

@@ -139,7 +139,24 @@ def load_log(folder: Path) -> dict[str, Short]:
     return {k: Short(**v) for k, v in raw.items()}
 
 
+def redact(text) -> str:
+    """state/ is committed to a public repo: never store or print tokens, even inside error text."""
+    text = re.sub(r"(access_token=)[^&\s'\"]+", r"\1[token]", str(text))
+    text = re.sub(r"EAA[A-Za-z0-9]{20,}", "[token]", text)
+    text = re.sub(r"1//[A-Za-z0-9_\-]{20,}", "[token]", text)
+    return re.sub(r"ya29\.[A-Za-z0-9_\-.]{20,}", "[token]", text)
+
+
+def _set_error(s: "Short", prefix: str, msg: Optional[str]) -> None:
+    """Keep one current error per step: replace the old one, or clear it on success."""
+    s.errors = [e for e in s.errors if not e.startswith(prefix + ":")]
+    if msg:
+        s.errors.append(f"{prefix}: {msg}")
+
+
 def save_log(folder: Path, log: dict[str, Short]) -> None:
+    for v in log.values():
+        v.errors = [redact(e) for e in v.errors]
     p = log_path(folder)
     tmp = p.with_suffix(".tmp")
     tmp.write_text(json.dumps({k: asdict(v) for k, v in log.items()}, indent=2))
@@ -270,7 +287,7 @@ def youtube_run(folder: Path, service, media_factory=None, echo=print,
                     media_body=media_factory(path_for(name)), notifySubscribers=True)
                 resp = None
                 while resp is None:
-                    _, resp = req.next_chunk()
+                    _, resp = req.next_chunk(num_retries=5)
                 s.youtube_video_id = resp["id"]
                 save_log(folder, log)
             if s.youtube_video_id and not s.playlist_done:
@@ -283,7 +300,7 @@ def youtube_run(folder: Path, service, media_factory=None, echo=print,
         except Exception as e:  # keep going; the log shows what failed
             s.errors.append(f"youtube: {e}")
             save_log(folder, log)
-            echo(f"  FAILED {name}: {e}")
+            echo(f"  FAILED {name}: {redact(e)}")
     return log
 
 
@@ -389,9 +406,10 @@ def meta_run(folder: Path, client, now: Optional[datetime] = None, echo=print,
                 try:
                     echo(f"Facebook schedule: {name}")
                     s.fb_post_id = client.fb_schedule(path_for(name), s.meta_caption, s.title, when)
+                    _set_error(s, "facebook", None)
                 except Exception as e:
-                    s.errors.append(f"facebook: {e}")
-                    echo(f"  FAILED {name}: {e}")
+                    _set_error(s, "facebook", e)
+                    echo(f"  FAILED {name}: {redact(e)}")
             save_log(folder, log)
         if not s.ig_post_id and not s.ig_missed:
             if now - when > IG_GIVE_UP:
@@ -401,9 +419,10 @@ def meta_run(folder: Path, client, now: Optional[datetime] = None, echo=print,
                 try:
                     echo(f"Instagram publish: {name}")
                     s.ig_post_id = client.ig_publish(path_for(name), s.meta_caption, when)
+                    _set_error(s, "instagram", None)
                 except Exception as e:
-                    s.errors.append(f"instagram: {e}")
-                    echo(f"  FAILED {name}: {e}")
+                    _set_error(s, "instagram", e)
+                    echo(f"  FAILED {name}: {redact(e)}")
             save_log(folder, log)
         if s.fb_post_id and s.ig_post_id:
             s.meta_done = True

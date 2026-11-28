@@ -1,0 +1,291 @@
+"""`uploadinator shorts ...` commands. Output is JSON so Claude can read it."""
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import click
+
+from uploadinator import shorts as S
+
+DEFAULT_FOLDER = "/Volumes/MUSIC/Shorts"
+YT_SCOPES = ["https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/youtube.force-ssl"]
+
+
+def _out(obj) -> None:
+    click.echo(json.dumps(obj, indent=2))
+
+
+def _youtube_service(env_path):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from uploadinator.config import load_config
+
+    cfg = load_config(env_path).youtube
+    if cfg is None:
+        sys.exit("YouTube credentials missing in .env. Run: uploadinator shorts auth")
+    creds = Credentials(
+        token=None, refresh_token=cfg.refresh_token, client_id=cfg.client_id,
+        client_secret=cfg.client_secret, token_uri="https://oauth2.googleapis.com/token")
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+@click.group()
+def shorts() -> None:
+    """Daily Shorts to YouTube, Facebook and Instagram."""
+
+
+@shorts.command()
+@click.option("--client-secret", default="client_secret.json", show_default=True)
+@click.option("--env", "env_path", default=".env", show_default=True)
+def auth(client_secret, env_path):
+    """One-time Google sign-in with full YouTube access. Pick the WCR channel."""
+    from dotenv import set_key
+    from google_auth_oauthlib.flow import InstalledAppFlow
+
+    flow = InstalledAppFlow.from_client_secrets_file(client_secret, YT_SCOPES)
+    creds = flow.run_local_server(port=0, prompt="consent")
+    set_key(env_path, "YOUTUBE_REFRESH_TOKEN", creds.refresh_token)
+    data = json.load(open(client_secret))
+    inner = data.get("installed") or data.get("web")
+    set_key(env_path, "YOUTUBE_CLIENT_ID", inner["client_id"])
+    set_key(env_path, "YOUTUBE_CLIENT_SECRET", inner["client_secret"])
+    ch = _youtube_service(env_path).channels().list(part="snippet", mine=True).execute()
+    _out({"authorized_channel": [c["snippet"]["title"] for c in ch.get("items", [])]})
+
+
+@shorts.command()
+@click.option("--folder", default=DEFAULT_FOLDER, show_default=True)
+@click.option("--start", required=True, help="Day 1, YYYY-MM-DD")
+def plan(folder, start):
+    """Add new files in FOLDER to the upload log, one per day from START."""
+    new, skipped = S.plan(Path(folder), date.fromisoformat(start), S.fetch_episodes())
+    _out({"new": [S.summary({s.file: s})[0] for s in new], "skipped": skipped})
+
+
+@shorts.command()
+@click.option("--folder", default=DEFAULT_FOLDER, show_default=True)
+@click.option("--env", "env_path", default=".env", show_default=True)
+def youtube(folder, env_path):
+    """Upload, schedule and playlist every logged Short not yet on YouTube."""
+    log = S.youtube_run(Path(folder), _youtube_service(env_path), echo=lambda m: click.echo(m, err=True))
+    _out(S.summary(log))
+
+
+@shorts.command()
+@click.option("--folder", default=DEFAULT_FOLDER, show_default=True)
+@click.option("--file", "file_name", required=True)
+@click.option("--step", type=click.Choice(["related", "meta"]), required=True)
+def mark(folder, file_name, step):
+    """Record that the Related video or the Meta post is done for FILE."""
+    s = S.mark(Path(folder), file_name, step)
+    _out(S.summary({s.file: s})[0])
+
+
+@shorts.command()
+@click.option("--folder", default=DEFAULT_FOLDER, show_default=True)
+def status(folder):
+    """Show the upload log."""
+    _out(S.summary(S.load_log(Path(folder))))
+
+
+@shorts.command()
+@click.option("--folder", default=DEFAULT_FOLDER, show_default=True)
+def finish(folder):
+    """Move fully posted files into Posted."""
+    _out({"moved": S.finish(Path(folder))})
+
+
+GRAPH = S.GRAPH
+WCR_PAGE_ID = "100588697998261"
+
+
+def clean_token(raw: str) -> str:
+    """Strip whitespace and collapse a token pasted several times into one."""
+    t = "".join(raw.split())
+    for n in range(2, 6):
+        if len(t) % n == 0 and t == t[: len(t) // n] * n:
+            return t[: len(t) // n]
+    return t
+
+
+def redact(text: str, token: str) -> str:
+    import re
+    if len(token) > 20:
+        text = text.replace(token, "[token]")
+    return re.sub(r"EAA[A-Za-z0-9]{20,}", "[token]", text)
+
+
+@shorts.command("meta-setup")
+@click.option("--env", "env_path", default=".env", show_default=True)
+def meta_setup(env_path):
+    """Paste a Graph API Explorer user token (hidden). Saves a never-expiring Page token."""
+    import requests
+    from dotenv import set_key
+
+    raw = click.prompt("Paste the token ONCE, then press Return (it stays hidden)", hide_input=True)
+    user_token = clean_token(raw)
+    pages = requests.get(f"{GRAPH}/me/accounts", timeout=30, params={
+        "access_token": user_token,
+        "fields": "id,name,access_token,instagram_business_account{id,username}"}).json()
+    if "error" in pages:
+        sys.exit(f"Meta error: {redact(pages['error'].get('message', ''), user_token)}")
+    data = pages.get("data", [])
+    page = next((p for p in data if "west coast revival" in p["name"].lower()), None)
+    if not page:
+        # Business-portfolio Pages can be missing from /me/accounts; ask for the Page directly.
+        page = requests.get(f"{GRAPH}/{WCR_PAGE_ID}", timeout=30, params={
+            "access_token": user_token,
+            "fields": "id,name,access_token,instagram_business_account{id,username}"}).json()
+        if "error" in page or not page.get("access_token"):
+            err = redact(str(page.get("error", {}).get("message", "no page token returned")), user_token)
+            sys.exit(f"Could not get the West Coast Revival page token: {err}")
+    ig = page.get("instagram_business_account") or {}
+    set_key(env_path, "META_PAGE_ID", page["id"])
+    set_key(env_path, "META_PAGE_TOKEN", page["access_token"])
+    set_key(env_path, "META_IG_USER_ID", ig.get("id", ""))
+    dbg = requests.get(f"{GRAPH}/debug_token", timeout=30, params={
+        "input_token": page["access_token"], "access_token": page["access_token"]}).json().get("data", {})
+    _out({"page": page["name"], "instagram": ig.get("username"),
+          "token_expires": dbg.get("expires_at", "unknown") or "never",
+          "scopes": dbg.get("scopes")})
+
+
+def _meta_client(env_path):
+    import os
+    from dotenv import load_dotenv
+    load_dotenv(env_path)
+    need = ("META_PAGE_ID", "META_PAGE_TOKEN", "META_IG_USER_ID")
+    if not all(os.getenv(k) for k in need):
+        sys.exit("Meta not set up. Run: uploadinator shorts meta-setup")
+    return S.MetaClient(os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"], os.environ["META_IG_USER_ID"])
+
+
+@shorts.command()
+@click.option("--folder", default=DEFAULT_FOLDER, show_default=True)
+@click.option("--env", "env_path", default=".env", show_default=True)
+def meta(folder, env_path):
+    """Schedule Facebook reels and publish Instagram reels that are due."""
+    log = S.meta_run(Path(folder), _meta_client(env_path), echo=lambda m: click.echo(m, err=True))
+    _out(S.summary(log))
+
+
+@shorts.command()
+@click.option("--env", "env_path", default=".env", show_default=True)
+@click.option("--dry-run", is_flag=True, help="Show replies without posting")
+def comments(env_path, dry_run):
+    """Auto-reply to new YouTube comments from comment_matrix.json."""
+    from uploadinator import comments as C
+    folder = Path(env_path).resolve().parent
+    st = C.run(folder, _youtube_service(env_path), C.load_matrix(folder / C.MATRIX_NAME),
+               dry_run=dry_run, echo=lambda m: click.echo(m, err=True))
+    _out({"to_heart": len(st["to_heart"]), "flagged": len(st["flagged"]), "last_run": st["last_run"]})
+
+
+@shorts.command()
+@click.option("--env", "env_path", default=".env", show_default=True)
+def devos(env_path):
+    """Schedule Morning Devotional written posts on Facebook (Mon/Fri 11am AZ)."""
+    from uploadinator import devo_posts as D
+    from uploadinator.devo_card import render
+    client = _meta_client(env_path)
+    folder = Path(env_path).resolve().parent
+    st = D.run(folder, client.fb_photo_post, render, echo=lambda m: click.echo(m, err=True))
+    _out({"scheduled_total": len(st["posts"]), "start": st["start"]})
+
+
+@shorts.command("devos-reset")
+@click.option("--env", "env_path", default=".env", show_default=True)
+def devos_reset(env_path):
+    """Delete future scheduled devotional posts, then schedule them again with current cards."""
+    from uploadinator import devo_posts as D
+    from uploadinator.devo_card import render
+    client = _meta_client(env_path)
+    folder = Path(env_path).resolve().parent
+    removed = D.reset_future(folder, client.delete_post, echo=lambda m: click.echo(m, err=True))
+    st = D.run(folder, client.fb_photo_post, render, echo=lambda m: click.echo(m, err=True))
+    _out({"removed": removed, "scheduled_total": len(st["posts"])})
+
+
+# ---------- cloud (GitHub Actions) ----------
+
+def _env_youtube():
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    import os
+    creds = Credentials(token=None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
+                        client_id=os.environ["YOUTUBE_CLIENT_ID"], client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
+                        token_uri="https://oauth2.googleapis.com/token")
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def _env_meta():
+    import os
+    need = ("META_PAGE_ID", "META_PAGE_TOKEN", "META_IG_USER_ID")
+    if not all(os.getenv(k) for k in need):
+        return None
+    return S.MetaClient(os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"], os.environ["META_IG_USER_ID"])
+
+
+def _env_drive():
+    import os
+    from uploadinator.cloud import Drive
+    if not os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or not os.getenv("DRIVE_SHORTS_FOLDER_ID"):
+        return None
+    return Drive(os.environ["DRIVE_SHORTS_FOLDER_ID"])
+
+
+@click.group()
+def cloud() -> None:
+    """Shorts, comments and devotional posts, run from GitHub Actions (state in state/)."""
+
+
+@cloud.command("upload")
+@click.option("--start", required=True, help="Day 1, YYYY-MM-DD")
+def cloud_upload(start):
+    """Plan new files in the Drive folder (one per day from START) and upload them to YouTube."""
+    from uploadinator import cloud as C
+    drive = _env_drive()
+    if drive is None:
+        sys.exit("Drive is not configured (GOOGLE_SERVICE_ACCOUNT_JSON, DRIVE_SHORTS_FOLDER_ID)")
+    r = C.upload(date.fromisoformat(start), drive, _env_youtube(), S.fetch_episodes())
+    _out(r)
+    if any(row["errors"] for row in r["log"] if row["file"] in r["new"]):
+        sys.exit(1)
+
+
+@cloud.command("tick")
+def cloud_tick():
+    """Every 10 minutes: Meta scheduling and Instagram posts, devotional posts, comment replies, finish."""
+    import os
+    from uploadinator import cloud as C
+    if os.getenv("CLOUD_ENABLED") != "1" or not os.getenv("YOUTUBE_REFRESH_TOKEN"):
+        _out({"skipped": "cloud runs are off (repo variable CLOUD_ENABLED is not 1, or secrets are missing)"})
+        return
+    from uploadinator import comments as CM
+    from uploadinator import devo_posts as D
+    from uploadinator.devo_card import render
+    meta = _env_meta()
+    devos_fn = lambda: D.run(C.STATE, meta.fb_photo_post, render, echo=C.log)  # noqa: E731
+    comments_fn = lambda yt: CM.run(C.STATE, yt, CM.load_matrix(C.STATE / CM.MATRIX_NAME), echo=C.log)  # noqa: E731
+    r = C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn)
+    _out(r)
+    if r["errors"]:
+        sys.exit(1)
+
+
+@cloud.command("mark")
+@click.option("--file", "file_name", required=True)
+@click.option("--step", type=click.Choice(["related", "meta"]), required=True)
+def cloud_mark(file_name, step):
+    """Record that the Related video (set in YouTube Studio) is done for FILE."""
+    from uploadinator import cloud as C
+    s = S.mark(C.STATE, file_name, step)
+    _out(S.summary({s.file: s})[0])
+
+
+@cloud.command("status")
+def cloud_status():
+    """Show the upload log."""
+    from uploadinator import cloud as C
+    _out(S.summary(S.load_log(C.STATE)))

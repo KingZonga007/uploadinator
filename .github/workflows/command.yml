@@ -1,0 +1,55 @@
+name: command
+
+# Run by Claude when Ryan says "upload", or after the Related video is set in YouTube Studio.
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: upload | mark-related | status
+        required: true
+        type: choice
+        options: [upload, mark-related, status]
+      start:
+        description: "upload: first day, YYYY-MM-DD (Arizona)"
+        required: false
+      file:
+        description: "mark-related: the Short's file name"
+        required: false
+
+concurrency:
+  group: state
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  command:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -q -e .
+      - name: Run
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_SHORTS_FOLDER_ID: ${{ vars.DRIVE_SHORTS_FOLDER_ID }}
+          CMD: ${{ inputs.command }}
+          START: ${{ inputs.start }}
+          FILE: ${{ inputs.file }}
+        run: |
+          case "$CMD" in
+            upload) python -W ignore -m uploadinator cloud upload --start "$START" ;;
+            mark-related) python -W ignore -m uploadinator cloud mark --file "$FILE" --step related ;;
+            status) python -W ignore -m uploadinator cloud status ;;
+          esac
+      - name: Save state
+        if: always()
+        run: scripts/save-state.sh "${{ inputs.command }}"

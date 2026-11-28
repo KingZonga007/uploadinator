@@ -1,0 +1,201 @@
+"""Cloud runner: the same Shorts, comment and devotional jobs that ran on Ryan's Mac, run by
+GitHub Actions. Videos come from the "WCR Shorts" Google Drive folder; progress lives in state/
+in this repo (committed by the workflow after each run).
+
+  cloud upload --start YYYY-MM-DD   plan new Drive files (one per day from START), upload to YouTube
+  cloud tick                        every 10 minutes: Facebook scheduling, Instagram posts that are
+                                    due, devotional posts (hourly), comment replies (every 2 hours),
+                                    and moving finished files to Drive's Posted folder
+  cloud mark --file F --step related
+  cloud status
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Callable, Optional
+
+from uploadinator import shorts as S
+
+STATE = Path(os.environ.get("UPLOADINATOR_STATE", "state"))
+WORK = Path(os.environ.get("UPLOADINATOR_WORK", ".work"))
+TIMERS = "timers.json"
+DEVOS_EVERY = timedelta(hours=1)
+COMMENTS_EVERY = timedelta(hours=2)
+POSTED = "Posted"
+
+
+def redact(text: str) -> str:
+    """Public Actions logs: never print tokens, even inside error messages."""
+    text = re.sub(r"EAA[A-Za-z0-9]{20,}", "[token]", str(text))
+    text = re.sub(r"1//[A-Za-z0-9_\-]{20,}", "[token]", text)
+    return re.sub(r"ya29\.[A-Za-z0-9_\-.]{20,}", "[token]", text)
+
+
+def log(msg: str) -> None:
+    print(redact(msg), flush=True)
+
+
+# ---------- Google Drive (service account; the WCR Shorts folder is shared with it) ----------
+
+class Drive:
+    def __init__(self, folder_id: str, service=None):
+        self.folder_id = folder_id
+        if service is None:
+            from google.oauth2 import service_account
+            from googleapiclient.discovery import build
+            info = json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"])
+            creds = service_account.Credentials.from_service_account_info(
+                info, scopes=["https://www.googleapis.com/auth/drive"])
+            service = build("drive", "v3", credentials=creds, cache_discovery=False)
+        self.svc = service
+        self._posted_id: Optional[str] = None
+
+    def _list(self, q: str) -> list[dict]:
+        out, token = [], None
+        while True:
+            r = self.svc.files().list(q=q, fields="nextPageToken, files(id, name, size, mimeType)",
+                                      pageSize=200, pageToken=token, supportsAllDrives=True,
+                                      includeItemsFromAllDrives=True).execute()
+            out.extend(r.get("files", []))
+            token = r.get("nextPageToken")
+            if not token:
+                return out
+
+    def videos(self) -> dict[str, str]:
+        """{file name: file id} for videos directly in the folder (not in Posted)."""
+        files = self._list(f"'{self.folder_id}' in parents and trashed = false "
+                           "and mimeType != 'application/vnd.google-apps.folder'")
+        return {f["name"]: f["id"] for f in files if Path(f["name"]).suffix.lower() in S.VIDEO_EXT}
+
+    def posted_id(self) -> str:
+        if self._posted_id:
+            return self._posted_id
+        found = self._list(f"'{self.folder_id}' in parents and trashed = false and name = '{POSTED}' "
+                           "and mimeType = 'application/vnd.google-apps.folder'")
+        if found:
+            self._posted_id = found[0]["id"]
+        else:
+            self._posted_id = self.svc.files().create(body={
+                "name": POSTED, "mimeType": "application/vnd.google-apps.folder",
+                "parents": [self.folder_id]}, fields="id", supportsAllDrives=True).execute()["id"]
+        return self._posted_id
+
+    def download(self, file_id: str, dest: Path) -> Path:
+        from googleapiclient.http import MediaIoBaseDownload
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        req = self.svc.files().get_media(fileId=file_id, supportsAllDrives=True)
+        with open(dest, "wb") as fh:
+            dl = MediaIoBaseDownload(fh, req, chunksize=16 * 1024 * 1024)
+            done = False
+            while not done:
+                _, done = dl.next_chunk()
+        return dest
+
+    def move_to_posted(self, file_id: str) -> None:
+        self.svc.files().update(fileId=file_id, addParents=self.posted_id(), removeParents=self.folder_id,
+                                fields="id", supportsAllDrives=True).execute()
+
+
+def downloader(drive: Drive, listing: dict[str, str], work: Optional[Path] = None) -> Callable[[str], str]:
+    """path_for(name): download the Drive file once per run, return its local path."""
+    work = Path(work or WORK)
+
+    def path_for(name: str) -> str:
+        if name not in listing:
+            raise FileNotFoundError(f"'{name}' is not in the WCR Shorts Drive folder")
+        dest = work / name
+        if not dest.exists():
+            log(f"Downloading from Drive: {name}")
+            drive.download(listing[name], dest)
+        return str(dest)
+    return path_for
+
+
+# ---------- timers (hourly / two-hourly jobs inside the 10-minute tick) ----------
+
+def _timers() -> dict:
+    p = STATE / TIMERS
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def due(name: str, every: timedelta, now: datetime) -> bool:
+    last = _timers().get(name)
+    return last is None or now - datetime.fromisoformat(last) >= every
+
+
+def stamp(name: str, now: datetime) -> None:
+    t = _timers()
+    t[name] = now.isoformat()
+    (STATE / TIMERS).write_text(json.dumps(t, indent=2))
+
+
+# ---------- jobs ----------
+
+def upload(start: date, drive: Drive, youtube, episodes: dict, now: Optional[datetime] = None) -> dict:
+    """Ryan's "upload": plan every new Drive file from START, then upload and schedule on YouTube."""
+    listing = drive.videos()
+    new, skipped = S.plan(STATE, start, episodes, now=now, names=list(listing))
+    for s in new:
+        log(f"Planned {s.file}: {s.day} (YouTube {s.youtube_at[11:16]}, Facebook/Instagram {s.meta_at[11:16]} AZ)")
+    for msg in skipped:
+        log(f"Skipped: {msg}")
+    path_for = downloader(drive, listing)
+    result = S.youtube_run(STATE, youtube, echo=log, path_for=path_for)
+    return {"new": [s.file for s in new], "skipped": skipped, "log": S.summary(result)}
+
+
+def finish(drive: Drive) -> list[str]:
+    """Move files whose YouTube, Related video, Facebook and Instagram steps are all done into Posted."""
+    listing = drive.videos()
+    moved = []
+    for name, s in S.load_log(STATE).items():
+        if s.done() and name in listing:
+            drive.move_to_posted(listing[name])
+            moved.append(name)
+            log(f"Moved to Posted: {name}")
+    return moved
+
+
+def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_fn: Callable,
+         comments_fn: Callable, now: Optional[datetime] = None) -> dict:
+    """One scheduled pass. Each part runs independently so one failure doesn't block the rest."""
+    now = now or datetime.now(timezone.utc)
+    report = {"meta": None, "devos": None, "comments": None, "finished": [], "errors": []}
+
+    if S.load_log(STATE) and drive is not None and meta_client is not None:
+        try:
+            listing = drive.videos()
+            S.meta_run(STATE, meta_client, now=now, echo=log, path_for=downloader(drive, listing))
+            report["meta"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            report["errors"].append(f"meta: {redact(e)}")
+
+    if meta_client is not None and due("devos", DEVOS_EVERY, now):
+        try:
+            devos_fn()
+            stamp("devos", now)
+            report["devos"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            report["errors"].append(f"devos: {redact(e)}")
+
+    if due("comments", COMMENTS_EVERY, now):
+        try:
+            comments_fn(youtube_factory())
+            stamp("comments", now)
+            report["comments"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            report["errors"].append(f"comments: {redact(e)}")
+
+    if drive is not None:
+        try:
+            report["finished"] = finish(drive)
+        except Exception as e:  # noqa: BLE001
+            report["errors"].append(f"finish: {redact(e)}")
+
+    for e in report["errors"]:
+        log(f"ERROR {e}")
+    return report

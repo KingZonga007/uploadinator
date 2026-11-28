@@ -1,0 +1,73 @@
+{
+  "rules": [
+    {
+      "name": "agreement",
+      "match": [
+        "so true",
+        "true",
+        "truth",
+        "yes",
+        "yesss",
+        "exactly",
+        "agree",
+        "preach",
+        "this is it"
+      ],
+      "replies": [
+        "Yes!",
+        "Amen!"
+      ]
+    },
+    {
+      "name": "praise",
+      "match": [
+        "amen",
+        "hallelujah",
+        "praise",
+        "glory",
+        "jesus",
+        "god",
+        "lord",
+        "christ",
+        "worship",
+        "holy",
+        "blessed",
+        "bless",
+        "savior",
+        "king"
+      ],
+      "replies": [
+        "Praise God!",
+        "Amen!"
+      ]
+    },
+    {
+      "name": "thanks",
+      "match": [
+        "thank",
+        "thanks",
+        "love",
+        "beautiful",
+        "awesome",
+        "amazing",
+        "great",
+        "good",
+        "wonderful",
+        "powerful",
+        "needed",
+        "fire",
+        "anointed"
+      ],
+      "replies": [
+        "Thank you!",
+        "Thanks!"
+      ]
+    }
+  ],
+  "default": [
+    "Amen!",
+    "Thank you!",
+    "Praise God!"
+  ],
+  "suffix": " Find all our streaming music and new releases at https://linktr.ee/westcoastrevival"
+}

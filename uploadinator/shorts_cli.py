@@ -255,25 +255,28 @@ def cloud_upload(start):
         sys.exit(1)
 
 
-@cloud.command("tick")
-def cloud_tick():
-    """Every 10 minutes: Meta scheduling and Instagram posts, devotional posts, comment replies, finish."""
+def _run_tick() -> dict:
+    """One tick pass. Returns the report; report["errors"] non-empty means the run failed."""
     import os
     from uploadinator import cloud as C
     if not C.settings().get("enabled"):
-        _out({"skipped": "cloud runs are off (cloud.json enabled is false)"})
-        return
+        return {"skipped": "cloud runs are off (cloud.json enabled is false)", "errors": []}
     missing = [k for k in C.SECRETS if not os.getenv(k)]
     if missing:
-        _out({"errors": [f"missing secrets: {', '.join(missing)}"]})
-        sys.exit(1)
+        return {"errors": [f"missing secrets: {', '.join(missing)}"]}
     from uploadinator import comments as CM
     from uploadinator import devo_posts as D
     from uploadinator.devo_card import render
     meta = _env_meta()
     devos_fn = lambda: D.run(C.STATE, meta.fb_photo_post, render, echo=C.log)  # noqa: E731
     comments_fn = lambda yt: CM.run(C.STATE, yt, CM.load_matrix(C.STATE / CM.MATRIX_NAME), echo=C.log)  # noqa: E731
-    r = C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn)
+    return C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn)
+
+
+@cloud.command("tick")
+def cloud_tick():
+    """Every 10 minutes: Meta scheduling and Instagram posts, devotional posts, comment replies, finish."""
+    r = _run_tick()
     _out(r)
     if r["errors"]:
         sys.exit(1)
@@ -314,6 +317,9 @@ def cloud_request(path):
             elif cmd in ("mark-related", "mark-meta"):
                 s = S.mark(C.STATE, req["file"], cmd.split("-")[1])
                 r = S.summary({s.file: s})[0]
+            elif cmd == "tick":
+                r = _run_tick()
+                ok = not r["errors"]
             elif cmd == "status":
                 r = S.summary(S.load_log(C.STATE))
             elif cmd == "check":

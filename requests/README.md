@@ -9,6 +9,7 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
   `{"command": "mark-related", "file": "135E God is good.mp4"}`
 - Mark Facebook/Instagram done by hand (a missed post Ryan handled himself), so the file can move
   to Posted: `{"command": "mark-meta", "file": "135E God is good.mp4"}`
+- Run one tick now (same as the 10-minute schedule): `{"command": "tick"}`
 - Show the upload log: `{"command": "status"}`
 - Read-only check that Drive, YouTube and Meta keys work: `{"command": "check"}`
 

@@ -391,3 +391,15 @@ def test_tick_fails_loudly_when_enabled_but_secrets_missing(tmp_path, monkeypatc
         monkeypatch.delenv(k, raising=False)
     r = runner.invoke(main, ["cloud", "tick"])
     assert r.exit_code == 1 and "YOUTUBE_REFRESH_TOKEN" in r.output
+
+
+def test_tick_request_runs_a_tick_and_records_the_report(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch)
+    for k in C.SECRETS:
+        monkeypatch.delenv(k, raising=False)
+    req = tmp_path / "requests" / "t.json"
+    req.write_text(json.dumps({"command": "tick"}))
+    r = runner.invoke(main, ["cloud", "request", str(req)])
+    assert r.exit_code == 1
+    res = json.loads((tmp_path / "requests" / "results" / "t.json").read_text())
+    assert "missing secrets" in json.dumps(res["result"])

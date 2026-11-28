@@ -10,6 +10,8 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
 - Mark Facebook/Instagram done by hand (a missed post Ryan handled himself), so the file can move
   to Posted: `{"command": "mark-meta", "file": "135E God is good.mp4"}`
 - Run one tick now (same as the 10-minute schedule): `{"command": "tick"}`
+- English captions of a WCR video, as text plus timed lines (for devotional drafts):
+  `{"command": "transcript", "video": "ylAVsIq0ZT4"}`
 - Show the upload log: `{"command": "status"}`
 - Read-only check that Drive, YouTube and Meta keys work: `{"command": "check"}`
 

@@ -403,3 +403,59 @@ def test_tick_request_runs_a_tick_and_records_the_report(tmp_path, monkeypatch):
     assert r.exit_code == 1
     res = json.loads((tmp_path / "requests" / "results" / "t.json").read_text())
     assert "missing secrets" in json.dumps(res["result"])
+
+
+# ---------- transcripts from YouTube captions (devotional drafts without the browser) ----------
+
+class FakeCaptions:
+    def __init__(self, tracks, body):
+        self.tracks, self.body, self.downloaded = tracks, body, []
+
+    def list(self, part, videoId):
+        outer = self
+
+        class R:
+            def execute(self_inner):
+                return {"items": outer.tracks}
+        return R()
+
+    def download(self, id, tfmt):
+        self.downloaded.append((id, tfmt))
+        outer = self
+
+        class R:
+            def execute(self_inner):
+                return outer.body
+        return R()
+
+
+class CaptionYouTube:
+    def __init__(self, caps):
+        self.caps = caps
+
+    def captions(self):
+        return self.caps
+
+
+SRT = (b"1\n00:00:01,000 --> 00:00:04,000\nGood morning, welcome\n\n"
+       b"2\n00:00:04,500 --> 00:00:07,000\nto the morning devotional.\n\n"
+       b"3\n00:01:05,000 --> 00:01:08,000\nLet's sing.\n")
+
+
+def test_transcript_prefers_a_manual_english_track_and_returns_timed_text():
+    caps = FakeCaptions([
+        {"id": "asr1", "snippet": {"language": "en", "trackKind": "asr"}},
+        {"id": "man1", "snippet": {"language": "en", "trackKind": "standard"}},
+    ], SRT)
+    r = C.transcript(CaptionYouTube(caps), "VID")
+    assert caps.downloaded == [("man1", "srt")]
+    assert r["track"] == "standard" and r["video"] == "VID"
+    assert r["text"] == "Good morning, welcome to the morning devotional. Let's sing."
+    assert r["lines"][2] == {"t": 65, "text": "Let's sing."}
+
+
+def test_transcript_falls_back_to_auto_captions_and_reports_none():
+    caps = FakeCaptions([{"id": "asr1", "snippet": {"language": "en", "trackKind": "asr"}}], SRT)
+    assert C.transcript(CaptionYouTube(caps), "VID")["track"] == "asr"
+    with pytest.raises(RuntimeError, match="no English captions"):
+        C.transcript(CaptionYouTube(FakeCaptions([], b"")), "VID")

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -211,6 +212,30 @@ def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_f
     for e in report["errors"]:
         log(f"ERROR {e}")
     return report
+
+
+def transcript(youtube, video_id: str) -> dict:
+    """English captions of one of WCR's own videos: a manual track if there is one, else auto."""
+    tracks = youtube.captions().list(part="snippet", videoId=video_id).execute().get("items", [])
+    en = [t for t in tracks if t["snippet"].get("language", "").startswith("en")]
+    en.sort(key=lambda t: t["snippet"].get("trackKind") == "asr")  # manual first
+    if not en:
+        raise RuntimeError(f"no English captions on {video_id}")
+    track = en[0]
+    body = youtube.captions().download(id=track["id"], tfmt="srt").execute()
+    body = body.decode("utf-8", "replace") if isinstance(body, bytes) else str(body)
+    lines = []
+    for block in re.split(r"\r?\n\r?\n", body.strip()):
+        rows = block.splitlines()
+        stamp = next((i for i, r in enumerate(rows) if "-->" in r), None)
+        if stamp is None:
+            continue
+        h, m, rest = rows[stamp].split("-->")[0].strip().split(":")
+        text = " ".join(r.strip() for r in rows[stamp + 1:] if r.strip())
+        if text:
+            lines.append({"t": int(h) * 3600 + int(m) * 60 + int(rest.split(",")[0]), "text": text})
+    return {"video": video_id, "track": track["snippet"].get("trackKind", "standard"),
+            "text": " ".join(l["text"] for l in lines), "lines": lines}
 
 
 def check(drive: Optional[Drive], youtube_factory: Callable, meta) -> dict:

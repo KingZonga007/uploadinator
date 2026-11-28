@@ -317,6 +317,8 @@ def cloud_request(path):
             elif cmd in ("mark-related", "mark-meta"):
                 s = S.mark(C.STATE, req["file"], cmd.split("-")[1])
                 r = S.summary({s.file: s})[0]
+            elif cmd == "transcript":
+                r = C.transcript(_env_youtube(), req["video"])
             elif cmd == "tick":
                 r = _run_tick()
                 ok = not r["errors"]

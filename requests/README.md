@@ -8,3 +8,4 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
 - Record that the Related video was set in YouTube Studio:
   `{"command": "mark-related", "file": "135E God is good.mp4"}`
 - Show the upload log: `{"command": "status"}`
+- Read-only check that Drive, YouTube and Meta keys work: `{"command": "check"}`

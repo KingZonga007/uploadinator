@@ -310,6 +310,9 @@ def cloud_request(path):
                 r = S.summary({s.file: s})[0]
             elif cmd == "status":
                 r = S.summary(S.load_log(C.STATE))
+            elif cmd == "check":
+                r = C.check(_env_drive(), _env_youtube, _env_meta())
+                ok = all(v.get("ok") for v in r.values())
             else:
                 raise ValueError(f"unknown command {cmd!r}")
     except Exception as e:  # noqa: BLE001

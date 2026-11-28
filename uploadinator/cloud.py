@@ -205,3 +205,31 @@ def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_f
     for e in report["errors"]:
         log(f"ERROR {e}")
     return report
+
+
+def check(drive: Optional[Drive], youtube_factory: Callable, meta) -> dict:
+    """Read-only: confirm each key works from the cloud. Changes nothing anywhere."""
+    out = {}
+    try:
+        if drive is None:
+            raise RuntimeError("Drive not configured")
+        files = drive.videos()
+        out["drive"] = {"ok": True, "videos": sorted(files), "posted_folder": bool(drive.posted_id())}
+    except Exception as e:  # noqa: BLE001
+        out["drive"] = {"ok": False, "error": redact(e)}
+    try:
+        ch = youtube_factory().channels().list(part="snippet", mine=True).execute()
+        out["youtube"] = {"ok": True, "channel": [c["snippet"]["title"] for c in ch.get("items", [])]}
+    except Exception as e:  # noqa: BLE001
+        out["youtube"] = {"ok": False, "error": redact(e)}
+    try:
+        if meta is None:
+            raise RuntimeError("Meta not configured")
+        page = meta._check(meta.http.get(f"{S.GRAPH}/{meta.page_id}", timeout=30,
+                                         params={"fields": "name", "access_token": meta.token}))
+        ig = meta._check(meta.http.get(f"{S.GRAPH}/{meta.ig}", timeout=30,
+                                       params={"fields": "username", "access_token": meta.token}))
+        out["meta"] = {"ok": True, "page": page.get("name"), "instagram": ig.get("username")}
+    except Exception as e:  # noqa: BLE001
+        out["meta"] = {"ok": False, "error": redact(e)}
+    return out

@@ -1,0 +1,15 @@
+{
+  "request": {
+    "command": "tick"
+  },
+  "ok": true,
+  "result": {
+    "meta": "ok",
+    "devos": "ok",
+    "comments": null,
+    "finished": [],
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-11-28T22:20:46.901473+00:00"
+}

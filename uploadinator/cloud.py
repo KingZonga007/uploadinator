@@ -238,6 +238,82 @@ def transcript(youtube, video_id: str) -> dict:
             "text": " ".join(l["text"] for l in lines), "lines": lines}
 
 
+GA4_PROPERTY = "properties/563525086"
+SC_SITE = "sc-domain:westcoastrevival.org"
+READ_SCOPES = ["https://www.googleapis.com/auth/analytics.readonly",
+               "https://www.googleapis.com/auth/webmasters.readonly"]
+
+
+def analytics_services():
+    """GA4 Data API and Search Console clients as the service account (read-only scopes)."""
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]), scopes=READ_SCOPES)
+    return (build("analyticsdata", "v1beta", credentials=creds, cache_discovery=False),
+            build("searchconsole", "v1", credentials=creds, cache_discovery=False))
+
+
+def write_drive_json(file_id: str, data: dict) -> None:
+    """Overwrite a Ryan-owned Drive file (shared with the service account) with JSON. Private data
+    goes here, never into this public repo."""
+    import io
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaIoBaseUpload
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]), scopes=["https://www.googleapis.com/auth/drive"])
+    svc = build("drive", "v3", credentials=creds, cache_discovery=False)
+    media = MediaIoBaseUpload(io.BytesIO(json.dumps(data, indent=1).encode()), mimetype="application/json")
+    svc.files().update(fileId=file_id, media_body=media, supportsAllDrives=True).execute()
+
+
+def _ga_rows(resp: dict) -> list[dict]:
+    dims = [h["name"] for h in resp.get("dimensionHeaders", [])]
+    mets = [h["name"] for h in resp.get("metricHeaders", [])]
+    out = []
+    for row in resp.get("rows", []):
+        d = {k: v["value"] for k, v in zip(dims, row.get("dimensionValues", []))}
+        for k, v in zip(mets, row.get("metricValues", [])):
+            d[k] = float(v["value"]) if "." in v["value"] else int(v["value"])
+        out.append(d)
+    return out
+
+
+def analytics(ga, sc, today: Optional[date] = None) -> dict:
+    """Weekly growth review data: GA4 last 7 days vs the 7 before (through yesterday), and
+    Search Console's last 28 days of queries and pages. Read-only."""
+    today = today or datetime.now(timezone.utc).date()
+    end = today - timedelta(days=1)
+    ranges = [{"startDate": (end - timedelta(days=6)).isoformat(), "endDate": end.isoformat(), "name": "last_7"},
+              {"startDate": (end - timedelta(days=13)).isoformat(),
+               "endDate": (end - timedelta(days=7)).isoformat(), "name": "prev_7"}]
+
+    def report(dims, mets, filt=None, limit=50):
+        body = {"dateRanges": ranges, "dimensions": [{"name": d} for d in dims],
+                "metrics": [{"name": m} for m in mets], "limit": limit}
+        if filt:
+            body["dimensionFilter"] = filt
+        return _ga_rows(ga.properties().runReport(property=GA4_PROPERTY, body=body).execute())
+
+    cpc = {"filter": {"fieldName": "sessionSourceMedium", "stringFilter": {"value": "google / cpc"}}}
+    ga4 = {
+        "sessions_by_source": report(["sessionSourceMedium"], ["sessions", "engagedSessions", "keyEvents"]),
+        "key_events_by_event": report(["eventName"], ["keyEvents"]),
+        "key_events_by_landing_page": report(["landingPage"], ["sessions", "keyEvents"]),
+        "cpc_landing_pages": report(["landingPage"], ["sessions", "engagedSessions", "keyEvents"], cpc),
+    }
+    sc_range = {"startDate": (end - timedelta(days=27)).isoformat(), "endDate": end.isoformat()}
+
+    def sc_query(dim):
+        rows = sc.searchanalytics().query(siteUrl=SC_SITE, body={**sc_range, "dimensions": [dim],
+                                                                 "rowLimit": 50}).execute().get("rows", [])
+        return [{dim: r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"],
+                 "ctr": r["ctr"], "position": r["position"]} for r in rows]
+    return {"ga4_ranges": ranges, "ga4": ga4,
+            "search_console": {**sc_range, "queries": sc_query("query"), "pages": sc_query("page")}}
+
+
 def check(drive: Optional[Drive], youtube_factory: Callable, meta) -> dict:
     """Read-only: confirm each key works from the cloud. Changes nothing anywhere."""
     out = {}

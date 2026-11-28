@@ -317,6 +317,14 @@ def cloud_request(path):
             elif cmd in ("mark-related", "mark-meta"):
                 s = S.mark(C.STATE, req["file"], cmd.split("-")[1])
                 r = S.summary({s.file: s})[0]
+            elif cmd == "analytics":
+                if not req.get("drive_file"):
+                    raise ValueError("analytics needs drive_file: its data is private and never goes in this repo")
+                data = C.analytics(*C.analytics_services())
+                C.write_drive_json(req["drive_file"], data)
+                r = {"written_to_drive": req["drive_file"], "ga4_ranges": data["ga4_ranges"],
+                     "rows": {k: len(v) for k, v in data["ga4"].items()} |
+                             {"sc_" + k: len(data["search_console"][k]) for k in ("queries", "pages")}}
             elif cmd == "transcript":
                 r = C.transcript(_env_youtube(), req["video"])
             elif cmd == "tick":

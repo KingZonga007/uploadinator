@@ -12,6 +12,9 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
 - Run one tick now (same as the 10-minute schedule): `{"command": "tick"}`
 - English captions of a WCR video, as text plus timed lines (for devotional drafts):
   `{"command": "transcript", "video": "ylAVsIq0ZT4"}`
+- Weekly review data, read-only (GA4 last 7 days vs previous 7, Search Console last 28 days):
+  `{"command": "analytics", "drive_file": "1qRNIlNYzK7AxoW8xP6DhVZgyB7tcZGca"}`. The data goes only to
+  that Drive file ("WCR analytics (latest).json" in WCR Reports); the result here just says it ran.
 - Show the upload log: `{"command": "status"}`
 - Read-only check that Drive, YouTube and Meta keys work: `{"command": "check"}`
 

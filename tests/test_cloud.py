@@ -459,3 +459,89 @@ def test_transcript_falls_back_to_auto_captions_and_reports_none():
     assert C.transcript(CaptionYouTube(caps), "VID")["track"] == "asr"
     with pytest.raises(RuntimeError, match="no English captions"):
         C.transcript(CaptionYouTube(FakeCaptions([], b"")), "VID")
+
+
+# ---------- analytics for the weekly growth review (GA4 + Search Console, read-only) ----------
+
+class FakeGA:
+    def __init__(self):
+        self.bodies = []
+
+    def properties(self):
+        outer = self
+
+        class P:
+            def runReport(self, property, body):
+                outer.bodies.append((property, body))
+
+                class R:
+                    def execute(self_inner):
+                        return {"dimensionHeaders": [{"name": d["name"]} for d in body["dimensions"]],
+                                "metricHeaders": [{"name": m["name"]} for m in body["metrics"]],
+                                "rows": [{"dimensionValues": [{"value": "google / cpc"}] +
+                                          ([{"value": "date_range_0"}] if len(body["dateRanges"]) > 1 else []),
+                                          "metricValues": [{"value": "12"}] * len(body["metrics"])}]}
+                return R()
+        return P()
+
+
+class FakeSC:
+    def __init__(self):
+        self.calls = []
+
+    def searchanalytics(self):
+        outer = self
+
+        class S:
+            def query(self, siteUrl, body):
+                outer.calls.append((siteUrl, body))
+
+                class R:
+                    def execute(self_inner):
+                        return {"rows": [{"keys": ["behold our god chords"], "clicks": 3, "impressions": 40,
+                                          "ctr": 0.075, "position": 4.2}]}
+                return R()
+        return S()
+
+
+def test_analytics_pulls_ga4_week_over_week_and_search_console_28_days():
+    ga, sc = FakeGA(), FakeSC()
+    r = C.analytics(ga, sc, today=date(2026, 11, 30))
+    prop, body = ga.bodies[0]
+    assert prop == "properties/563525086"
+    assert body["dateRanges"] == [{"startDate": "2026-11-23", "endDate": "2026-11-29", "name": "last_7"},
+                                  {"startDate": "2026-11-16", "endDate": "2026-11-22", "name": "prev_7"}]
+    assert set(r["ga4"]) == {"sessions_by_source", "key_events_by_event", "key_events_by_landing_page",
+                             "cpc_landing_pages"}
+    row = r["ga4"]["sessions_by_source"][0]
+    assert row["sessionSourceMedium"] == "google / cpc" and row["sessions"] == 12
+    site, q = sc.calls[0]
+    assert site == "sc-domain:westcoastrevival.org"
+    assert q["startDate"] == "2026-11-02" and q["endDate"] == "2026-11-29"
+    assert r["search_console"]["queries"][0] == {"query": "behold our god chords", "clicks": 3,
+                                                 "impressions": 40, "ctr": 0.075, "position": 4.2}
+    assert "pages" in r["search_console"]
+
+
+def test_analytics_request_writes_data_to_drive_only_never_to_the_public_repo(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch)
+    written = {}
+    monkeypatch.setattr(C, "analytics_services", lambda: (FakeGA(), FakeSC()))
+    monkeypatch.setattr(C, "write_drive_json", lambda file_id, data: written.update({file_id: data}))
+    req = tmp_path / "requests" / "a.json"
+    req.write_text(json.dumps({"command": "analytics", "drive_file": "FILEID"}))
+    r = runner.invoke(main, ["cloud", "request", str(req)])
+    assert r.exit_code == 0, r.output
+    assert written["FILEID"]["search_console"]["queries"]
+    text = (tmp_path / "requests" / "results" / "a.json").read_text()
+    assert "behold our god chords" not in text and "google / cpc" not in text
+    assert "behold" not in r.output
+    assert json.loads(text)["result"]["written_to_drive"] == "FILEID"
+
+
+def test_analytics_request_without_a_drive_file_is_refused(tmp_path, monkeypatch):
+    runner, main = _cli(tmp_path, monkeypatch)
+    req = tmp_path / "requests" / "b.json"
+    req.write_text(json.dumps({"command": "analytics"}))
+    r = runner.invoke(main, ["cloud", "request", str(req)])
+    assert r.exit_code == 1 and "drive_file" in (tmp_path / "requests" / "results" / "b.json").read_text()

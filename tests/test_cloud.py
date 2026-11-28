@@ -236,3 +236,40 @@ class _FrozenDT(datetime):
 
     def fromisoformat(self, s):
         return datetime.fromisoformat(s)
+
+
+# ---------- request files and the on/off switch (CLI) ----------
+
+def test_request_mark_related_and_status_write_results(tmp_path, monkeypatch):
+    from click.testing import CliRunner
+    from uploadinator.cli import main
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(C, "STATE", tmp_path / "state")
+    (tmp_path / "state").mkdir(exist_ok=True)
+    now = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    _seed(now, timedelta(days=3), related=False)
+    (tmp_path / "requests").mkdir()
+    req = tmp_path / "requests" / "20300101-1200-mark-related.json"
+    req.write_text(json.dumps({"command": "mark-related", "file": "134W Better is one day.mp4"}))
+    r = CliRunner().invoke(main, ["cloud", "request", str(req)])
+    assert r.exit_code == 0, r.output
+    assert not req.exists()
+    res = json.loads((tmp_path / "requests" / "results" / req.name).read_text())
+    assert res["ok"] and res["result"]["related"] is True
+    assert S.load_log(C.STATE)["134W Better is one day.mp4"].related_done
+
+    bad = tmp_path / "requests" / "x.json"
+    bad.write_text(json.dumps({"command": "nope"}))
+    r = CliRunner().invoke(main, ["cloud", "request", str(bad)])
+    assert r.exit_code == 1
+    assert not json.loads((tmp_path / "requests" / "results" / "x.json").read_text())["ok"]
+
+
+def test_tick_does_nothing_while_switched_off(tmp_path, monkeypatch):
+    from click.testing import CliRunner
+    from uploadinator.cli import main
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("YOUTUBE_REFRESH_TOKEN", "x")
+    (tmp_path / "cloud.json").write_text(json.dumps({"enabled": False}))
+    r = CliRunner().invoke(main, ["cloud", "tick"])
+    assert r.exit_code == 0 and "skipped" in r.output

@@ -28,6 +28,12 @@ COMMENTS_EVERY = timedelta(hours=2)
 POSTED = "Posted"
 
 
+def settings() -> dict:
+    """cloud.json at the repo root: {"enabled": bool, "drive_folder_id": str}. The on/off switch."""
+    p = Path(os.environ.get("UPLOADINATOR_SETTINGS", "cloud.json"))
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def redact(text: str) -> str:
     """Public Actions logs: never print tokens, even inside error messages."""
     text = re.sub(r"EAA[A-Za-z0-9]{20,}", "[token]", str(text))

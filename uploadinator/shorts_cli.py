@@ -1,7 +1,7 @@
 """`uploadinator shorts ...` commands. Output is JSON so Claude can read it."""
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import click
@@ -229,10 +229,11 @@ def _env_meta():
 
 def _env_drive():
     import os
-    from uploadinator.cloud import Drive
-    if not os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or not os.getenv("DRIVE_SHORTS_FOLDER_ID"):
+    from uploadinator.cloud import Drive, settings
+    folder = os.getenv("DRIVE_SHORTS_FOLDER_ID") or settings().get("drive_folder_id")
+    if not os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or not folder:
         return None
-    return Drive(os.environ["DRIVE_SHORTS_FOLDER_ID"])
+    return Drive(folder)
 
 
 @click.group()
@@ -259,8 +260,8 @@ def cloud_tick():
     """Every 10 minutes: Meta scheduling and Instagram posts, devotional posts, comment replies, finish."""
     import os
     from uploadinator import cloud as C
-    if os.getenv("CLOUD_ENABLED") != "1" or not os.getenv("YOUTUBE_REFRESH_TOKEN"):
-        _out({"skipped": "cloud runs are off (repo variable CLOUD_ENABLED is not 1, or secrets are missing)"})
+    if not C.settings().get("enabled") or not os.getenv("YOUTUBE_REFRESH_TOKEN"):
+        _out({"skipped": "cloud runs are off (cloud.json enabled is false, or secrets are missing)"})
         return
     from uploadinator import comments as CM
     from uploadinator import devo_posts as D
@@ -282,6 +283,46 @@ def cloud_mark(file_name, step):
     from uploadinator import cloud as C
     s = S.mark(C.STATE, file_name, step)
     _out(S.summary({s.file: s})[0])
+
+
+@cloud.command("request")
+@click.argument("path")
+def cloud_request(path):
+    """Run a request file committed by Claude (requests/*.json), write the result next to it."""
+    import io
+    import contextlib
+    from pathlib import Path as P
+    from uploadinator import cloud as C
+    req = json.loads(P(path).read_text())
+    buf = io.StringIO()
+    ok = True
+    try:
+        with contextlib.redirect_stdout(buf):
+            cmd = req.get("command")
+            if cmd == "upload":
+                drive = _env_drive()
+                if drive is None:
+                    raise RuntimeError("Drive is not configured")
+                r = C.upload(date.fromisoformat(req["start"]), drive, _env_youtube(), S.fetch_episodes())
+                ok = not any(row["errors"] for row in r["log"] if row["file"] in r["new"])
+            elif cmd == "mark-related":
+                s = S.mark(C.STATE, req["file"], "related")
+                r = S.summary({s.file: s})[0]
+            elif cmd == "status":
+                r = S.summary(S.load_log(C.STATE))
+            else:
+                raise ValueError(f"unknown command {cmd!r}")
+    except Exception as e:  # noqa: BLE001
+        ok, r = False, {"error": C.redact(e)}
+    result = {"request": req, "ok": ok, "result": r, "log": C.redact(buf.getvalue()).splitlines()[-60:],
+              "finished_at": datetime.now(timezone.utc).isoformat()}
+    out = P("requests") / "results" / (P(path).stem + ".json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2))
+    P(path).unlink()
+    click.echo(C.redact(json.dumps(result, indent=2)))
+    if not ok:
+        sys.exit(1)
 
 
 @cloud.command("status")

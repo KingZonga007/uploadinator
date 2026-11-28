@@ -3,7 +3,7 @@
 set -u
 git config user.name "uploadinator-bot"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add state
+git add state requests
 if git diff --cached --quiet; then
   echo "state unchanged"
   exit 0

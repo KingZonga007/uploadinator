@@ -34,9 +34,6 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          DRIVE_SHORTS_FOLDER_ID: ${{ vars.DRIVE_SHORTS_FOLDER_ID }}
-          # Off switch: set the repo variable CLOUD_ENABLED to 1 to run, anything else to pause.
-          CLOUD_ENABLED: ${{ vars.CLOUD_ENABLED }}
         run: python -W ignore -m uploadinator cloud tick
       - name: Save state
         if: always()

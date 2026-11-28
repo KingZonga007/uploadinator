@@ -19,6 +19,11 @@ uploadinator/
   models.py          — VideoMetadata, UploadResult dataclasses
   config.py          — .env-based credential loading
   cli.py             — Click CLI entrypoint
+  shorts.py          — Shorts pipeline (plan, YouTube, Meta, finish)
+  shorts_cli.py      — `shorts` (Mac) and `cloud` (GitHub Actions) commands
+  cloud.py           — Drive source, tick, upload, timers
+  comments.py        — YouTube comment replies
+  devo_posts.py / devo_card.py — Facebook devotional posts and cards
   uploaders/
     base.py          — abstract BaseUploader
     youtube.py       — YouTube Data API v3
@@ -29,6 +34,13 @@ uploadinator/
 tests/               — pytest suite mirroring package structure
 docs/                — per-platform credential setup guides
 ```
+
+## Cloud runner (how this repo is used now)
+
+See `README.md`. Production runs on GitHub Actions (`.github/workflows/tick.yml`, `command.yml`),
+with state in `state/` and Shorts in the "WCR Shorts" Google Drive folder. `cloud.json` is the
+on/off switch. Claude triggers uploads and Related-video marks by committing `requests/*.json`.
+Never commit secrets or video files. Run `pytest` before pushing.
 
 ## Development
 

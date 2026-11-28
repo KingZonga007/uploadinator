@@ -1,20 +1,15 @@
 name: command
 
-# Run by Claude when Ryan says "upload", or after the Related video is set in YouTube Studio.
+# Claude commits a request file to requests/ (for example when Ryan says "upload"):
+#   {"command": "upload", "start": "2026-12-06"}
+#   {"command": "mark-related", "file": "135E God is good.mp4"}
+#   {"command": "status"}
+# This workflow runs each one, writes requests/results/<name>.json and removes the request.
 on:
-  workflow_dispatch:
-    inputs:
-      command:
-        description: upload | mark-related | status
-        required: true
-        type: choice
-        options: [upload, mark-related, status]
-      start:
-        description: "upload: first day, YYYY-MM-DD (Arizona)"
-        required: false
-      file:
-        description: "mark-related: the Short's file name"
-        required: false
+  push:
+    branches: [main]
+    paths: ['requests/*.json']
+  workflow_dispatch: {}
 
 concurrency:
   group: state
@@ -29,27 +24,26 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - run: git pull -q --rebase origin main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
       - run: pip install -q -e .
-      - name: Run
+      - name: Run requests
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          DRIVE_SHORTS_FOLDER_ID: ${{ vars.DRIVE_SHORTS_FOLDER_ID }}
-          CMD: ${{ inputs.command }}
-          START: ${{ inputs.start }}
-          FILE: ${{ inputs.file }}
         run: |
-          case "$CMD" in
-            upload) python -W ignore -m uploadinator cloud upload --start "$START" ;;
-            mark-related) python -W ignore -m uploadinator cloud mark --file "$FILE" --step related ;;
-            status) python -W ignore -m uploadinator cloud status ;;
-          esac
+          status=0
+          shopt -s nullglob
+          for f in requests/*.json; do
+            echo "== $f"
+            python -W ignore -m uploadinator cloud request "$f" || status=1
+          done
+          exit $status
       - name: Save state
         if: always()
-        run: scripts/save-state.sh "${{ inputs.command }}"
+        run: scripts/save-state.sh "request"

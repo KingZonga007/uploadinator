@@ -1,5 +1,7 @@
 # Uploadinator (West Coast Revival)
 
+Operations overview for all WCR repos and jobs: https://github.com/KingZonga007/wcr-site/blob/main/docs/operations.md
+
 Daily Shorts to YouTube, Facebook and Instagram, YouTube comment replies, and Morning Devotional
 posts on Facebook. Runs on GitHub Actions; nothing needs Ryan's Mac.
 

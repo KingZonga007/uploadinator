@@ -1,5 +1,7 @@
 # Uploadinator
 
+Operations overview for all WCR repos and jobs: https://github.com/KingZonga007/wcr-site/blob/main/docs/operations.md
+
 CLI tool for uploading short-form videos (Reels/Shorts) to multiple social media platforms.
 
 ## Bug Resolution Policy

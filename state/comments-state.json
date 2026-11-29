@@ -1,24 +1,28 @@
 {
   "since": "2026-11-27T00:02:41.882791+00:00",
   "handled": [
-    "Ugwe99arKwwju_KPP_J4AaABAg",
-    "UgwtQXj_V4nGPAAYh-x4AaABAg",
-    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
-    "UgxL85qv-Wn7NzH44MZ4AaABAg",
-    "UgyT2gJKjwY9qwV_KEl4AaABAg",
-    "Ugz54xvXYT_VITbrNJZ4AaABAg",
-    "UgyapwCBj7d5Kg3I7vx4AaABAg",
-    "UgyiPIzLGllnMwlFd4F4AaABAg",
-    "UgyYZWGu1XeJKjzMnJF4AaABAg",
-    "UgxNIPz1GIkiVKSWxBx4AaABAg",
     "Ugxdb-HzweFJCC0u3Pp4AaABAg",
-    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
     "UgxFNhEmdjWidF-0nf54AaABAg",
+    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
     "UgzOdMSzViI2fLciD014AaABAg",
-    "UgyvKsFYe053GFxPMIl4AaABAg",
-    "Ugx1rWgHWj00-wVmind4AaABAg",
+    "Ugzpcnw5Ywlx67xYRPt4AaABAg",
+    "Ugz54xvXYT_VITbrNJZ4AaABAg",
+    "UgwUjMVyhccZ5dn8qxp4AaABAg",
+    "UgyYZWGu1XeJKjzMnJF4AaABAg",
+    "Ugwe99arKwwju_KPP_J4AaABAg",
+    "Ugy_5V0nIZzjwPpx-yN4AaABAg",
+    "UgyT2gJKjwY9qwV_KEl4AaABAg",
     "Ugy3VD2mrn6ifSB21nV4AaABAg",
-    "Ugwo5uREGmAGWoJoEbp4AaABAg"
+    "Ugwo5uREGmAGWoJoEbp4AaABAg",
+    "Ugx1rWgHWj00-wVmind4AaABAg",
+    "UgyapwCBj7d5Kg3I7vx4AaABAg",
+    "UgxL85qv-Wn7NzH44MZ4AaABAg",
+    "Ugw-33A9HEL4LAa9IX54AaABAg",
+    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
+    "UgyiPIzLGllnMwlFd4F4AaABAg",
+    "UgwtQXj_V4nGPAAYh-x4AaABAg",
+    "UgxNIPz1GIkiVKSWxBx4AaABAg",
+    "UgyvKsFYe053GFxPMIl4AaABAg"
   ],
   "to_heart": [
     {
@@ -100,6 +104,26 @@
       "id": "Ugwo5uREGmAGWoJoEbp4AaABAg",
       "video": "Jrd-kjSYhaQ",
       "text": "Amen \ud83d\ude4c\ud83d\ude4f\ud83d\ude4f\ud83d\ude4c\ud83d\ude0a\u2764"
+    },
+    {
+      "id": "Ugw-33A9HEL4LAa9IX54AaABAg",
+      "video": "qP4EQwd3644",
+      "text": "I love you so much\u2764\u2764\u2764\u2764\u2764\u2764\u2764\u2764\ud83d\ude0a\ud83d\ude0a\ud83d\ude0a"
+    },
+    {
+      "id": "Ugzpcnw5Ywlx67xYRPt4AaABAg",
+      "video": "qP4EQwd3644",
+      "text": "Amen\u2764\u2764\u2764\u2764\u2764\u2764"
+    },
+    {
+      "id": "UgwUjMVyhccZ5dn8qxp4AaABAg",
+      "video": "Jrd-kjSYhaQ",
+      "text": "Amen\u2764\ud83d\ude0a\ud83d\ude0a\u2764\u2764\ud83d\ude0a\u2764\ud83d\ude0a\u2764\ud83d\ude0a\u2764\ud83d\ude0a"
+    },
+    {
+      "id": "Ugy_5V0nIZzjwPpx-yN4AaABAg",
+      "video": "4OHv-liwMIA",
+      "text": "Great job man"
     }
   ],
   "flagged": [
@@ -111,7 +135,7 @@
       "reason": "contains 'hate'"
     }
   ],
-  "last_run": "2026-11-29T10:31:20.214474+00:00",
+  "last_run": "2026-11-29T18:51:11.665283+00:00",
   "linked": [
     "UC1rEenmL-ek_PHNGtAkkvTQ",
     "UClRar-f-JfcciqpM8sch8Dw",
@@ -128,6 +152,9 @@
     "UCFUDwrV2EVzbJY6HZP9_NcQ",
     "UCS_dzE-QbZnMnhe5Vynz9Hw",
     "UCIMWUwA94-a_ioffMWHwMPg",
-    "UCZQNX2jPRlxAc3nGS0TDigw"
+    "UCZQNX2jPRlxAc3nGS0TDigw",
+    "UC1FNcmQ1T7GRNF6dBEBW_jg",
+    "UCmARdOmr_rKF63Y1_F7JOCQ",
+    "UCRXbiG3VS-8HGHpGVp2nhcA"
   ]
 }

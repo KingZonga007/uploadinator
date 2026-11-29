@@ -1,17 +1,19 @@
 {
   "since": "2026-11-27T00:02:41.882791+00:00",
   "handled": [
-    "Ugx1rWgHWj00-wVmind4AaABAg",
-    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
-    "UgxFNhEmdjWidF-0nf54AaABAg",
-    "UgyapwCBj7d5Kg3I7vx4AaABAg",
-    "Ugy3VD2mrn6ifSB21nV4AaABAg",
-    "Ugxdb-HzweFJCC0u3Pp4AaABAg",
     "UgyiPIzLGllnMwlFd4F4AaABAg",
+    "Ugxdb-HzweFJCC0u3Pp4AaABAg",
+    "UgyapwCBj7d5Kg3I7vx4AaABAg",
+    "Ugx1rWgHWj00-wVmind4AaABAg",
+    "Ugz54xvXYT_VITbrNJZ4AaABAg",
     "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
     "UgwtQXj_V4nGPAAYh-x4AaABAg",
-    "UgyT2gJKjwY9qwV_KEl4AaABAg",
-    "UgyvKsFYe053GFxPMIl4AaABAg"
+    "UgyYZWGu1XeJKjzMnJF4AaABAg",
+    "UgyvKsFYe053GFxPMIl4AaABAg",
+    "Ugy3VD2mrn6ifSB21nV4AaABAg",
+    "UgxFNhEmdjWidF-0nf54AaABAg",
+    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
+    "UgyT2gJKjwY9qwV_KEl4AaABAg"
   ],
   "to_heart": [
     {
@@ -58,6 +60,16 @@
       "id": "UgwtQXj_V4nGPAAYh-x4AaABAg",
       "video": "kxOnkUBvZO8",
       "text": "Hi, listening from New Zealand \ud83d\ude0a"
+    },
+    {
+      "id": "Ugz54xvXYT_VITbrNJZ4AaABAg",
+      "video": "h5tIG2YBoF4",
+      "text": "Amen I love God"
+    },
+    {
+      "id": "UgyYZWGu1XeJKjzMnJF4AaABAg",
+      "video": "Jrd-kjSYhaQ",
+      "text": "Amen"
     }
   ],
   "flagged": [
@@ -69,7 +81,7 @@
       "reason": "contains 'hate'"
     }
   ],
-  "last_run": "2026-11-28T21:11:10.124565+00:00",
+  "last_run": "2026-11-29T00:01:12.373721+00:00",
   "linked": [
     "UC1rEenmL-ek_PHNGtAkkvTQ",
     "UClRar-f-JfcciqpM8sch8Dw",
@@ -79,6 +91,8 @@
     "UCmi00ufCK4axpY47tqgVo5g",
     "UCjQjAzBplCwh426AdhOX41Q",
     "UCElxdhgjyUbEG2PuGOEhi8Q",
-    "UCe568mV_Amn-0_955y07AmQ"
+    "UCe568mV_Amn-0_955y07AmQ",
+    "UCTrBTpxizwazkusGb8QooPQ",
+    "UCDB9MWjWnysnyjyqMSm647Q"
   ]
 }

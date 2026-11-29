@@ -1,18 +1,19 @@
 {
   "since": "2026-11-27T00:02:41.882791+00:00",
   "handled": [
-    "UgyiPIzLGllnMwlFd4F4AaABAg",
-    "Ugxdb-HzweFJCC0u3Pp4AaABAg",
-    "UgyapwCBj7d5Kg3I7vx4AaABAg",
     "Ugx1rWgHWj00-wVmind4AaABAg",
     "Ugz54xvXYT_VITbrNJZ4AaABAg",
-    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
-    "UgwtQXj_V4nGPAAYh-x4AaABAg",
-    "UgyYZWGu1XeJKjzMnJF4AaABAg",
-    "UgyvKsFYe053GFxPMIl4AaABAg",
-    "Ugy3VD2mrn6ifSB21nV4AaABAg",
-    "UgxFNhEmdjWidF-0nf54AaABAg",
+    "UgxL85qv-Wn7NzH44MZ4AaABAg",
+    "Ugxdb-HzweFJCC0u3Pp4AaABAg",
+    "UgyapwCBj7d5Kg3I7vx4AaABAg",
     "Ugxq_UOsTlhYBaDDh7F4AaABAg",
+    "UgyiPIzLGllnMwlFd4F4AaABAg",
+    "UgyvKsFYe053GFxPMIl4AaABAg",
+    "UgyYZWGu1XeJKjzMnJF4AaABAg",
+    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
+    "UgxFNhEmdjWidF-0nf54AaABAg",
+    "Ugy3VD2mrn6ifSB21nV4AaABAg",
+    "UgwtQXj_V4nGPAAYh-x4AaABAg",
     "UgyT2gJKjwY9qwV_KEl4AaABAg"
   ],
   "to_heart": [
@@ -70,6 +71,11 @@
       "id": "UgyYZWGu1XeJKjzMnJF4AaABAg",
       "video": "Jrd-kjSYhaQ",
       "text": "Amen"
+    },
+    {
+      "id": "UgxL85qv-Wn7NzH44MZ4AaABAg",
+      "video": "fuvrGbrYFUQ",
+      "text": "Fire song and Amen \u2764"
     }
   ],
   "flagged": [
@@ -81,7 +87,7 @@
       "reason": "contains 'hate'"
     }
   ],
-  "last_run": "2026-11-29T00:01:12.373721+00:00",
+  "last_run": "2026-11-29T02:10:26.882794+00:00",
   "linked": [
     "UC1rEenmL-ek_PHNGtAkkvTQ",
     "UClRar-f-JfcciqpM8sch8Dw",
@@ -93,6 +99,7 @@
     "UCElxdhgjyUbEG2PuGOEhi8Q",
     "UCe568mV_Amn-0_955y07AmQ",
     "UCTrBTpxizwazkusGb8QooPQ",
-    "UCDB9MWjWnysnyjyqMSm647Q"
+    "UCDB9MWjWnysnyjyqMSm647Q",
+    "UCuI-oUomDFqm2h7PWv0H9AQ"
   ]
 }

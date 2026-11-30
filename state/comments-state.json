@@ -1,28 +1,29 @@
 {
   "since": "2026-11-27T00:02:41.882791+00:00",
   "handled": [
-    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
     "Ugwe99arKwwju_KPP_J4AaABAg",
-    "Ugz54xvXYT_VITbrNJZ4AaABAg",
-    "UgzOdMSzViI2fLciD014AaABAg",
-    "Ugw-33A9HEL4LAa9IX54AaABAg",
-    "UgxFNhEmdjWidF-0nf54AaABAg",
-    "UgyiPIzLGllnMwlFd4F4AaABAg",
-    "Ugxdb-HzweFJCC0u3Pp4AaABAg",
-    "UgyYZWGu1XeJKjzMnJF4AaABAg",
     "UgwtQXj_V4nGPAAYh-x4AaABAg",
-    "Ugy_5V0nIZzjwPpx-yN4AaABAg",
-    "UgyT2gJKjwY9qwV_KEl4AaABAg",
-    "UgxNIPz1GIkiVKSWxBx4AaABAg",
-    "Ugwo5uREGmAGWoJoEbp4AaABAg",
-    "UgwUjMVyhccZ5dn8qxp4AaABAg",
-    "UgyvKsFYe053GFxPMIl4AaABAg",
-    "Ugx1rWgHWj00-wVmind4AaABAg",
+    "UgzOdMSzViI2fLciD014AaABAg",
     "Ugy3VD2mrn6ifSB21nV4AaABAg",
-    "UgxL85qv-Wn7NzH44MZ4AaABAg",
-    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
+    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
+    "UgyT2gJKjwY9qwV_KEl4AaABAg",
+    "Ugy_5V0nIZzjwPpx-yN4AaABAg",
+    "Ugzpcnw5Ywlx67xYRPt4AaABAg",
+    "UgxFNhEmdjWidF-0nf54AaABAg",
+    "Ugwo5uREGmAGWoJoEbp4AaABAg",
+    "Ugx1rWgHWj00-wVmind4AaABAg",
     "UgyapwCBj7d5Kg3I7vx4AaABAg",
-    "Ugzpcnw5Ywlx67xYRPt4AaABAg"
+    "UgxRtjhQIpDfo9R18AJ4AaABAg",
+    "UgxL85qv-Wn7NzH44MZ4AaABAg",
+    "UgyiPIzLGllnMwlFd4F4AaABAg",
+    "UgyvKsFYe053GFxPMIl4AaABAg",
+    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
+    "UgwUjMVyhccZ5dn8qxp4AaABAg",
+    "Ugw-33A9HEL4LAa9IX54AaABAg",
+    "Ugz54xvXYT_VITbrNJZ4AaABAg",
+    "UgyYZWGu1XeJKjzMnJF4AaABAg",
+    "UgxNIPz1GIkiVKSWxBx4AaABAg",
+    "Ugxdb-HzweFJCC0u3Pp4AaABAg"
   ],
   "to_heart": [
     {
@@ -124,6 +125,11 @@
       "id": "Ugy_5V0nIZzjwPpx-yN4AaABAg",
       "video": "4OHv-liwMIA",
       "text": "Great job man"
+    },
+    {
+      "id": "UgxRtjhQIpDfo9R18AJ4AaABAg",
+      "video": "kxOnkUBvZO8",
+      "text": "\u267e\ufe0f\u262e\ufe0f\ud83d\udc9c.              \ud83d\udd49\ufe0f David"
     }
   ],
   "flagged": [
@@ -135,7 +141,7 @@
       "reason": "contains 'hate'"
     }
   ],
-  "last_run": "2026-11-30T09:46:33.076054+00:00",
+  "last_run": "2026-11-30T22:56:32.960420+00:00",
   "linked": [
     "UC1rEenmL-ek_PHNGtAkkvTQ",
     "UClRar-f-JfcciqpM8sch8Dw",
@@ -155,6 +161,7 @@
     "UCZQNX2jPRlxAc3nGS0TDigw",
     "UC1FNcmQ1T7GRNF6dBEBW_jg",
     "UCmARdOmr_rKF63Y1_F7JOCQ",
-    "UCRXbiG3VS-8HGHpGVp2nhcA"
+    "UCRXbiG3VS-8HGHpGVp2nhcA",
+    "UCvpZVDYzOaMOgIZUtwKPJ4w"
   ]
 }

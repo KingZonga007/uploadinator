@@ -1,0 +1,12 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "95bn-0tpCjE"
+  },
+  "ok": false,
+  "result": {
+    "error": "no English captions on 95bn-0tpCjE"
+  },
+  "log": [],
+  "finished_at": "2026-12-02T20:44:29.801302+00:00"
+}

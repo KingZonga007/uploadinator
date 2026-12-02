@@ -1,0 +1,792 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "MOcRUiH6k94"
+  },
+  "ok": true,
+  "result": {
+    "video": "MOcRUiH6k94",
+    "track": "asr",
+    "text": "[music] For to us a child is born, to us a son is given, and the government shall be upon his shoulder, and his [music] name shall be called wonderful counselor, mighty God, [music] everlasting father, prince of peace. Behold, this is our God. We have waited [music] for him that he might save us. This is the Lord. We have waited for him. Let us be glad and rejoice in his salvation. Come thou long expected Jesus, [music] born [singing] to set thy people free from [music] our fears and sins. [singing] Release us. Let us find our rest in need. [music] Is [singing] real strength and consolation. Hope of all [music and singing] the earth thou art. Dear, [music and singing] desire of every nation, joy of every [singing and music] longing heart. Born [singing] thy [music] people to deliver. Born a child [music and singing] and yet a king. Born to reign in us forever. [singing] [music] Now thy gracious kingom bring. By [singing and music] thine own eternal spirit, rule [singing] in all our hearts [music] alone. By thine all sufficient Mary, [singing] raise [music] us to thy glorious throne. [music] [music] In the beginning was the word and the word was with God and the word was [music] God. He was in the beginning with God. All things were made through him [music] and without him was not anything made that was made. In him was life and the life [music] was the light of men. The light shines in the darkness and the [music] darkness has not overcome it. The zeal of the Lord of hosts [music] will do this. In the beginning was the [singing and music] word and the word was with God and the word was God. He was [music] with God in the beginning. [music] Through him all things [music and singing] were made. And apart from him [music and singing] nothing was made that has been [singing] made. [music] In him was life and the life was the light of man. The light shines in the dark. The darkness could not [singing] comprehend. [music] For God so loved [music and singing] the world. For God so loved the world that he gave his [music and singing] only son that he gave his only [singing and music] son. If you believe, [music] you will not die. You will [singing] receive eternal life. [music] In the beginning was [singing] the word and the word was with [music] God. The word [singing] was God. He was with God [singing] [music] in the beginning. Through [music] him all [singing] things were made and apart [singing] from him nothing was made that has been [music and singing] made. him was [music and singing] life and the life was the light of men. [music] The light shines in the dark but the [music] darkness could not comprehend. [singing] [music] For God so loved the world. For God so loved [singing] the world [music] that he gave his [singing] only son that he gave his only [singing and music] son. And if you believe he will not die, you will [music] receive eternal life. For [music] God so loved the world. For God so loved [music] the world that he gave his only son that he gave his only [singing and music] son. If you believe, [music] you will not die. [music] You will receive. Eternal life [music] [music] [music] because of the tender mercy of our God, whereby the sunrise shall visit us from on high to give light to those who sit in darkness and in the shadow of death to guide our feet into the way of peace. Luke 1 78-79. [music] [music] Oh come, [singing] oh come Emmanuel. [music] and ransom captive Israel [music] that [singing] mourns in lonely exile [music] here until the son [singing] of God appear. [music] Rejoice, [singing] rejoice. Emmanuel [singing] shall [music] come to thee, oh Israel. Oh. Oh, come [music and singing] th day spring come and cheer our [music] spirits by thine advent [music] here. is burst the gloomy clouds of night [music] and death dark shadow put to [music] fly. [singing] Rejoice, rejoice. [music] Emmanuel [singing] shall [music] come to thee, oh Israel. [singing] [music] Rejoice, [singing] rejoice. Emmanuel [music] shall come to thee, O Isel. [music and singing] [music] [music] Going to close with John 8:12. Again Jesus spoke to them saying, \"I am the [music] light of the world. Whoever follows me will not [music] walk in darkness, but will have the light of life.\" Thank you so much for joining us this Christmas season, celebrating the birth of our savior together. Go in the grace of God. Hit that subscribe button before you leave for more worship is warfare episodes, live streams, and songs from West Coast Revival. To partner with us in our mission of Christ exalting [music] worship, you can donation at the link in the comments. Thanks so much for joining us today.",
+    "lines": [
+      {
+        "t": 11,
+        "text": "[music]"
+      },
+      {
+        "t": 16,
+        "text": "For to us a child is born, to us a son"
+      },
+      {
+        "t": 21,
+        "text": "is given,"
+      },
+      {
+        "t": 23,
+        "text": "and the government shall be upon his"
+      },
+      {
+        "t": 26,
+        "text": "shoulder,"
+      },
+      {
+        "t": 27,
+        "text": "and his [music] name shall be called"
+      },
+      {
+        "t": 30,
+        "text": "wonderful counselor,"
+      },
+      {
+        "t": 32,
+        "text": "mighty God,"
+      },
+      {
+        "t": 34,
+        "text": "[music] everlasting father,"
+      },
+      {
+        "t": 37,
+        "text": "prince of peace."
+      },
+      {
+        "t": 42,
+        "text": "Behold,"
+      },
+      {
+        "t": 44,
+        "text": "this is our God. We have waited [music]"
+      },
+      {
+        "t": 46,
+        "text": "for him that he might save us. This is"
+      },
+      {
+        "t": 51,
+        "text": "the Lord. We have waited for him. Let us"
+      },
+      {
+        "t": 55,
+        "text": "be glad and rejoice in his salvation."
+      },
+      {
+        "t": 62,
+        "text": "Come thou long expected"
+      },
+      {
+        "t": 66,
+        "text": "Jesus, [music]"
+      },
+      {
+        "t": 68,
+        "text": "born [singing] to set thy people free"
+      },
+      {
+        "t": 73,
+        "text": "from [music]"
+      },
+      {
+        "t": 74,
+        "text": "our fears and sins. [singing]"
+      },
+      {
+        "t": 77,
+        "text": "Release us. Let us find our rest in"
+      },
+      {
+        "t": 83,
+        "text": "need. [music]"
+      },
+      {
+        "t": 84,
+        "text": "Is [singing] real strength and"
+      },
+      {
+        "t": 87,
+        "text": "consolation."
+      },
+      {
+        "t": 90,
+        "text": "Hope of all [music and singing]"
+      },
+      {
+        "t": 92,
+        "text": "the earth thou art."
+      },
+      {
+        "t": 95,
+        "text": "Dear, [music and singing] desire of"
+      },
+      {
+        "t": 98,
+        "text": "every nation,"
+      },
+      {
+        "t": 101,
+        "text": "joy of every [singing and music]"
+      },
+      {
+        "t": 103,
+        "text": "longing heart."
+      },
+      {
+        "t": 125,
+        "text": "Born [singing] thy [music] people to"
+      },
+      {
+        "t": 129,
+        "text": "deliver."
+      },
+      {
+        "t": 130,
+        "text": "Born a child [music and singing]"
+      },
+      {
+        "t": 133,
+        "text": "and yet a king. Born to reign in us"
+      },
+      {
+        "t": 139,
+        "text": "forever. [singing]"
+      },
+      {
+        "t": 140,
+        "text": "[music] Now thy gracious kingom bring."
+      },
+      {
+        "t": 146,
+        "text": "By [singing and music] thine own eternal"
+      },
+      {
+        "t": 149,
+        "text": "spirit, rule [singing] in all our hearts"
+      },
+      {
+        "t": 153,
+        "text": "[music]"
+      },
+      {
+        "t": 154,
+        "text": "alone."
+      },
+      {
+        "t": 156,
+        "text": "By thine all sufficient"
+      },
+      {
+        "t": 160,
+        "text": "Mary, [singing]"
+      },
+      {
+        "t": 161,
+        "text": "raise [music] us to thy glorious throne."
+      },
+      {
+        "t": 170,
+        "text": "[music]"
+      },
+      {
+        "t": 180,
+        "text": "[music]"
+      },
+      {
+        "t": 185,
+        "text": "In the beginning was the word and the"
+      },
+      {
+        "t": 188,
+        "text": "word was with God and the word was"
+      },
+      {
+        "t": 191,
+        "text": "[music] God. He was in the beginning"
+      },
+      {
+        "t": 194,
+        "text": "with God."
+      },
+      {
+        "t": 196,
+        "text": "All things were made through him [music]"
+      },
+      {
+        "t": 199,
+        "text": "and without him was not anything made"
+      },
+      {
+        "t": 202,
+        "text": "that was made. In him was life and the"
+      },
+      {
+        "t": 206,
+        "text": "life [music] was the light of men."
+      },
+      {
+        "t": 209,
+        "text": "The light shines in the darkness and the"
+      },
+      {
+        "t": 212,
+        "text": "[music] darkness has not overcome it."
+      },
+      {
+        "t": 215,
+        "text": "The zeal of the Lord of hosts [music]"
+      },
+      {
+        "t": 218,
+        "text": "will do this."
+      },
+      {
+        "t": 236,
+        "text": "In the beginning was the"
+      },
+      {
+        "t": 238,
+        "text": "[singing and music] word"
+      },
+      {
+        "t": 241,
+        "text": "and the word was with God and the word"
+      },
+      {
+        "t": 245,
+        "text": "was God. He was"
+      },
+      {
+        "t": 249,
+        "text": "[music]"
+      },
+      {
+        "t": 250,
+        "text": "with God"
+      },
+      {
+        "t": 253,
+        "text": "in the beginning. [music]"
+      },
+      {
+        "t": 260,
+        "text": "Through him all things"
+      },
+      {
+        "t": 262,
+        "text": "[music and singing] were made."
+      },
+      {
+        "t": 265,
+        "text": "And apart from him [music and singing]"
+      },
+      {
+        "t": 266,
+        "text": "nothing"
+      },
+      {
+        "t": 268,
+        "text": "was made that has been [singing] made."
+      },
+      {
+        "t": 273,
+        "text": "[music]"
+      },
+      {
+        "t": 275,
+        "text": "In him was life"
+      },
+      {
+        "t": 277,
+        "text": "and the life was the light of man."
+      },
+      {
+        "t": 284,
+        "text": "The light shines in the dark."
+      },
+      {
+        "t": 287,
+        "text": "The darkness could not [singing]"
+      },
+      {
+        "t": 289,
+        "text": "comprehend."
+      },
+      {
+        "t": 292,
+        "text": "[music]"
+      },
+      {
+        "t": 296,
+        "text": "For God so loved [music and singing] the"
+      },
+      {
+        "t": 297,
+        "text": "world."
+      },
+      {
+        "t": 299,
+        "text": "For God so loved the world"
+      },
+      {
+        "t": 305,
+        "text": "that he gave his [music and singing]"
+      },
+      {
+        "t": 306,
+        "text": "only son"
+      },
+      {
+        "t": 308,
+        "text": "that he gave his only"
+      },
+      {
+        "t": 311,
+        "text": "[singing and music] son."
+      },
+      {
+        "t": 314,
+        "text": "If you believe,"
+      },
+      {
+        "t": 317,
+        "text": "[music] you will not die."
+      },
+      {
+        "t": 320,
+        "text": "You will [singing] receive"
+      },
+      {
+        "t": 326,
+        "text": "eternal life."
+      },
+      {
+        "t": 337,
+        "text": "[music]"
+      },
+      {
+        "t": 342,
+        "text": "In the beginning was [singing] the word"
+      },
+      {
+        "t": 347,
+        "text": "and the word was with [music] God. The"
+      },
+      {
+        "t": 351,
+        "text": "word [singing] was God. He was"
+      },
+      {
+        "t": 356,
+        "text": "with God [singing]"
+      },
+      {
+        "t": 359,
+        "text": "[music] in the beginning."
+      },
+      {
+        "t": 366,
+        "text": "Through [music] him all [singing] things"
+      },
+      {
+        "t": 368,
+        "text": "were made"
+      },
+      {
+        "t": 371,
+        "text": "and apart [singing] from him nothing"
+      },
+      {
+        "t": 374,
+        "text": "was made that has been"
+      },
+      {
+        "t": 377,
+        "text": "[music and singing]"
+      },
+      {
+        "t": 377,
+        "text": "made."
+      },
+      {
+        "t": 381,
+        "text": "him was [music and singing] life"
+      },
+      {
+        "t": 384,
+        "text": "and the life was the light of men."
+      },
+      {
+        "t": 388,
+        "text": "[music]"
+      },
+      {
+        "t": 390,
+        "text": "The light shines in the dark but the"
+      },
+      {
+        "t": 393,
+        "text": "[music] darkness could not comprehend."
+      },
+      {
+        "t": 397,
+        "text": "[singing]"
+      },
+      {
+        "t": 399,
+        "text": "[music]"
+      },
+      {
+        "t": 402,
+        "text": "For God so loved the world."
+      },
+      {
+        "t": 405,
+        "text": "For God so loved [singing] the world"
+      },
+      {
+        "t": 408,
+        "text": "[music]"
+      },
+      {
+        "t": 411,
+        "text": "that he gave his [singing] only son"
+      },
+      {
+        "t": 414,
+        "text": "that he gave his only"
+      },
+      {
+        "t": 417,
+        "text": "[singing and music] son."
+      },
+      {
+        "t": 420,
+        "text": "And if you believe"
+      },
+      {
+        "t": 423,
+        "text": "he will not die,"
+      },
+      {
+        "t": 426,
+        "text": "you will [music] receive"
+      },
+      {
+        "t": 433,
+        "text": "eternal life."
+      },
+      {
+        "t": 436,
+        "text": "For [music] God so loved the world."
+      },
+      {
+        "t": 439,
+        "text": "For God so loved [music] the world"
+      },
+      {
+        "t": 445,
+        "text": "that he gave his only son"
+      },
+      {
+        "t": 448,
+        "text": "that he gave his only"
+      },
+      {
+        "t": 451,
+        "text": "[singing and music]"
+      },
+      {
+        "t": 451,
+        "text": "son."
+      },
+      {
+        "t": 454,
+        "text": "If you believe, [music]"
+      },
+      {
+        "t": 457,
+        "text": "you will not die."
+      },
+      {
+        "t": 460,
+        "text": "[music] You will receive."
+      },
+      {
+        "t": 467,
+        "text": "Eternal life"
+      },
+      {
+        "t": 469,
+        "text": "[music]"
+      },
+      {
+        "t": 477,
+        "text": "[music]"
+      },
+      {
+        "t": 483,
+        "text": "[music]"
+      },
+      {
+        "t": 489,
+        "text": "because of the tender mercy of our God,"
+      },
+      {
+        "t": 493,
+        "text": "whereby the sunrise shall visit us from"
+      },
+      {
+        "t": 497,
+        "text": "on high to give light to those who sit"
+      },
+      {
+        "t": 500,
+        "text": "in darkness and in the shadow of death"
+      },
+      {
+        "t": 504,
+        "text": "to guide our feet into the way of peace."
+      },
+      {
+        "t": 509,
+        "text": "Luke 1 78-79."
+      },
+      {
+        "t": 516,
+        "text": "[music]"
+      },
+      {
+        "t": 522,
+        "text": "[music]"
+      },
+      {
+        "t": 532,
+        "text": "Oh come, [singing] oh come Emmanuel."
+      },
+      {
+        "t": 537,
+        "text": "[music]"
+      },
+      {
+        "t": 540,
+        "text": "and ransom captive Israel [music]"
+      },
+      {
+        "t": 547,
+        "text": "that [singing] mourns in lonely exile"
+      },
+      {
+        "t": 552,
+        "text": "[music] here"
+      },
+      {
+        "t": 554,
+        "text": "until the son [singing] of God"
+      },
+      {
+        "t": 559,
+        "text": "appear. [music]"
+      },
+      {
+        "t": 561,
+        "text": "Rejoice, [singing]"
+      },
+      {
+        "t": 563,
+        "text": "rejoice."
+      },
+      {
+        "t": 566,
+        "text": "Emmanuel"
+      },
+      {
+        "t": 568,
+        "text": "[singing]"
+      },
+      {
+        "t": 570,
+        "text": "shall [music]"
+      },
+      {
+        "t": 571,
+        "text": "come to thee, oh Israel."
+      },
+      {
+        "t": 578,
+        "text": "Oh."
+      },
+      {
+        "t": 583,
+        "text": "Oh, come [music and singing] th day"
+      },
+      {
+        "t": 585,
+        "text": "spring come"
+      },
+      {
+        "t": 587,
+        "text": "and cheer"
+      },
+      {
+        "t": 590,
+        "text": "our [music]"
+      },
+      {
+        "t": 590,
+        "text": "spirits by thine advent"
+      },
+      {
+        "t": 594,
+        "text": "[music] here."
+      },
+      {
+        "t": 596,
+        "text": "is burst the gloomy clouds"
+      },
+      {
+        "t": 600,
+        "text": "of night [music]"
+      },
+      {
+        "t": 602,
+        "text": "and death dark shadow put to [music]"
+      },
+      {
+        "t": 607,
+        "text": "fly."
+      },
+      {
+        "t": 609,
+        "text": "[singing]"
+      },
+      {
+        "t": 609,
+        "text": "Rejoice,"
+      },
+      {
+        "t": 611,
+        "text": "rejoice."
+      },
+      {
+        "t": 613,
+        "text": "[music] Emmanuel"
+      },
+      {
+        "t": 615,
+        "text": "[singing]"
+      },
+      {
+        "t": 617,
+        "text": "shall [music] come to thee, oh Israel."
+      },
+      {
+        "t": 621,
+        "text": "[singing]"
+      },
+      {
+        "t": 624,
+        "text": "[music]"
+      },
+      {
+        "t": 625,
+        "text": "Rejoice, [singing]"
+      },
+      {
+        "t": 627,
+        "text": "rejoice."
+      },
+      {
+        "t": 630,
+        "text": "Emmanuel [music]"
+      },
+      {
+        "t": 633,
+        "text": "shall come to thee, O Isel."
+      },
+      {
+        "t": 636,
+        "text": "[music and singing]"
+      },
+      {
+        "t": 641,
+        "text": "[music]"
+      },
+      {
+        "t": 645,
+        "text": "[music]"
+      },
+      {
+        "t": 649,
+        "text": "Going to close with John 8:12."
+      },
+      {
+        "t": 654,
+        "text": "Again Jesus spoke to them saying, \"I am"
+      },
+      {
+        "t": 658,
+        "text": "the [music] light of the world."
+      },
+      {
+        "t": 661,
+        "text": "Whoever follows me will not [music] walk"
+      },
+      {
+        "t": 665,
+        "text": "in darkness, but will have the light of"
+      },
+      {
+        "t": 669,
+        "text": "life.\""
+      },
+      {
+        "t": 672,
+        "text": "Thank you so much for joining us this"
+      },
+      {
+        "t": 674,
+        "text": "Christmas season, celebrating the birth"
+      },
+      {
+        "t": 676,
+        "text": "of our savior together. Go in the grace"
+      },
+      {
+        "t": 680,
+        "text": "of God. Hit that subscribe button before"
+      },
+      {
+        "t": 684,
+        "text": "you leave for more worship is warfare"
+      },
+      {
+        "t": 686,
+        "text": "episodes, live streams, and songs from"
+      },
+      {
+        "t": 688,
+        "text": "West Coast Revival. To partner with us"
+      },
+      {
+        "t": 690,
+        "text": "in our mission of Christ exalting"
+      },
+      {
+        "t": 692,
+        "text": "[music]"
+      },
+      {
+        "t": 693,
+        "text": "worship, you can donation at the link in"
+      },
+      {
+        "t": 696,
+        "text": "the comments. Thanks so much for joining"
+      },
+      {
+        "t": 698,
+        "text": "us today."
+      }
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-02T18:36:38.934246+00:00"
+}

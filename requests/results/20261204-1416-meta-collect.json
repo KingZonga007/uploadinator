@@ -1,0 +1,13 @@
+{
+  "request": {
+    "command": "meta-collect"
+  },
+  "ok": true,
+  "result": {
+    "first_run": true
+  },
+  "log": [
+    "First run: only comments posted from now on are handled."
+  ],
+  "finished_at": "2026-12-04T21:14:53.951687+00:00"
+}

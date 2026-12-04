@@ -31,7 +31,8 @@ class G:
 
 def test_report_sums_metrics_and_survives_retired_ones():
     r = MI.report(G(), "page", "ig", today=date(2026, 12, 7))
-    assert r["facebook"]["last_7"]["page_follows"] == 5
+    assert r["facebook"]["last_7"]["page_follows"] == 3  # latest total
+    assert r["facebook"]["last_7"]["page_post_engagements"] == 5  # daily values summed
     assert "page_video_views" not in r["facebook"]["last_7"]
     assert any("page_video_views" in e for e in r["errors"])
     assert r["facebook"]["posts"][0]["reactions"] == 4

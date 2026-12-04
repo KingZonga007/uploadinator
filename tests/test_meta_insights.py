@@ -37,3 +37,10 @@ def test_report_sums_metrics_and_survives_retired_ones():
     assert r["facebook"]["posts"][0]["reactions"] == 4
     assert r["facebook"]["reels"][0]["blue_reels_play_count"] == 40
     assert r["instagram"]["media"][0]["likes"] == 9 and r["instagram"]["tagged"][0]["username"] == "fan"
+
+
+def test_follower_total_is_latest_value_not_a_sum():
+    data = [{"name": "page_follows", "values": [{"value": 2790}, {"value": 2795}, {"value": 2801}]},
+            {"name": "page_daily_follows_unique", "values": [{"value": 5}, {"value": 6}]}]
+    out = MI._sum_values(data)
+    assert out["page_follows"] == 2801 and out["page_daily_follows_unique"] == 11

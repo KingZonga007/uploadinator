@@ -27,11 +27,16 @@ def _safe(errors: list, label: str, fn):
         return None
 
 
+LEVEL_METRICS = {"page_follows", "page_fans", "followers_count"}  # running totals: latest value
+
+
 def _sum_values(data: list[dict]) -> dict:
     out = {}
     for m in data:
         vals = m.get("values", [])
-        if vals and isinstance(vals[0].get("value"), (int, float)):
+        if vals and m["name"] in LEVEL_METRICS:
+            out[m["name"]] = vals[-1].get("value")
+        elif vals and isinstance(vals[0].get("value"), (int, float)):
             out[m["name"]] = sum(v.get("value", 0) for v in vals)
         elif m.get("total_value") is not None:
             out[m["name"]] = m["total_value"].get("value")

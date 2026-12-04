@@ -285,7 +285,8 @@ def _meta_collect(meta) -> dict:
         ig_user = g.get(meta.ig, fields="username").get("username")
     except Exception:  # noqa: BLE001
         pass
-    return E.collect(C.STATE, g, meta.page_id, meta.ig, echo=C.log, ig_username=ig_user,
+    ig = meta.ig if C.settings().get("meta_instagram", True) else None  # off until the token has IG scopes
+    return E.collect(C.STATE, g, meta.page_id, ig, echo=C.log, ig_username=ig_user,
                      previous=C.read_drive_json(file_id),
                      write_private=lambda data: C.write_drive_json(file_id, data))
 

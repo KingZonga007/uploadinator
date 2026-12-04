@@ -196,15 +196,20 @@ def collect(folder: Path, g: Graph, page_id: str, ig_id: Optional[str], now: Opt
 
     queue, flagged, hid = [], [], []
     counts = {"liked": 0, "hidden": 0, "flagged": 0, "queued": 0}
+    seen: set[str] = set()
     for c in sorted(comments, key=lambda c: c["created"]):
         cid = c["id"]
+        if cid in seen:  # a Reel is listed both as a post and as a reel
+            continue
+        seen.add(cid)
         created = _ts(c["created"])
         if cid in handled or c["own"] or created < since:
             continue
         if c["page_replied"]:
             handled.add(cid)
             continue
-        key = author_key(c["platform"], c["author_id"] or "?")
+        # Facebook often hides who commented; then "first time" is unknown, not shared by everyone.
+        key = author_key(c["platform"], c["author_id"]) if c["author_id"] else None
         text = c["text"]
         spam = spam_reason(text)
         if spam:
@@ -238,7 +243,7 @@ def collect(folder: Path, g: Graph, page_id: str, ig_id: Optional[str], now: Opt
             handled.add(cid)  # too old to answer now; liked is enough
             continue
         v = _private_view(c, None)
-        v["first_time"] = key not in linked
+        v["first_time"] = (key not in linked) if key else None
         v["author_key"] = key
         v["private_ok"] = c["can_private"] and now - created < PRIVATE_WINDOW
         queue.append(v)

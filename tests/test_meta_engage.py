@@ -184,3 +184,27 @@ def test_validate_refuses_template_like_or_bad_batches(bad):
 def test_author_key_is_hashed():
     k = E.author_key("facebook", "12345")
     assert "12345" not in k and len(k) == 16
+
+
+class ReelTwiceGraph(FakeGraph):
+    def pages(self, path, limit_pages=3, **params):
+        if path == f"{PAGE}/video_reels":
+            return [{"id": "reel1", "updated_time": ts(NOW)}]
+        if path == "reel1/comments":
+            return self.fb
+        return super().pages(path, limit_pages, **params)
+
+
+def test_comment_seen_on_post_and_reel_is_queued_once(tmp_path):
+    seeded(tmp_path)
+    g = ReelTwiceGraph(fb=[fbc("c1", "Amen")])
+    r, out = run(tmp_path, g)
+    assert r["queued"] == 1 and len(out["queue"]) == 1 and r["liked"] == 1
+
+
+def test_unknown_authors_do_not_share_a_key(tmp_path):
+    seeded(tmp_path)
+    a, b = fbc("c1", "Amen"), fbc("c2", "Beautiful")
+    a.pop("from"), b.pop("from")
+    _, out = run(tmp_path, FakeGraph(fb=[a, b]))
+    assert out["queue"][0]["author_key"] is None and out["queue"][0]["first_time"] is None

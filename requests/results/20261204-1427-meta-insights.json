@@ -1,0 +1,16 @@
+{
+  "request": {
+    "command": "meta-insights",
+    "drive_file": "1lAukEtyXrcf5hymw7K0ynKMSycSuZYwk"
+  },
+  "ok": true,
+  "result": {
+    "written_to_drive": "1lAukEtyXrcf5hymw7K0ynKMSycSuZYwk",
+    "fb_posts": 25,
+    "fb_reels": 25,
+    "ig_media": 25,
+    "metric_errors": 163
+  },
+  "log": [],
+  "finished_at": "2026-12-04T21:18:50.805352+00:00"
+}

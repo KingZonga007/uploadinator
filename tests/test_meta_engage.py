@@ -216,3 +216,30 @@ def test_hide_on_request(tmp_path):
     r = E.hide(tmp_path, g, [{"platform": "facebook", "id": "c1"}, {"platform": "instagram", "id": "i1"}])
     assert r["hidden"] == 2 and ("c1", {"is_hidden": "true"}) in g.posts and ("i1", {"hide": "true"}) in g.posts
     assert {"c1", "i1"} <= set(E.load_state(tmp_path)["hidden"])
+
+
+class Resp:
+    def __init__(self, data, status=200):
+        self._d, self.status_code, self.content = data, status, b"x"
+
+    def json(self):
+        return self._d
+
+
+class Http:
+    def __init__(self, data, status=200):
+        self.data, self.status, self.calls = data, status, []
+
+    def get(self, url, params=None, timeout=None):
+        self.calls.append((url, params))
+        return Resp(self.data, self.status)
+
+
+def test_page_token_from_user_token():
+    http = Http({"access_token": "PAGE", "id": "p"})
+    assert E.resolve_page_token("p", "USER", http=http) == "PAGE"
+
+
+def test_page_token_kept_when_already_a_page_token():
+    assert E.resolve_page_token("p", "PAGE", http=Http({"error": {"message": "x"}}, 400)) == "PAGE"
+    assert E.resolve_page_token("p", "PAGE", http=Http({"id": "p"})) == "PAGE"

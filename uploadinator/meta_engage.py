@@ -373,3 +373,20 @@ def token_info(g: Graph) -> dict:
 NEEDED_SCOPES = ["pages_read_engagement", "pages_manage_engagement", "pages_read_user_content",
                  "instagram_basic", "instagram_manage_comments", "read_insights", "instagram_manage_insights"]
 OPTIONAL_SCOPES = ["pages_messaging", "instagram_manage_messages"]
+
+
+def resolve_page_token(page_id: str, token: str, http=None, graph_url: Optional[str] = None) -> str:
+    """META_PAGE_TOKEN may hold a never-expiring user token; Page actions need the Page's own token,
+    which Meta returns for that user. A Page token is used as is."""
+    from uploadinator.shorts import GRAPH
+    if http is None:
+        import requests as http  # noqa: N812
+    try:
+        r = http.get(f"{graph_url or GRAPH}/{page_id}", params={"fields": "access_token",
+                                                                "access_token": token}, timeout=30)
+        data = r.json() if r.content else {}
+        if r.status_code < 400 and data.get("access_token"):
+            return data["access_token"]
+    except Exception:  # noqa: BLE001
+        pass
+    return token

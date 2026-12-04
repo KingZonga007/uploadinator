@@ -158,7 +158,9 @@ def _meta_client(env_path):
     need = ("META_PAGE_ID", "META_PAGE_TOKEN", "META_IG_USER_ID")
     if not all(os.getenv(k) for k in need):
         sys.exit("Meta not set up. Run: uploadinator shorts meta-setup")
-    return S.MetaClient(os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"], os.environ["META_IG_USER_ID"])
+    from uploadinator.meta_engage import resolve_page_token
+    token = resolve_page_token(os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"])
+    return S.MetaClient(os.environ["META_PAGE_ID"], token, os.environ["META_IG_USER_ID"])
 
 
 @shorts.command()
@@ -224,7 +226,9 @@ def _env_meta():
     need = ("META_PAGE_ID", "META_PAGE_TOKEN", "META_IG_USER_ID")
     if not all(os.getenv(k) for k in need):
         return None
-    return S.MetaClient(os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"], os.environ["META_IG_USER_ID"])
+    from uploadinator.meta_engage import resolve_page_token
+    token = resolve_page_token(os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"])
+    return S.MetaClient(os.environ["META_PAGE_ID"], token, os.environ["META_IG_USER_ID"])
 
 
 def _env_drive():

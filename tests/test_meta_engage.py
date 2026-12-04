@@ -208,3 +208,11 @@ def test_unknown_authors_do_not_share_a_key(tmp_path):
     a.pop("from"), b.pop("from")
     _, out = run(tmp_path, FakeGraph(fb=[a, b]))
     assert out["queue"][0]["author_key"] is None and out["queue"][0]["first_time"] is None
+
+
+def test_hide_on_request(tmp_path):
+    seeded(tmp_path)
+    g = FakeGraph()
+    r = E.hide(tmp_path, g, [{"platform": "facebook", "id": "c1"}, {"platform": "instagram", "id": "i1"}])
+    assert r["hidden"] == 2 and ("c1", {"is_hidden": "true"}) in g.posts and ("i1", {"hide": "true"}) in g.posts
+    assert {"c1", "i1"} <= set(E.load_state(tmp_path)["hidden"])

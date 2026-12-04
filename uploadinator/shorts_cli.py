@@ -360,6 +360,10 @@ def cloud_request(path):
                     r["marked_done"] = len(req["done"])
                 ok = not r["errors"]
                 req = {"command": cmd, "replies": len(req.get("replies", []))}  # keep reply text out of results
+            elif cmd == "meta-hide":
+                from uploadinator import meta_engage as E
+                r = E.hide(C.STATE, E.Graph(_env_meta()), req.get("comments", []))
+                ok = not r["errors"]
             elif cmd == "meta-insights":
                 from uploadinator import meta_engage as E
                 from uploadinator import meta_insights as MI

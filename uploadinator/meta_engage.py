@@ -336,6 +336,25 @@ def reply(folder: Path, g: Graph, page_id: str, replies: list[dict], now: Option
     return {"replied": len(done), "skipped": skipped, "errors": errors}
 
 
+def hide(folder: Path, g: Graph, items: list[dict]) -> dict:
+    """Hide comments Ryan asked to hide (reversible in Business Suite)."""
+    st = load_state(folder)
+    done, errors = [], []
+    for it in items:
+        try:
+            if it["platform"] == "facebook":
+                g.post(it["id"], is_hidden="true")
+            else:
+                g.post(it["id"], hide="true")
+            done.append(it["id"])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{it.get('id')}: {e}")
+    st["hidden"] = list(set(st["hidden"]) | set(done))
+    st["handled"] = list(set(st["handled"]) | set(done))
+    save_state(folder, st)
+    return {"hidden": len(done), "errors": errors}
+
+
 def flag_done(folder: Path, ids: list[str]) -> None:
     """Mark ids handled without a reply (for example flagged items Ryan answered himself)."""
     st = load_state(folder)

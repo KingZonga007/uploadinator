@@ -545,3 +545,19 @@ def test_analytics_request_without_a_drive_file_is_refused(tmp_path, monkeypatch
     req.write_text(json.dumps({"command": "analytics"}))
     r = runner.invoke(main, ["cloud", "request", str(req)])
     assert r.exit_code == 1 and "drive_file" in (tmp_path / "requests" / "results" / "b.json").read_text()
+
+
+def test_meta_comments_every_two_hours_and_errors_reported():
+    t0 = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    calls = []
+
+    def mc():
+        calls.append(1)
+        return {"liked": 1, "errors": ["like c1: boom"]}
+    r1 = C.tick(None, FakeMeta(), lambda: "yt", lambda: None, lambda yt: None, now=t0, meta_comments_fn=mc)
+    C.tick(None, FakeMeta(), lambda: "yt", lambda: None, lambda yt: None, now=t0 + timedelta(minutes=60),
+           meta_comments_fn=mc)
+    C.tick(None, FakeMeta(), lambda: "yt", lambda: None, lambda yt: None, now=t0 + timedelta(minutes=121),
+           meta_comments_fn=mc)
+    assert len(calls) == 2
+    assert r1["meta_comments"] == {"liked": 1} and r1["errors"] == ["meta comments: like c1: boom"]

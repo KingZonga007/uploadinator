@@ -169,10 +169,12 @@ def finish(drive: Drive) -> list[str]:
 
 
 def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_fn: Callable,
-         comments_fn: Callable, now: Optional[datetime] = None) -> dict:
+         comments_fn: Callable, now: Optional[datetime] = None,
+         meta_comments_fn: Optional[Callable] = None) -> dict:
     """One scheduled pass. Each part runs independently so one failure doesn't block the rest."""
     now = now or datetime.now(timezone.utc)
-    report = {"meta": None, "devos": None, "comments": None, "finished": [], "errors": []}
+    report = {"meta": None, "devos": None, "comments": None, "meta_comments": None, "finished": [],
+              "errors": []}
 
     if S.load_log(STATE) and drive is not None and meta_client is not None:
         try:
@@ -202,6 +204,15 @@ def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_f
             report["comments"] = "ok"
         except Exception as e:  # noqa: BLE001
             report["errors"].append(f"comments: {redact(e)}")
+
+    if meta_client is not None and meta_comments_fn is not None and due("meta_comments", COMMENTS_EVERY, now):
+        try:
+            r = meta_comments_fn() or {}
+            stamp("meta_comments", now)
+            report["meta_comments"] = {k: v for k, v in r.items() if k != "errors"}
+            report["errors"] += [f"meta comments: {redact(e)}" for e in r.get("errors", [])]
+        except Exception as e:  # noqa: BLE001
+            report["errors"].append(f"meta comments: {redact(e)}")
 
     if drive is not None:
         try:
@@ -252,6 +263,23 @@ def analytics_services():
         json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]), scopes=READ_SCOPES)
     return (build("analyticsdata", "v1beta", credentials=creds, cache_discovery=False),
             build("searchconsole", "v1", credentials=creds, cache_discovery=False))
+
+
+def _drive_svc():
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]), scopes=["https://www.googleapis.com/auth/drive"])
+    return build("drive", "v3", credentials=creds, cache_discovery=False)
+
+
+def read_drive_json(file_id: str) -> dict:
+    """Read a JSON Drive file shared with the service account ({} if empty or not JSON)."""
+    try:
+        body = _drive_svc().files().get_media(fileId=file_id, supportsAllDrives=True).execute()
+        return json.loads(body.decode("utf-8") if isinstance(body, bytes) else body)
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def write_drive_json(file_id: str, data: dict) -> None:

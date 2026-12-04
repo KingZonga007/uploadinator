@@ -15,6 +15,16 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
 - Weekly review data, read-only (GA4 last 7 days vs previous 7, Search Console last 28 days):
   `{"command": "analytics", "drive_file": "1qRNIlNYzK7AxoW8xP6DhVZgyB7tcZGca"}`. The data goes only to
   that Drive file ("WCR analytics (latest).json" in WCR Reports); the result here just says it ran.
+- Facebook/Instagram comments now (same as the 2-hour tick step): `{"command": "meta-collect"}`. Likes
+  positive Facebook comments, hides spam, and writes the reply queue and flagged list to the private
+  Drive file in `cloud.json` (`meta_queue_file`, "WCR Meta comment queue.json"), never to this repo.
+- Post Claude-written replies from that queue (each written for that person; identical texts are
+  refused): `{"command": "meta-reply", "replies": [{"platform": "facebook", "id": "<comment id>",
+  "message": "...", "author_key": "<from queue>", "private": "optional one DM"}], "done": ["<ids
+  handled without a reply>"]}`. Add `"force": true` to a reply to answer a flagged comment.
+- Weekly Facebook/Instagram numbers and posts that tag WCR, read-only:
+  `{"command": "meta-insights", "drive_file": "1lAukEtyXrcf5hymw7K0ynKMSycSuZYwk"}`
+- Meta Page token scopes and expiry: `{"command": "meta-token"}`
 - Show the upload log: `{"command": "status"}`
 - Read-only check that Drive, YouTube and Meta keys work: `{"command": "check"}`
 

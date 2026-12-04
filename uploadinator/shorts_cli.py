@@ -270,7 +270,24 @@ def _run_tick() -> dict:
     meta = _env_meta()
     devos_fn = lambda: D.run(C.STATE, meta.fb_photo_post, render, echo=C.log)  # noqa: E731
     comments_fn = lambda yt: CM.run(C.STATE, yt, CM.load_matrix(C.STATE / CM.MATRIX_NAME), echo=C.log)  # noqa: E731
-    return C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn)
+    return C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn,
+                  meta_comments_fn=(lambda: _meta_collect(meta)) if C.settings().get("meta_queue_file") else None)
+
+
+def _meta_collect(meta) -> dict:
+    """Facebook/Instagram comments: like, hide spam, flag, queue (queue goes to private Drive file)."""
+    from uploadinator import cloud as C
+    from uploadinator import meta_engage as E
+    file_id = C.settings()["meta_queue_file"]
+    g = E.Graph(meta)
+    ig_user = None
+    try:
+        ig_user = g.get(meta.ig, fields="username").get("username")
+    except Exception:  # noqa: BLE001
+        pass
+    return E.collect(C.STATE, g, meta.page_id, meta.ig, echo=C.log, ig_username=ig_user,
+                     previous=C.read_drive_json(file_id),
+                     write_private=lambda data: C.write_drive_json(file_id, data))
 
 
 @cloud.command("tick")
@@ -325,6 +342,41 @@ def cloud_request(path):
                 r = {"written_to_drive": req["drive_file"], "ga4_ranges": data["ga4_ranges"],
                      "rows": {k: len(v) for k, v in data["ga4"].items()} |
                              {"sc_" + k: len(data["search_console"][k]) for k in ("queries", "pages")}}
+            elif cmd == "meta-collect":
+                meta = _env_meta()
+                if meta is None or not C.settings().get("meta_queue_file"):
+                    raise RuntimeError("Meta or cloud.json meta_queue_file is not configured")
+                r = _meta_collect(meta)
+                ok = not r.get("errors")
+            elif cmd == "meta-reply":
+                from uploadinator import meta_engage as E
+                meta = _env_meta()
+                if meta is None:
+                    raise RuntimeError("Meta is not configured")
+                r = E.reply(C.STATE, E.Graph(meta), meta.page_id, req.get("replies", []), echo=C.log)
+                if req.get("done"):
+                    E.flag_done(C.STATE, req["done"])
+                    r["marked_done"] = len(req["done"])
+                ok = not r["errors"]
+                req = {"command": cmd, "replies": len(req.get("replies", []))}  # keep reply text out of results
+            elif cmd == "meta-insights":
+                from uploadinator import meta_engage as E
+                from uploadinator import meta_insights as MI
+                if not req.get("drive_file"):
+                    raise ValueError("meta-insights needs drive_file: its data is private")
+                meta = _env_meta()
+                data = MI.report(E.Graph(meta), meta.page_id, meta.ig)
+                C.write_drive_json(req["drive_file"], data)
+                r = {"written_to_drive": req["drive_file"], "fb_posts": len(data["facebook"]["posts"]),
+                     "fb_reels": len(data["facebook"]["reels"]),
+                     "ig_media": len((data["instagram"] or {}).get("media", [])),
+                     "metric_errors": len(data["errors"])}
+            elif cmd == "meta-token":
+                from uploadinator import meta_engage as E
+                info = E.token_info(E.Graph(_env_meta()))
+                info["missing"] = [s for s in E.NEEDED_SCOPES if s not in info["scopes"]]
+                info["missing_optional"] = [s for s in E.OPTIONAL_SCOPES if s not in info["scopes"]]
+                r = info
             elif cmd == "transcript":
                 r = C.transcript(_env_youtube(), req["video"])
             elif cmd == "tick":

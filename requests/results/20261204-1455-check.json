@@ -1,0 +1,26 @@
+{
+  "request": {
+    "command": "check"
+  },
+  "ok": false,
+  "result": {
+    "drive": {
+      "ok": true,
+      "videos": [
+        "134W Better is one day.mp4"
+      ],
+      "posted_folder": true
+    },
+    "youtube": {
+      "ok": false,
+      "error": "('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
+    },
+    "meta": {
+      "ok": true,
+      "page": "West Coast Revival",
+      "instagram": "westcoastrevival"
+    }
+  },
+  "log": [],
+  "finished_at": "2026-12-04T21:54:40.092687+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "request": {
+    "command": "meta-hide",
+    "comments": [
+      {
+        "platform": "facebook",
+        "id": "1805883498212472_1708716914212809"
+      }
+    ]
+  },
+  "ok": true,
+  "result": {
+    "hidden": 1,
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-06T22:40:28.956579+00:00"
+}

@@ -1,45 +1,46 @@
 {
   "since": "2026-11-27T00:02:41.882791+00:00",
   "handled": [
-    "UgwUjMVyhccZ5dn8qxp4AaABAg",
-    "UgwLp22cfUzCpb-IGF54AaABAg",
-    "Ugy3VD2mrn6ifSB21nV4AaABAg",
-    "Ugwo5uREGmAGWoJoEbp4AaABAg",
-    "Ugwe99arKwwju_KPP_J4AaABAg",
-    "Ugy_5V0nIZzjwPpx-yN4AaABAg",
-    "UgxhM-edLkWcMyFElNV4AaABAg",
-    "Ugw_RIhNr6ftRJsiHAJ4AaABAg",
-    "UgxKSKANklr3OipqEWt4AaABAg",
-    "UgyVpK08TS1zYoGxfbN4AaABAg",
-    "UgyLhlFY0asWQkKjNcd4AaABAg",
-    "UgyEu0aHJHiw964WCxJ4AaABAg",
-    "UgweYozj2C-AlxbifbN4AaABAg",
-    "UgxFNhEmdjWidF-0nf54AaABAg",
-    "Ugzr1sLaHMLVJVJ3VL94AaABAg",
-    "UgxL85qv-Wn7NzH44MZ4AaABAg",
     "Ugz39kc3ATkkqDMKdaN4AaABAg",
-    "UgxNIPz1GIkiVKSWxBx4AaABAg",
-    "UgyT2gJKjwY9qwV_KEl4AaABAg",
-    "UgxRtjhQIpDfo9R18AJ4AaABAg",
-    "Ugx1rWgHWj00-wVmind4AaABAg",
-    "UgwIidC_2Txel-9Bz1J4AaABAg",
-    "Ugzpcnw5Ywlx67xYRPt4AaABAg",
-    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
-    "Ugw-33A9HEL4LAa9IX54AaABAg",
-    "UgwMJDBW_gf618wMfRR4AaABAg",
-    "UgwtQXj_V4nGPAAYh-x4AaABAg",
-    "UgyvKsFYe053GFxPMIl4AaABAg",
-    "Ugxcz0bXniHO9SZEHlZ4AaABAg",
-    "UgyapwCBj7d5Kg3I7vx4AaABAg",
-    "UgyYZWGu1XeJKjzMnJF4AaABAg",
-    "UgzOdMSzViI2fLciD014AaABAg",
-    "Ugw5vDNyVqmetSwIy2B4AaABAg",
-    "Ugz54xvXYT_VITbrNJZ4AaABAg",
-    "UgyiPIzLGllnMwlFd4F4AaABAg",
-    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
-    "UgwN5lk_zuxbAIKJnXF4AaABAg",
     "Ugxdb-HzweFJCC0u3Pp4AaABAg",
-    "UgxYf0tmgxLFz3QFnPB4AaABAg"
+    "UgwUjMVyhccZ5dn8qxp4AaABAg",
+    "UgyT2gJKjwY9qwV_KEl4AaABAg",
+    "UgzOdMSzViI2fLciD014AaABAg",
+    "UgyLhlFY0asWQkKjNcd4AaABAg",
+    "Ugwo5uREGmAGWoJoEbp4AaABAg",
+    "UgyVpK08TS1zYoGxfbN4AaABAg",
+    "Ugw5vDNyVqmetSwIy2B4AaABAg",
+    "Ugxq_UOsTlhYBaDDh7F4AaABAg",
+    "UgwtQXj_V4nGPAAYh-x4AaABAg",
+    "UgwIidC_2Txel-9Bz1J4AaABAg",
+    "Ugx6UFh2dsZUO_v_Ojl4AaABAg",
+    "Ugzr1sLaHMLVJVJ3VL94AaABAg",
+    "UgwMJDBW_gf618wMfRR4AaABAg",
+    "UgyYZWGu1XeJKjzMnJF4AaABAg",
+    "UgwLp22cfUzCpb-IGF54AaABAg",
+    "Ugzpcnw5Ywlx67xYRPt4AaABAg",
+    "Ugxcz0bXniHO9SZEHlZ4AaABAg",
+    "Ugy3VD2mrn6ifSB21nV4AaABAg",
+    "Ugw_RIhNr6ftRJsiHAJ4AaABAg",
+    "UgxRtjhQIpDfo9R18AJ4AaABAg",
+    "UgxYf0tmgxLFz3QFnPB4AaABAg",
+    "Ugw-33A9HEL4LAa9IX54AaABAg",
+    "UgxNIPz1GIkiVKSWxBx4AaABAg",
+    "Ugy_5V0nIZzjwPpx-yN4AaABAg",
+    "UgyvKsFYe053GFxPMIl4AaABAg",
+    "UgyiPIzLGllnMwlFd4F4AaABAg",
+    "UgyapwCBj7d5Kg3I7vx4AaABAg",
+    "UgwN5lk_zuxbAIKJnXF4AaABAg",
+    "UgxL85qv-Wn7NzH44MZ4AaABAg",
+    "UgxFNhEmdjWidF-0nf54AaABAg",
+    "UgxhM-edLkWcMyFElNV4AaABAg",
+    "UgxKSKANklr3OipqEWt4AaABAg",
+    "Ugx1rWgHWj00-wVmind4AaABAg",
+    "UgweYozj2C-AlxbifbN4AaABAg",
+    "Ugxaujp350HmUAE14ut4AaABAg",
+    "Ugwe99arKwwju_KPP_J4AaABAg",
+    "UgyEu0aHJHiw964WCxJ4AaABAg",
+    "Ugz54xvXYT_VITbrNJZ4AaABAg"
   ],
   "to_heart": [
     {
@@ -216,6 +217,11 @@
       "id": "UgxYf0tmgxLFz3QFnPB4AaABAg",
       "video": "fuvrGbrYFUQ",
       "text": "Amen\u2764\u2764\u2764  beautiful song btw\u2764\u2764\u2764\u2764"
+    },
+    {
+      "id": "Ugxaujp350HmUAE14ut4AaABAg",
+      "video": "fuvrGbrYFUQ",
+      "text": "Amen\u2764"
     }
   ],
   "flagged": [
@@ -234,7 +240,7 @@
       "reason": "empty"
     }
   ],
-  "last_run": "2026-12-06T13:00:26.387202+00:00",
+  "last_run": "2026-12-06T15:00:36.391029+00:00",
   "linked": [
     "UC1rEenmL-ek_PHNGtAkkvTQ",
     "UClRar-f-JfcciqpM8sch8Dw",
@@ -269,6 +275,7 @@
     "UCGOzB7-lOFGaTkImtnZi-5A",
     "UCCDBjIHC8fPDcZ_PmnqY2MA",
     "UCeHzrF0G0CA1WfCFRoCjjsQ",
-    "UCMgUIRNJlP0CmshUI84GWWw"
+    "UCMgUIRNJlP0CmshUI84GWWw",
+    "UCb6TCu0k1ZWdeyYd_ftBgAQ"
   ]
 }

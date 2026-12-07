@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "157W For God so loved the world.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "157W For God so loved the world.mp4",
+    "day": "2026-12-09",
+    "title": "For God so loved the world | West Coast Revival",
+    "youtube_at": "2026-12-09T18:00:00-07:00",
+    "meta_at": "2026-12-09T13:00:00-07:00",
+    "youtube": "lbGG7A4ZC5o",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+    "meta": false,
+    "facebook": null,
+    "instagram": null,
+    "meta_caption": "For God so loved the world | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-07T02:46:39.806552+00:00"
+}

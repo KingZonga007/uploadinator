@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "157W Rule in all our hearts alone.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "157W Rule in all our hearts alone.mp4",
+    "day": "2026-12-10",
+    "title": "Rule in all our hearts alone | West Coast Revival",
+    "youtube_at": "2026-12-10T18:00:00-07:00",
+    "meta_at": "2026-12-10T11:30:00-07:00",
+    "youtube": "_emSzAsVpSI",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+    "meta": false,
+    "facebook": null,
+    "instagram": null,
+    "meta_caption": "Rule in all our hearts alone | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-07T02:46:39.984735+00:00"
+}

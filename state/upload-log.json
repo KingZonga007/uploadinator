@@ -40,14 +40,12 @@
     "youtube_video_id": "QGNshdo09LM",
     "playlist_done": true,
     "related_done": true,
-    "meta_done": false,
+    "meta_done": true,
     "fb_post_id": "1844022826805302",
-    "ig_post_id": null,
+    "ig_post_id": "18038834654854697",
     "fb_missed": false,
     "ig_missed": false,
-    "errors": [
-      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    ]
+    "errors": []
   },
   "157W Born to reign in us forever.mp4": {
     "file": "157W Born to reign in us forever.mp4",

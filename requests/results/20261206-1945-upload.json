@@ -1,0 +1,113 @@
+{
+  "request": {
+    "command": "upload",
+    "start": "2026-12-07"
+  },
+  "ok": true,
+  "result": {
+    "new": [
+      "157W Apart from Him nothing was made that has been.mp4",
+      "157W Born to reign in us forever.mp4",
+      "157W For God so loved the world.mp4",
+      "157W Rule in all our hearts alone.mp4"
+    ],
+    "skipped": [],
+    "log": [
+      {
+        "file": "134W Better is one day.mp4",
+        "day": "2026-12-05",
+        "title": "Better is one day | West Coast Revival",
+        "youtube_at": "2026-12-05T10:00:00-07:00",
+        "meta_at": "2026-12-05T10:00:00-07:00",
+        "youtube": "dRiiKtTSxrk",
+        "playlist": true,
+        "related": true,
+        "related_to": "https://www.youtube.com/watch?v=oiTighdFvOA",
+        "meta": true,
+        "facebook": "1833276681346836",
+        "instagram": "18122562740591723",
+        "meta_caption": "Better is one day | West Coast Revival\nMorning Devotional #134\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "157W Apart from Him nothing was made that has been.mp4",
+        "day": "2026-12-07",
+        "title": "Apart from Him nothing was made that has been | West Coast Revival",
+        "youtube_at": "2026-12-07T16:00:00-07:00",
+        "meta_at": "2026-12-07T12:00:00-07:00",
+        "youtube": "QGNshdo09LM",
+        "playlist": true,
+        "related": false,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Apart from Him nothing was made that has been | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "157W Born to reign in us forever.mp4",
+        "day": "2026-12-08",
+        "title": "Born to reign in us forever | West Coast Revival",
+        "youtube_at": "2026-12-08T18:00:00-07:00",
+        "meta_at": "2026-12-08T12:00:00-07:00",
+        "youtube": "T9WR6SWgz6o",
+        "playlist": true,
+        "related": false,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Born to reign in us forever | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "157W For God so loved the world.mp4",
+        "day": "2026-12-09",
+        "title": "For God so loved the world | West Coast Revival",
+        "youtube_at": "2026-12-09T18:00:00-07:00",
+        "meta_at": "2026-12-09T13:00:00-07:00",
+        "youtube": "lbGG7A4ZC5o",
+        "playlist": true,
+        "related": false,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "For God so loved the world | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "157W Rule in all our hearts alone.mp4",
+        "day": "2026-12-10",
+        "title": "Rule in all our hearts alone | West Coast Revival",
+        "youtube_at": "2026-12-10T18:00:00-07:00",
+        "meta_at": "2026-12-10T11:30:00-07:00",
+        "youtube": "_emSzAsVpSI",
+        "playlist": true,
+        "related": false,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Rule in all our hearts alone | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      }
+    ]
+  },
+  "log": [
+    "Planned 157W Apart from Him nothing was made that has been.mp4: 2026-12-07 (YouTube 16:00, Facebook/Instagram 12:00 AZ)",
+    "Planned 157W Born to reign in us forever.mp4: 2026-12-08 (YouTube 18:00, Facebook/Instagram 12:00 AZ)",
+    "Planned 157W For God so loved the world.mp4: 2026-12-09 (YouTube 18:00, Facebook/Instagram 13:00 AZ)",
+    "Planned 157W Rule in all our hearts alone.mp4: 2026-12-10 (YouTube 18:00, Facebook/Instagram 11:30 AZ)",
+    "YouTube upload: 157W Apart from Him nothing was made that has been.mp4",
+    "Downloading from Drive: 157W Apart from Him nothing was made that has been.mp4",
+    "YouTube upload: 157W Born to reign in us forever.mp4",
+    "Downloading from Drive: 157W Born to reign in us forever.mp4",
+    "YouTube upload: 157W For God so loved the world.mp4",
+    "Downloading from Drive: 157W For God so loved the world.mp4",
+    "YouTube upload: 157W Rule in all our hearts alone.mp4",
+    "Downloading from Drive: 157W Rule in all our hearts alone.mp4"
+  ],
+  "finished_at": "2026-12-07T02:43:54.047720+00:00"
+}

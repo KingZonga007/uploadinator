@@ -1,0 +1,32 @@
+{
+  "request": {
+    "command": "analytics",
+    "drive_file": "1qRNIlNYzK7AxoW8xP6DhVZgyB7tcZGca"
+  },
+  "ok": true,
+  "result": {
+    "written_to_drive": "1qRNIlNYzK7AxoW8xP6DhVZgyB7tcZGca",
+    "ga4_ranges": [
+      {
+        "startDate": "2026-11-30",
+        "endDate": "2026-12-06",
+        "name": "last_7"
+      },
+      {
+        "startDate": "2026-11-23",
+        "endDate": "2026-11-29",
+        "name": "prev_7"
+      }
+    ],
+    "rows": {
+      "sessions_by_source": 24,
+      "key_events_by_event": 6,
+      "key_events_by_landing_page": 52,
+      "cpc_landing_pages": 14,
+      "sc_queries": 50,
+      "sc_pages": 50
+    }
+  },
+  "log": [],
+  "finished_at": "2026-12-07T22:09:19.818742+00:00"
+}

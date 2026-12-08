@@ -69,7 +69,9 @@
     "ig_post_id": null,
     "fb_missed": false,
     "ig_missed": false,
-    "errors": []
+    "errors": [
+      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    ]
   },
   "157W For God so loved the world.mp4": {
     "file": "157W For God so loved the world.mp4",

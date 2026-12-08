@@ -64,14 +64,12 @@
     "youtube_video_id": "T9WR6SWgz6o",
     "playlist_done": true,
     "related_done": true,
-    "meta_done": false,
+    "meta_done": true,
     "fb_post_id": "1467634522184634",
-    "ig_post_id": null,
+    "ig_post_id": "18235424995327751",
     "fb_missed": false,
     "ig_missed": false,
-    "errors": [
-      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    ]
+    "errors": []
   },
   "157W For God so loved the world.mp4": {
     "file": "157W For God so loved the world.mp4",

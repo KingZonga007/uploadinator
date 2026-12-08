@@ -1,0 +1,31 @@
+{
+  "request": {
+    "command": "meta-token"
+  },
+  "ok": true,
+  "result": {
+    "type": "PAGE",
+    "valid": true,
+    "scopes": [
+      "instagram_basic",
+      "instagram_content_publish",
+      "instagram_manage_comments",
+      "instagram_manage_insights",
+      "instagram_manage_messages",
+      "pages_manage_engagement",
+      "pages_manage_metadata",
+      "pages_manage_posts",
+      "pages_messaging",
+      "pages_read_engagement",
+      "pages_read_user_content",
+      "pages_show_list",
+      "public_profile",
+      "read_insights"
+    ],
+    "expires": "never",
+    "missing": [],
+    "missing_optional": []
+  },
+  "log": [],
+  "finished_at": "2026-12-08T20:25:22.784944+00:00"
+}

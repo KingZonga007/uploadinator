@@ -1,0 +1,692 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "tB0OniMDto0"
+  },
+  "ok": true,
+  "result": {
+    "video": "tB0OniMDto0",
+    "track": "asr",
+    "text": "Every day the battle for your [music] soul be. What will you love? Who will you serve? What will you worship? You're going to [music] worship something. Let it be Christ. As we sing this morning, let us fix our eyes upon Jesus. And may the songs we sing [music] draw our hearts to love him, to serve him, and be about the business of our king. She will bear a son, and you shall call his name [music] Jesus. For unto us a child is born, to us a son is given, and the government shall be upon [music] his shoulders, and his name shall be called Wonderful, Counselor, Mighty God, Everlasting Father, Prince of Peace. [music] Away in a manger, [music] no [singing] crib for a bed. The little Lord Jesus laid down his sweet [music] head. The stars in the [music] sky looked down [singing] where he lay. The little [music] Lord Jesus asleep on the hill. [music] The [music] cattle following, the [singing] baby away. One [music] little Lord Jesus. No crying he makes. I [music] love thee, Lord Jesus. Look down [music and singing] from the sky and stay by my cradle till morning is [music] light. [music] Be near me, Lord Jesus. [music] I [singing] ask thee to stay close [music] by me forever and love me, I [music and singing] pray. Bless all the dear children in thy [music and singing] tender care. And f us [music] for heaven to live with thee there. And f us for [music] heaven to live with thee there. Who has believed what he has heard from us? And to whom has the arm of the Lord been revealed? For he grew up before him like a young plant, and like a root out of dry ground, he had no form or majesty that we should look at him, and no beauty that we should desire him. He was despised and rejected by men. And she gave birth to her firstborn son and wrapped him in swaddling of clothes and laid him in a manger because [music] there was no place for them in the end. Silent night, holy night, all [music] is calm, all [singing] is bright. Round your virgin mother [music and singing] and child. Holy [music] inant so tender and [music and singing] bound. Sleep in heavenly peace. [music] Sleep in heavenly [music] peace. [music] [music] Silent [singing] night, holy [music] night, shephers quake at [music] the sun. Glory streams [singing and music] from heaven aar. Heavenly host sing halleluah. [music] Christ [singing] the savior is born. [music] Christ [music] the Savior is born. [music] Oh, our Savior is born. [music] Silent night, holy [music] night, son [music] of God, love [singing] pure life, great [music] be from thy holy face with the [music] dawn of redee. Being grace Jesus [music] Lord at [singing] thy birth. Jesus Lord at thy [music] birth. [music] [music] Silent night, [music] holy [singing] night, wonderous [music] star, let thy [music] light with the angels. Es let [music] us sing hallelujah to our king. Christ [music and singing] the Savior is born. [music] Christ the Savior is born. [music] Oh, Christ the Savior is [music and singing] born. Christ [music] the Savior is born. [music] A bruised reed he will not break and a faintly burning wick he will not quench. He will faithfully bring forth justice. And the word became flesh and dwelt among us. And we have seen his glory. Glory as of the only son from the father full of grace and truth. Have a wonderful Christmas season and go in the grace of God. Hit that subscribe button before you leave for more Worship is Warfare episodes and songs from West Coast Revival. To partner with us in our mission [music] of Christ exalting worship, you can give a taxdeductible donation at the link in the comments. Thanks so much for [music] joining us today.",
+    "lines": [
+      {
+        "t": 15,
+        "text": "Every day the battle for your [music]"
+      },
+      {
+        "t": 17,
+        "text": "soul be. What will you love? Who will"
+      },
+      {
+        "t": 20,
+        "text": "you serve? What will you worship? You're"
+      },
+      {
+        "t": 23,
+        "text": "going to [music] worship something. Let"
+      },
+      {
+        "t": 25,
+        "text": "it be Christ. As we sing this morning,"
+      },
+      {
+        "t": 29,
+        "text": "let us fix our eyes upon Jesus. And may"
+      },
+      {
+        "t": 33,
+        "text": "the songs we sing [music] draw our"
+      },
+      {
+        "t": 34,
+        "text": "hearts to love him, to serve him, and be"
+      },
+      {
+        "t": 37,
+        "text": "about the business of our king."
+      },
+      {
+        "t": 51,
+        "text": "She will bear a son,"
+      },
+      {
+        "t": 54,
+        "text": "and you shall call his name [music]"
+      },
+      {
+        "t": 56,
+        "text": "Jesus."
+      },
+      {
+        "t": 58,
+        "text": "For unto us a child is born, to us a son"
+      },
+      {
+        "t": 63,
+        "text": "is given, and the government shall be"
+      },
+      {
+        "t": 65,
+        "text": "upon [music] his shoulders, and his name"
+      },
+      {
+        "t": 68,
+        "text": "shall be called Wonderful, Counselor,"
+      },
+      {
+        "t": 72,
+        "text": "Mighty God, Everlasting Father, Prince"
+      },
+      {
+        "t": 76,
+        "text": "of Peace. [music]"
+      },
+      {
+        "t": 81,
+        "text": "Away"
+      },
+      {
+        "t": 82,
+        "text": "in a manger, [music] no [singing] crib"
+      },
+      {
+        "t": 86,
+        "text": "for a bed."
+      },
+      {
+        "t": 89,
+        "text": "The little Lord Jesus laid down his"
+      },
+      {
+        "t": 96,
+        "text": "sweet [music] head."
+      },
+      {
+        "t": 98,
+        "text": "The stars in the [music] sky"
+      },
+      {
+        "t": 102,
+        "text": "looked down [singing] where he lay."
+      },
+      {
+        "t": 107,
+        "text": "The little [music]"
+      },
+      {
+        "t": 108,
+        "text": "Lord Jesus"
+      },
+      {
+        "t": 111,
+        "text": "asleep on the hill."
+      },
+      {
+        "t": 116,
+        "text": "[music]"
+      },
+      {
+        "t": 121,
+        "text": "The [music] cattle"
+      },
+      {
+        "t": 124,
+        "text": "following,"
+      },
+      {
+        "t": 126,
+        "text": "the [singing] baby"
+      },
+      {
+        "t": 128,
+        "text": "away."
+      },
+      {
+        "t": 130,
+        "text": "One [music] little Lord Jesus. No crying"
+      },
+      {
+        "t": 136,
+        "text": "he makes."
+      },
+      {
+        "t": 138,
+        "text": "I [music] love thee, Lord Jesus."
+      },
+      {
+        "t": 142,
+        "text": "Look down [music and singing] from the"
+      },
+      {
+        "t": 145,
+        "text": "sky"
+      },
+      {
+        "t": 146,
+        "text": "and stay by my cradle till morning"
+      },
+      {
+        "t": 152,
+        "text": "is [music] light."
+      },
+      {
+        "t": 159,
+        "text": "[music]"
+      },
+      {
+        "t": 161,
+        "text": "Be near me, Lord Jesus. [music]"
+      },
+      {
+        "t": 165,
+        "text": "I [singing] ask thee to stay"
+      },
+      {
+        "t": 169,
+        "text": "close [music] by me forever"
+      },
+      {
+        "t": 173,
+        "text": "and love me, I [music and singing] pray."
+      },
+      {
+        "t": 177,
+        "text": "Bless all the dear children in thy"
+      },
+      {
+        "t": 182,
+        "text": "[music and singing]"
+      },
+      {
+        "t": 182,
+        "text": "tender care."
+      },
+      {
+        "t": 185,
+        "text": "And f us [music] for heaven to live with"
+      },
+      {
+        "t": 191,
+        "text": "thee there."
+      },
+      {
+        "t": 193,
+        "text": "And f us for [music]"
+      },
+      {
+        "t": 196,
+        "text": "heaven to live with thee there."
+      },
+      {
+        "t": 208,
+        "text": "Who has believed what he has heard from"
+      },
+      {
+        "t": 211,
+        "text": "us? And to whom has the arm of the Lord"
+      },
+      {
+        "t": 214,
+        "text": "been revealed?"
+      },
+      {
+        "t": 215,
+        "text": "For he grew up before him like a young"
+      },
+      {
+        "t": 218,
+        "text": "plant, and like a root out of dry"
+      },
+      {
+        "t": 221,
+        "text": "ground, he had no form or majesty that"
+      },
+      {
+        "t": 224,
+        "text": "we should look at him, and no beauty"
+      },
+      {
+        "t": 227,
+        "text": "that we should desire him. He was"
+      },
+      {
+        "t": 229,
+        "text": "despised and rejected by men."
+      },
+      {
+        "t": 233,
+        "text": "And she gave birth to her firstborn son"
+      },
+      {
+        "t": 237,
+        "text": "and wrapped him in swaddling of clothes"
+      },
+      {
+        "t": 239,
+        "text": "and laid him in a manger because [music]"
+      },
+      {
+        "t": 241,
+        "text": "there was no place for them in the end."
+      },
+      {
+        "t": 255,
+        "text": "Silent"
+      },
+      {
+        "t": 258,
+        "text": "night,"
+      },
+      {
+        "t": 260,
+        "text": "holy"
+      },
+      {
+        "t": 262,
+        "text": "night,"
+      },
+      {
+        "t": 265,
+        "text": "all [music]"
+      },
+      {
+        "t": 266,
+        "text": "is calm,"
+      },
+      {
+        "t": 269,
+        "text": "all [singing]"
+      },
+      {
+        "t": 271,
+        "text": "is bright."
+      },
+      {
+        "t": 274,
+        "text": "Round your virgin"
+      },
+      {
+        "t": 278,
+        "text": "mother [music and singing]"
+      },
+      {
+        "t": 280,
+        "text": "and child."
+      },
+      {
+        "t": 283,
+        "text": "Holy"
+      },
+      {
+        "t": 284,
+        "text": "[music]"
+      },
+      {
+        "t": 285,
+        "text": "inant so tender"
+      },
+      {
+        "t": 289,
+        "text": "and [music and singing] bound."
+      },
+      {
+        "t": 292,
+        "text": "Sleep"
+      },
+      {
+        "t": 293,
+        "text": "in heavenly"
+      },
+      {
+        "t": 296,
+        "text": "peace."
+      },
+      {
+        "t": 298,
+        "text": "[music]"
+      },
+      {
+        "t": 301,
+        "text": "Sleep in heavenly"
+      },
+      {
+        "t": 305,
+        "text": "[music] peace."
+      },
+      {
+        "t": 309,
+        "text": "[music]"
+      },
+      {
+        "t": 317,
+        "text": "[music]"
+      },
+      {
+        "t": 318,
+        "text": "Silent [singing]"
+      },
+      {
+        "t": 320,
+        "text": "night,"
+      },
+      {
+        "t": 322,
+        "text": "holy [music]"
+      },
+      {
+        "t": 324,
+        "text": "night,"
+      },
+      {
+        "t": 327,
+        "text": "shephers"
+      },
+      {
+        "t": 329,
+        "text": "quake"
+      },
+      {
+        "t": 331,
+        "text": "at [music]"
+      },
+      {
+        "t": 332,
+        "text": "the sun."
+      },
+      {
+        "t": 335,
+        "text": "Glory"
+      },
+      {
+        "t": 337,
+        "text": "streams [singing and music] from heaven"
+      },
+      {
+        "t": 341,
+        "text": "aar."
+      },
+      {
+        "t": 344,
+        "text": "Heavenly"
+      },
+      {
+        "t": 346,
+        "text": "host sing halleluah. [music]"
+      },
+      {
+        "t": 352,
+        "text": "Christ [singing]"
+      },
+      {
+        "t": 354,
+        "text": "the savior"
+      },
+      {
+        "t": 356,
+        "text": "is born. [music]"
+      },
+      {
+        "t": 361,
+        "text": "Christ [music]"
+      },
+      {
+        "t": 362,
+        "text": "the Savior"
+      },
+      {
+        "t": 364,
+        "text": "is born."
+      },
+      {
+        "t": 368,
+        "text": "[music]"
+      },
+      {
+        "t": 369,
+        "text": "Oh, our Savior"
+      },
+      {
+        "t": 372,
+        "text": "is born."
+      },
+      {
+        "t": 379,
+        "text": "[music]"
+      },
+      {
+        "t": 382,
+        "text": "Silent"
+      },
+      {
+        "t": 384,
+        "text": "night,"
+      },
+      {
+        "t": 386,
+        "text": "holy [music]"
+      },
+      {
+        "t": 388,
+        "text": "night,"
+      },
+      {
+        "t": 391,
+        "text": "son [music] of God,"
+      },
+      {
+        "t": 395,
+        "text": "love [singing]"
+      },
+      {
+        "t": 396,
+        "text": "pure life,"
+      },
+      {
+        "t": 399,
+        "text": "great [music]"
+      },
+      {
+        "t": 401,
+        "text": "be from thy holy face"
+      },
+      {
+        "t": 407,
+        "text": "with the [music] dawn of redee."
+      },
+      {
+        "t": 413,
+        "text": "Being grace"
+      },
+      {
+        "t": 415,
+        "text": "Jesus [music]"
+      },
+      {
+        "t": 418,
+        "text": "Lord at [singing] thy birth."
+      },
+      {
+        "t": 424,
+        "text": "Jesus"
+      },
+      {
+        "t": 426,
+        "text": "Lord at thy [music] birth."
+      },
+      {
+        "t": 435,
+        "text": "[music]"
+      },
+      {
+        "t": 446,
+        "text": "[music]"
+      },
+      {
+        "t": 449,
+        "text": "Silent"
+      },
+      {
+        "t": 451,
+        "text": "night, [music]"
+      },
+      {
+        "t": 453,
+        "text": "holy"
+      },
+      {
+        "t": 455,
+        "text": "[singing] night,"
+      },
+      {
+        "t": 457,
+        "text": "wonderous [music]"
+      },
+      {
+        "t": 459,
+        "text": "star,"
+      },
+      {
+        "t": 462,
+        "text": "let thy [music] light"
+      },
+      {
+        "t": 466,
+        "text": "with the angels. Es let [music]"
+      },
+      {
+        "t": 471,
+        "text": "us sing"
+      },
+      {
+        "t": 474,
+        "text": "hallelujah"
+      },
+      {
+        "t": 478,
+        "text": "to"
+      },
+      {
+        "t": 480,
+        "text": "our king."
+      },
+      {
+        "t": 482,
+        "text": "Christ [music and singing]"
+      },
+      {
+        "t": 484,
+        "text": "the Savior"
+      },
+      {
+        "t": 486,
+        "text": "is born."
+      },
+      {
+        "t": 488,
+        "text": "[music]"
+      },
+      {
+        "t": 491,
+        "text": "Christ the Savior"
+      },
+      {
+        "t": 494,
+        "text": "is born. [music]"
+      },
+      {
+        "t": 498,
+        "text": "Oh, Christ the Savior is"
+      },
+      {
+        "t": 503,
+        "text": "[music and singing] born."
+      },
+      {
+        "t": 507,
+        "text": "Christ [music] the Savior"
+      },
+      {
+        "t": 511,
+        "text": "is born."
+      },
+      {
+        "t": 519,
+        "text": "[music]"
+      },
+      {
+        "t": 526,
+        "text": "A bruised reed he will not break and a"
+      },
+      {
+        "t": 530,
+        "text": "faintly"
+      },
+      {
+        "t": 532,
+        "text": "burning wick he will not quench. He will"
+      },
+      {
+        "t": 535,
+        "text": "faithfully bring forth justice."
+      },
+      {
+        "t": 539,
+        "text": "And the word became flesh and dwelt"
+      },
+      {
+        "t": 542,
+        "text": "among us. And we have seen his glory."
+      },
+      {
+        "t": 546,
+        "text": "Glory as of the only son from the father"
+      },
+      {
+        "t": 549,
+        "text": "full of grace and truth."
+      },
+      {
+        "t": 553,
+        "text": "Have a wonderful Christmas season and go"
+      },
+      {
+        "t": 556,
+        "text": "in the grace of God. Hit that subscribe"
+      },
+      {
+        "t": 559,
+        "text": "button before you leave for more Worship"
+      },
+      {
+        "t": 561,
+        "text": "is Warfare episodes"
+      },
+      {
+        "t": 563,
+        "text": "and songs from West Coast Revival. To"
+      },
+      {
+        "t": 566,
+        "text": "partner with us in our mission [music]"
+      },
+      {
+        "t": 567,
+        "text": "of Christ exalting worship, you can give"
+      },
+      {
+        "t": 570,
+        "text": "a taxdeductible donation at the link in"
+      },
+      {
+        "t": 572,
+        "text": "the comments. Thanks so much for [music]"
+      },
+      {
+        "t": 574,
+        "text": "joining us today."
+      }
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-09T20:44:26.632865+00:00"
+}

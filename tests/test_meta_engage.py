@@ -202,6 +202,39 @@ def test_comment_seen_on_post_and_reel_is_queued_once(tmp_path):
     assert r["queued"] == 1 and len(out["queue"]) == 1 and r["liked"] == 1
 
 
+UNREADABLE = ("Meta API: {'message': \"(#100) Object does not exist, cannot be loaded due to missing "
+              "permission or reviewable feature, or does not support this operation.\", "
+              "'type': 'OAuthException', 'code': 100}")
+
+
+class ScheduledReelGraph(FakeGraph):
+    """A Reel the Shorts pipeline scheduled ahead is listed but its comments can't be read yet."""
+
+    def __init__(self, err=UNREADABLE, **kw):
+        super().__init__(**kw)
+        self.err = err
+
+    def pages(self, path, limit_pages=3, **params):
+        if path == f"{PAGE}/video_reels":
+            return [{"id": "sched1", "updated_time": ts(NOW)}]
+        if path == "sched1/comments":
+            raise RuntimeError(self.err)
+        return super().pages(path, limit_pages, **params)
+
+
+def test_unreadable_scheduled_reel_does_not_block_other_comments(tmp_path):
+    seeded(tmp_path)
+    r, out = run(tmp_path, ScheduledReelGraph(fb=[fbc("c1", "Amen, this blessed me today")]))
+    assert r["errors"] == [] and r["queued"] == 1 and len(out["queue"]) == 1
+
+
+def test_other_read_errors_still_reported(tmp_path):
+    seeded(tmp_path)
+    r, _ = run(tmp_path, ScheduledReelGraph(err="Meta API: {'code': 4, 'message': 'rate limit'}",
+                                            fb=[fbc("c1", "Amen")]))
+    assert any("facebook read" in e for e in r["errors"])
+
+
 def test_unknown_authors_do_not_share_a_key(tmp_path):
     seeded(tmp_path)
     a, b = fbc("c1", "Amen"), fbc("c2", "Beautiful")

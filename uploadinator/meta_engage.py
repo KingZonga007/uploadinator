@@ -129,8 +129,16 @@ def fb_comments(g: Graph, page_id: str, now: datetime) -> list[dict]:
         pass
     out = []
     for oid, caption in objs.items():
-        for c in g.pages(f"{oid}/comments", fields=FB_FIELDS, filter="toplevel",
-                         order="reverse_chronological", limit=100, limit_pages=2):
+        try:
+            items = g.pages(f"{oid}/comments", fields=FB_FIELDS, filter="toplevel",
+                            order="reverse_chronological", limit=100, limit_pages=2)
+        except RuntimeError as e:
+            # A Reel scheduled ahead by the Shorts pipeline is listed before it is live, and Meta
+            # answers #100 for its comments. Skip that one object; any other error still counts.
+            if "(#100)" in str(e):
+                continue
+            raise
+        for c in items:
             frm = c.get("from") or {}
             replies = (c.get("comments") or {}).get("data", [])
             out.append({

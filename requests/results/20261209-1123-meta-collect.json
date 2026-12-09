@@ -1,0 +1,19 @@
+{
+  "request": {
+    "command": "meta-collect"
+  },
+  "ok": false,
+  "result": {
+    "liked": 0,
+    "hidden": 0,
+    "flagged": 0,
+    "queued": 0,
+    "errors": [
+      "facebook read: Meta API: {'message': \"(#100) Object does not exist, cannot be loaded due to missing permission or reviewable feature, or does not support this operation. This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature or the 'Page Public Metadata Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages, https://developers.facebook.com/docs/apps/review/feature#reference-PAGES_ACCESS and https://developers.facebook.com/docs/apps/review/feature#page-public-metadata-access for details.\", 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AcZmFJO2N9GBMT4nyoHYkP_'}"
+    ]
+  },
+  "log": [
+    "ERROR facebook read: Meta API: {'message': \"(#100) Object does not exist, cannot be loaded due to missing permission or reviewable feature, or does not support this operation. This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature or the 'Page Public Metadata Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages, https://developers.facebook.com/docs/apps/review/feature#reference-PAGES_ACCESS and https://developers.facebook.com/docs/apps/review/feature#page-public-metadata-access for details.\", 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AcZmFJO2N9GBMT4nyoHYkP_'}"
+  ],
+  "finished_at": "2026-12-09T18:24:17.227425+00:00"
+}

@@ -92,9 +92,10 @@
     "fb_post_id": "1899418541484450",
     "ig_post_id": null,
     "fb_missed": false,
-    "ig_missed": false,
+    "ig_missed": true,
     "errors": [
-      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "instagram: missed post time by more than 6 hours"
     ]
   },
   "157W Rule in all our hearts alone.mp4": {

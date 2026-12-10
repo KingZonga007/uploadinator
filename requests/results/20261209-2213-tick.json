@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "tick"
+  },
+  "ok": true,
+  "result": {
+    "meta": "ok",
+    "devos": null,
+    "comments": "ok",
+    "meta_comments": {
+      "liked": 0,
+      "hidden": 0,
+      "flagged": 0,
+      "queued": 0
+    },
+    "finished": [],
+    "errors": [],
+    "oneoff": "ok"
+  },
+  "log": [
+    "Facebook schedule: wrap-2026-reel",
+    "Facebook schedule: wrap-2026-carousel"
+  ],
+  "finished_at": "2026-12-10T05:10:19.116696+00:00"
+}

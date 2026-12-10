@@ -1,0 +1,15 @@
+{
+  "request": {
+    "command": "meta-collect"
+  },
+  "ok": true,
+  "result": {
+    "liked": 0,
+    "hidden": 0,
+    "flagged": 0,
+    "queued": 0,
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-10T16:24:59.768666+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "request": {
+    "command": "post",
+    "id": "wrap-2026-carousel",
+    "kind": "carousel",
+    "when": "2026-12-12T10:00:00-07:00"
+  },
+  "ok": true,
+  "result": {
+    "kind": "carousel",
+    "when": "2026-12-12T10:00:00-07:00",
+    "media": [
+      "media/2026-wrapped/1.jpg",
+      "media/2026-wrapped/2.jpg",
+      "media/2026-wrapped/3.jpg",
+      "media/2026-wrapped/4.jpg",
+      "media/2026-wrapped/5.jpg",
+      "media/2026-wrapped/6.jpg"
+    ],
+    "caption": "We started West Coast Revival in 2003 wanting to write songs that tell the truth about Jesus. This year God carried them farther than we imagined.\nThank you for listening, saving and sharing. And to whoever was singing our songs in a SoHo karaoke room at 1:46 AM: we'd love to hear that story.\nIf these songs have helped you, follow us on Spotify.\n#WestCoastRevival #SpotifyWrapped #WorshipMusic",
+    "title": "",
+    "fb_id": null,
+    "ig_id": null,
+    "fb_missed": false,
+    "ig_missed": false,
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-10T05:01:58.281235+00:00"
+}

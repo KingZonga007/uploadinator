@@ -115,13 +115,11 @@
     "youtube_video_id": "_emSzAsVpSI",
     "playlist_done": true,
     "related_done": true,
-    "meta_done": false,
+    "meta_done": true,
     "fb_post_id": "1373856221413235",
-    "ig_post_id": null,
+    "ig_post_id": "18123657341586220",
     "fb_missed": false,
     "ig_missed": false,
-    "errors": [
-      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    ]
+    "errors": []
   }
 }

@@ -3,6 +3,7 @@ import json
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 import click
 
@@ -274,8 +275,27 @@ def _run_tick() -> dict:
     meta = _env_meta()
     devos_fn = lambda: D.run(C.STATE, meta.fb_photo_post, render, echo=C.log)  # noqa: E731
     comments_fn = lambda yt: CM.run(C.STATE, yt, CM.load_matrix(C.STATE / CM.MATRIX_NAME), echo=C.log)  # noqa: E731
-    return C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn,
-                  meta_comments_fn=(lambda: _meta_collect(meta)) if C.settings().get("meta_queue_file") else None)
+    report = C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn,
+                    meta_comments_fn=(lambda: _meta_collect(meta)) if C.settings().get("meta_queue_file") else None)
+    report["oneoff"] = _run_oneoff(meta, report["errors"])
+    return report
+
+
+def _run_oneoff(meta, errors: list) -> Optional[str]:
+    """One-off Reels/carousels queued by "post" requests (state/oneoff-posts.json)."""
+    from uploadinator import cloud as C
+    from uploadinator import oneoff as O
+    if meta is None or not O.load(C.STATE):
+        return None
+    try:
+        before = {k: set(v["errors"]) for k, v in O.load(C.STATE).items()}
+        after = O.run(C.STATE, meta, echo=C.log)
+        for k, v in after.items():
+            errors.extend(f"{k}: {e}" for e in v["errors"] if e not in before.get(k, set()))
+        return "ok"
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"oneoff: {C.redact(e)}")
+        return "failed"
 
 
 def _meta_collect(meta) -> dict:
@@ -388,6 +408,10 @@ def cloud_request(path):
                 r = info
             elif cmd == "transcript":
                 r = C.transcript(_env_youtube(), req["video"])
+            elif cmd == "post":
+                from uploadinator import oneoff as O
+                r = O.add(C.STATE, req)
+                req = {"command": cmd, "id": req.get("id"), "kind": req.get("kind"), "when": req.get("when")}
             elif cmd == "tick":
                 r = _run_tick()
                 ok = not r["errors"]

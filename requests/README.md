@@ -27,6 +27,12 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
 - Weekly Facebook/Instagram numbers and posts that tag WCR, read-only:
   `{"command": "meta-insights", "drive_file": "1lAukEtyXrcf5hymw7K0ynKMSycSuZYwk"}`
 - Meta Page token scopes and expiry: `{"command": "meta-token"}`
+- One-off Facebook + Instagram post (not a Short) at a set time. Commit the media under
+  `media/<slug>/` first (carousel images must be .jpg; Instagram fetches them from raw GitHub URLs):
+  `{"command": "post", "id": "wrap-2026-reel", "kind": "reel", "when": "2026-12-10T11:30:00-07:00",
+  "media": ["media/2026-wrapped/reel.mp4"], "title": "...", "caption": "..."}` or `"kind": "carousel"`
+  with 2 to 10 images. Queued in `state/oneoff-posts.json`; each tick schedules Facebook and publishes
+  Instagram when due.
 - Show the upload log: `{"command": "status"}`
 - Read-only check that Drive, YouTube and Meta keys work: `{"command": "check"}`
 

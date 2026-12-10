@@ -358,6 +358,51 @@ class MetaClient:
             "access_token": self.token}))
         return post["id"]
 
+    def fb_photos_post(self, image_paths: list[str], message: str, when: datetime) -> str:
+        """Scheduled Page feed post with several photos (Facebook's version of a carousel)."""
+        ids = []
+        for path in image_paths:
+            with open(path, "rb") as f:
+                ids.append(self._check(self.http.post(
+                    f"{GRAPH}/{self.page_id}/photos", timeout=120, files={"source": f},
+                    data={"published": "false", "temporary": "true", "access_token": self.token}))["id"])
+        post = self._check(self.http.post(f"{GRAPH}/{self.page_id}/feed", timeout=60, data={
+            "message": message, "attached_media": json.dumps([{"media_fbid": i} for i in ids]),
+            "published": "false", "scheduled_publish_time": int(when.timestamp()),
+            "access_token": self.token}))
+        return post["id"]
+
+    def _ig_wait(self, cid: str) -> None:
+        for _ in range(60):
+            st = self._check(self.http.get(f"{GRAPH}/{cid}", timeout=60,
+                                           params={"fields": "status_code", "access_token": self.token}))
+            if st.get("status_code") == "FINISHED":
+                return
+            if st.get("status_code") in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram processing failed: {st}")
+            self.sleep(5)
+        raise RuntimeError("Instagram processing timed out")
+
+    def ig_carousel(self, image_urls: list[str], caption: str, when: datetime, now=None) -> str:
+        """Publish an Instagram carousel at WHEN. Images are fetched by Instagram from public JPEG URLs."""
+        children = []
+        for url in image_urls:
+            c = self._check(self.http.post(f"{GRAPH}/{self.ig}/media", timeout=60, data={
+                "image_url": url, "is_carousel_item": "true", "access_token": self.token}))
+            self._ig_wait(c["id"])
+            children.append(c["id"])
+        parent = self._check(self.http.post(f"{GRAPH}/{self.ig}/media", timeout=60, data={
+            "media_type": "CAROUSEL", "children": ",".join(children), "caption": caption,
+            "access_token": self.token}))
+        self._ig_wait(parent["id"])
+        now = now or (lambda: datetime.now(timezone.utc))
+        wait = (when - now()).total_seconds()
+        if wait > 0:
+            self.sleep(wait)
+        pub = self._check(self.http.post(f"{GRAPH}/{self.ig}/media_publish", timeout=60,
+                                         data={"creation_id": parent["id"], "access_token": self.token}))
+        return pub["id"]
+
     def delete_post(self, post_id: str) -> None:
         self._check(self.http.delete(f"{GRAPH}/{post_id}", timeout=60, params={"access_token": self.token}))
 

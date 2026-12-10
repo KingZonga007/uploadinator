@@ -42,7 +42,7 @@ docs/                — per-platform credential setup guides
 See `README.md`. Production runs on GitHub Actions (`.github/workflows/tick.yml`, `command.yml`),
 with state in `state/` and Shorts in the "WCR Shorts" Google Drive folder. `cloud.json` is the
 on/off switch. Claude triggers uploads and Related-video marks by committing `requests/*.json`.
-Never commit secrets or video files. Run `pytest` before pushing.
+Never commit secrets or Shorts video files (public one-off post media under `media/` is the exception). Run `pytest` before pushing.
 
 ## Development
 

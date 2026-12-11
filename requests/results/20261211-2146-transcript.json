@@ -1,0 +1,12 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "KvEYFu7JERk"
+  },
+  "ok": false,
+  "result": {
+    "error": "<HttpError 404 when requesting https://youtube.googleapis.com/youtube/v3/captions?part=snippet&videoId=KvEYFu7JERk&alt=json returned \"The video identified by the <code>videoId</code> parameter could not be found.\". Details: \"[{'message': 'The video identified by the <code>videoId</code> parameter could not be found.', 'domain': 'youtube.caption', 'reason': 'videoNotFound', 'location': 'videoId', 'locationType': 'parameter'}]\">"
+  },
+  "log": [],
+  "finished_at": "2026-12-11T21:47:03.555446+00:00"
+}

@@ -250,6 +250,8 @@ def transcript(youtube, video_id: str) -> dict:
 
 
 GA4_PROPERTY = "properties/563525086"
+GOAL_EVENTS = ["chart_gate_view", "chart_signup", "sign_up", "generate_lead", "reminder_signup",
+               "outbound_listen", "chart_download", "video_play"]
 SC_SITE = "sc-domain:westcoastrevival.org"
 READ_SCOPES = ["https://www.googleapis.com/auth/analytics.readonly",
                "https://www.googleapis.com/auth/webmasters.readonly"]
@@ -325,7 +327,11 @@ def analytics(ga, sc, today: Optional[date] = None) -> dict:
         return _ga_rows(ga.properties().runReport(property=GA4_PROPERTY, body=body).execute())
 
     cpc = {"filter": {"fieldName": "sessionSourceMedium", "stringFilter": {"value": "google / cpc"}}}
+    # Goal events by eventCount: keyEvents only counts events marked as GA4 key events.
+    goals = {"filter": {"fieldName": "eventName", "inListFilter": {"values": GOAL_EVENTS}}}
     ga4 = {
+        "goal_events": report(["eventName"], ["eventCount"], goals),
+        "goal_events_cpc": report(["eventName"], ["eventCount"], {"andGroup": {"expressions": [goals, cpc]}}),
         "sessions_by_source": report(["sessionSourceMedium"], ["sessions", "engagedSessions", "keyEvents"]),
         "key_events_by_event": report(["eventName"], ["keyEvents"]),
         "key_events_by_landing_page": report(["landingPage"], ["sessions", "keyEvents"]),

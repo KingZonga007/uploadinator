@@ -512,7 +512,7 @@ def test_analytics_pulls_ga4_week_over_week_and_search_console_28_days():
     assert body["dateRanges"] == [{"startDate": "2026-11-23", "endDate": "2026-11-29", "name": "last_7"},
                                   {"startDate": "2026-11-16", "endDate": "2026-11-22", "name": "prev_7"}]
     assert set(r["ga4"]) == {"sessions_by_source", "key_events_by_event", "key_events_by_landing_page",
-                             "cpc_landing_pages"}
+                             "cpc_landing_pages", "goal_events", "goal_events_cpc"}
     row = r["ga4"]["sessions_by_source"][0]
     assert row["sessionSourceMedium"] == "google / cpc" and row["sessions"] == 12
     site, q = sc.calls[0]
@@ -521,6 +521,20 @@ def test_analytics_pulls_ga4_week_over_week_and_search_console_28_days():
     assert r["search_console"]["queries"][0] == {"query": "behold our god chords", "clicks": 3,
                                                  "impressions": 40, "ctr": 0.075, "position": 4.2}
     assert "pages" in r["search_console"]
+
+
+def test_analytics_counts_goal_events_even_when_they_are_not_key_events():
+    """The review reports email signups (chart_gate_view -> chart_signup, sign_up, generate_lead)
+    and listen clicks. keyEvents only counts GA4 key events, so the goal events need eventCount."""
+    ga, sc = FakeGA(), FakeSC()
+    C.analytics(ga, sc, today=date(2026, 12, 11))
+    goal = [b for _, b in ga.bodies if b["metrics"] == [{"name": "eventCount"}]]
+    assert len(goal) == 2
+    names = set(goal[0]["dimensionFilter"]["filter"]["inListFilter"]["values"])
+    assert {"chart_gate_view", "chart_signup", "sign_up", "generate_lead", "reminder_signup",
+            "outbound_listen", "chart_download"} <= names
+    cpc = goal[1]["dimensionFilter"]["andGroup"]["expressions"]
+    assert {"fieldName": "sessionSourceMedium", "stringFilter": {"value": "google / cpc"}} in [e["filter"] for e in cpc]
 
 
 def test_analytics_request_writes_data_to_drive_only_never_to_the_public_repo(tmp_path, monkeypatch):

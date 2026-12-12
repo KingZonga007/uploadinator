@@ -1,0 +1,395 @@
+{
+  "request": {
+    "command": "upload",
+    "start": "2026-12-26"
+  },
+  "ok": true,
+  "result": {
+    "new": [],
+    "skipped": [],
+    "log": [
+      {
+        "file": "134W Better is one day.mp4",
+        "day": "2026-12-05",
+        "title": "Better is one day | West Coast Revival",
+        "youtube_at": "2026-12-05T10:00:00-07:00",
+        "meta_at": "2026-12-05T10:00:00-07:00",
+        "youtube": "dRiiKtTSxrk",
+        "playlist": true,
+        "related": true,
+        "related_to": "https://www.youtube.com/watch?v=oiTighdFvOA",
+        "meta": true,
+        "facebook": "1833276681346836",
+        "instagram": "18122562740591723",
+        "meta_caption": "Better is one day | West Coast Revival\nMorning Devotional #134\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "157W Apart from Him nothing was made that has been.mp4",
+        "day": "2026-12-07",
+        "title": "Apart from Him nothing was made that has been | West Coast Revival",
+        "youtube_at": "2026-12-07T16:00:00-07:00",
+        "meta_at": "2026-12-07T12:00:00-07:00",
+        "youtube": "QGNshdo09LM",
+        "playlist": true,
+        "related": true,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": true,
+        "facebook": "1844022826805302",
+        "instagram": "18038834654854697",
+        "meta_caption": "Apart from Him nothing was made that has been | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "157W Born to reign in us forever.mp4",
+        "day": "2026-12-08",
+        "title": "Born to reign in us forever | West Coast Revival",
+        "youtube_at": "2026-12-08T18:00:00-07:00",
+        "meta_at": "2026-12-08T12:00:00-07:00",
+        "youtube": "T9WR6SWgz6o",
+        "playlist": true,
+        "related": true,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": true,
+        "facebook": "1467634522184634",
+        "instagram": "18235424995327751",
+        "meta_caption": "Born to reign in us forever | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "157W For God so loved the world.mp4",
+        "day": "2026-12-09",
+        "title": "For God so loved the world | West Coast Revival",
+        "youtube_at": "2026-12-09T18:00:00-07:00",
+        "meta_at": "2026-12-09T13:00:00-07:00",
+        "youtube": "lbGG7A4ZC5o",
+        "playlist": true,
+        "related": true,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": false,
+        "facebook": "1899418541484450",
+        "instagram": null,
+        "meta_caption": "For God so loved the world | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+          "instagram: missed post time by more than 6 hours"
+        ]
+      },
+      {
+        "file": "157W Rule in all our hearts alone.mp4",
+        "day": "2026-12-10",
+        "title": "Rule in all our hearts alone | West Coast Revival",
+        "youtube_at": "2026-12-10T18:00:00-07:00",
+        "meta_at": "2026-12-10T11:30:00-07:00",
+        "youtube": "_emSzAsVpSI",
+        "playlist": true,
+        "related": true,
+        "related_to": "https://www.youtube.com/watch?v=MOcRUiH6k94",
+        "meta": true,
+        "facebook": "1373856221413235",
+        "instagram": "18123657341586220",
+        "meta_caption": "Rule in all our hearts alone | West Coast Revival\nMorning Devotional #157\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "158W For Christ is born of Mary.mp4",
+        "day": "2026-12-11",
+        "title": "For Christ is born of Mary | West Coast Revival",
+        "youtube_at": "2026-12-11T18:45:00-07:00",
+        "meta_at": "2026-12-11T19:00:00-07:00",
+        "youtube": "eO4MW40V6hM",
+        "playlist": true,
+        "related": false,
+        "related_to": "https://www.youtube.com/watch?v=95bn-0tpCjE",
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "For Christ is born of Mary | West Coast Revival\nMorning Devotional #158\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "161W He comes to make His blessings flow.mp4",
+        "day": "2026-12-12",
+        "title": "He comes to make His blessings flow | West Coast Revival",
+        "youtube_at": "2026-12-12T10:00:00-07:00",
+        "meta_at": "2026-12-12T10:00:00-07:00",
+        "youtube": "_S8rPzcuYBA",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "He comes to make His blessings flow | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "162W Glorious now behold Him arise.mp4",
+        "day": "2026-12-13",
+        "title": "Glorious now behold Him arise | West Coast Revival",
+        "youtube_at": "2026-12-13T16:00:00-07:00",
+        "meta_at": "2026-12-13T12:00:00-07:00",
+        "youtube": "iU5ENmiIC00",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Glorious now behold Him arise | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "161W He rules the world.mp4",
+        "day": "2026-12-14",
+        "title": "He rules the world | West Coast Revival",
+        "youtube_at": "2026-12-14T16:00:00-07:00",
+        "meta_at": "2026-12-14T12:00:00-07:00",
+        "youtube": "hcuj8ExaIWU",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "He rules the world | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "162W Go tell it.mp4",
+        "day": "2026-12-15",
+        "title": "Go tell it | West Coast Revival",
+        "youtube_at": "2026-12-15T18:00:00-07:00",
+        "meta_at": "2026-12-15T12:00:00-07:00",
+        "youtube": "ia9cx0bnGA8",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Go tell it | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "161W Joy to the world.mp4",
+        "day": "2026-12-16",
+        "title": "Joy to the world | West Coast Revival",
+        "youtube_at": "2026-12-16T18:00:00-07:00",
+        "meta_at": "2026-12-16T13:00:00-07:00",
+        "youtube": "SuVxYtRVvd8",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Joy to the world | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "162W God sent us salvation.mp4",
+        "day": "2026-12-17",
+        "title": "God sent us salvation | West Coast Revival",
+        "youtube_at": "2026-12-17T18:00:00-07:00",
+        "meta_at": "2026-12-17T11:30:00-07:00",
+        "youtube": "MFa0LvceL1M",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "God sent us salvation | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "161W Shepherds why this jubilee.mp4",
+        "day": "2026-12-18",
+        "title": "Shepherds why this jubilee | West Coast Revival",
+        "youtube_at": "2026-12-18T15:00:00-07:00",
+        "meta_at": "2026-12-18T11:00:00-07:00",
+        "youtube": "F1lE8vraFvY",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Shepherds why this jubilee | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "158W This this is Christ the King.mp4",
+        "day": "2026-12-19",
+        "title": "This this is Christ the King | West Coast Revival",
+        "youtube_at": "2026-12-19T10:00:00-07:00",
+        "meta_at": "2026-12-19T10:00:00-07:00",
+        "youtube": "X4gUDQWAcCE",
+        "playlist": true,
+        "related": false,
+        "related_to": "https://www.youtube.com/watch?v=95bn-0tpCjE",
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "This this is Christ the King | West Coast Revival\nMorning Devotional #158\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": []
+      },
+      {
+        "file": "161W Star of wonder.mp4",
+        "day": "2026-12-20",
+        "title": "Star of wonder | West Coast Revival",
+        "youtube_at": "2026-12-20T16:00:00-07:00",
+        "meta_at": "2026-12-20T12:00:00-07:00",
+        "youtube": "-vqEgI9VW3A",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Star of wonder | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "162W King forever ceasing never.mp4",
+        "day": "2026-12-21",
+        "title": "King forever ceasing never | West Coast Revival",
+        "youtube_at": "2026-12-21T16:00:00-07:00",
+        "meta_at": "2026-12-21T12:00:00-07:00",
+        "youtube": "FHjE1S-VUHg",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "King forever ceasing never | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "161W The Savior reigns.mp4",
+        "day": "2026-12-22",
+        "title": "The Savior reigns | West Coast Revival",
+        "youtube_at": "2026-12-22T18:00:00-07:00",
+        "meta_at": "2026-12-22T12:00:00-07:00",
+        "youtube": "K8uiyDl6Qv4",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "The Savior reigns | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "162W Sealed in the stone cold tomb.mp4",
+        "day": "2026-12-23",
+        "title": "Sealed in the stone cold tomb | West Coast Revival",
+        "youtube_at": "2026-12-23T18:00:00-07:00",
+        "meta_at": "2026-12-23T13:00:00-07:00",
+        "youtube": "KpLd7iVlbyo",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Sealed in the stone cold tomb | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "161W Worshiping God most high .mp4",
+        "day": "2026-12-24",
+        "title": "Worshiping God most high | West Coast Revival",
+        "youtube_at": "2026-12-24T18:00:00-07:00",
+        "meta_at": "2026-12-24T11:30:00-07:00",
+        "youtube": "bu0jw9SqQPw",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "Worshiping God most high | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      },
+      {
+        "file": "162W We three kings.mp4",
+        "day": "2026-12-25",
+        "title": "We three kings | West Coast Revival",
+        "youtube_at": "2026-12-25T15:00:00-07:00",
+        "meta_at": "2026-12-25T11:00:00-07:00",
+        "youtube": "3oWsH4pZm24",
+        "playlist": true,
+        "related": false,
+        "related_to": null,
+        "meta": false,
+        "facebook": null,
+        "instagram": null,
+        "meta_caption": "We three kings | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+        "errors": [
+          "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+        ]
+      }
+    ]
+  },
+  "log": [
+    "YouTube upload: 158W For Christ is born of Mary.mp4",
+    "Downloading from Drive: 158W For Christ is born of Mary.mp4",
+    "YouTube upload: 161W He comes to make His blessings flow.mp4",
+    "Downloading from Drive: 161W He comes to make His blessings flow.mp4",
+    "YouTube upload: 162W Glorious now behold Him arise.mp4",
+    "Downloading from Drive: 162W Glorious now behold Him arise.mp4",
+    "YouTube upload: 161W He rules the world.mp4",
+    "Downloading from Drive: 161W He rules the world.mp4",
+    "YouTube upload: 162W Go tell it.mp4",
+    "Downloading from Drive: 162W Go tell it.mp4",
+    "YouTube upload: 161W Joy to the world.mp4",
+    "Downloading from Drive: 161W Joy to the world.mp4",
+    "YouTube upload: 162W God sent us salvation.mp4",
+    "Downloading from Drive: 162W God sent us salvation.mp4",
+    "YouTube upload: 161W Shepherds why this jubilee.mp4",
+    "Downloading from Drive: 161W Shepherds why this jubilee.mp4",
+    "YouTube upload: 158W This this is Christ the King.mp4",
+    "Downloading from Drive: 158W This this is Christ the King.mp4",
+    "YouTube upload: 161W Star of wonder.mp4",
+    "Downloading from Drive: 161W Star of wonder.mp4",
+    "YouTube upload: 162W King forever ceasing never.mp4",
+    "Downloading from Drive: 162W King forever ceasing never.mp4",
+    "YouTube upload: 161W The Savior reigns.mp4",
+    "Downloading from Drive: 161W The Savior reigns.mp4",
+    "YouTube upload: 162W Sealed in the stone cold tomb.mp4",
+    "Downloading from Drive: 162W Sealed in the stone cold tomb.mp4",
+    "YouTube upload: 161W Worshiping God most high .mp4",
+    "Downloading from Drive: 161W Worshiping God most high .mp4",
+    "YouTube upload: 162W We three kings.mp4",
+    "Downloading from Drive: 162W We three kings.mp4"
+  ],
+  "finished_at": "2026-12-12T01:03:26.908575+00:00"
+}

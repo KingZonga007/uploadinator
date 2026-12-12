@@ -30,6 +30,8 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -q -e .
+      # Instagram fallback re-encodes rejected Shorts with ffmpeg.
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Run requests
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

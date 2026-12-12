@@ -269,3 +269,63 @@ def test_clean_token_and_redact():
     assert clean_token(t * 3) == t
     assert clean_token(f"  {t}\n") == t
     assert "EAA" not in redact("Malformed access token EAAT8wxk0Ol8BTJ3WAFSatuG0EB8jz9P55", "x")
+
+
+class RejectingMeta(FakeMeta):
+    """Instagram rejects the original file (as Meta did for 157W and 158W) but takes a re-encoded copy."""
+
+    def ig_publish(self, path, caption, when):
+        if not Path(path).name.startswith("ig-"):
+            raise RuntimeError('Meta API: {"debug_info":{"retriable":false,"type":"ProcessingFailedError",'
+                               '"message":"Request processing failed"}}')
+        return super().ig_publish(path, caption, when)
+
+
+def test_meta_ig_retries_with_reencoded_copy_when_meta_rejects_file(tmp_path):
+    name = _planned(tmp_path)
+    when = datetime.fromisoformat(S.load_log(tmp_path)[name].meta_at)
+    m = RejectingMeta()
+    made = []
+
+    def reencode(path):
+        out = Path(path).with_name("ig-" + Path(path).name)
+        out.write_bytes(b"y")
+        made.append(out.name)
+        return str(out)
+
+    log = S.meta_run(tmp_path, m, now=when - timedelta(minutes=5), echo=lambda x: None, ig_reencode=reencode)
+    assert made == ["ig-" + name]
+    assert log[name].ig_post_id == "ig1"
+    assert not [e for e in log[name].errors if e.startswith("instagram")]
+
+
+def test_meta_ig_other_errors_do_not_reencode(tmp_path):
+    name = _planned(tmp_path)
+    when = datetime.fromisoformat(S.load_log(tmp_path)[name].meta_at)
+
+    class Down(FakeMeta):
+        def ig_publish(self, path, caption, when):
+            raise RuntimeError("Meta API: rate limited")
+
+    made = []
+    log = S.meta_run(tmp_path, Down(), now=when - timedelta(minutes=5), echo=lambda x: None,
+                     ig_reencode=lambda p: made.append(p) or p)
+    assert made == [] and log[name].ig_post_id is None
+
+
+def test_ig_reencode_runs_ffmpeg_to_instagram_spec(tmp_path, monkeypatch):
+    src = tmp_path / "158W Song.mp4"
+    src.write_bytes(b"x")
+    seen = {}
+
+    def fake_run(cmd, check, capture_output):
+        seen["cmd"] = cmd
+        Path(cmd[-1]).write_bytes(b"y")
+
+    monkeypatch.setattr(S.subprocess, "run", fake_run)
+    out = S.ig_reencode(str(src))
+    cmd = seen["cmd"]
+    assert cmd[0] == "ffmpeg" and str(src) in cmd and out == cmd[-1] and Path(out).exists()
+    for flag in ("libx264", "aac", "+faststart", "yuv420p"):
+        assert flag in cmd
+    assert Path(out) != src

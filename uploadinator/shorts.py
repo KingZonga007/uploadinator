@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import shutil
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -430,8 +431,27 @@ class MetaClient:
         return pub["id"]
 
 
+def ig_reencode(path: str) -> str:
+    """Instagram-safe copy of a video: H.264 + AAC, 1080 wide max, 30 fps, faststart. Returns its path."""
+    src = Path(path)
+    out = src.with_name(f"ig-{src.stem}.mp4")
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error", "-i", str(src),
+        "-vf", "scale='min(1080,iw)':-2,fps=30,format=yuv420p",
+        "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "20",
+        "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart", str(out),
+    ], check=True, capture_output=True)
+    return str(out)
+
+
+_default_ig_reencode = ig_reencode
+
+
 def meta_run(folder: Path, client, now: Optional[datetime] = None, echo=print,
-             path_for: Optional[Callable[[str], str]] = None) -> dict[str, Short]:
+             path_for: Optional[Callable[[str], str]] = None,
+             ig_reencode: Optional[Callable[[str], str]] = None) -> dict[str, Short]:
     """Schedule Facebook reels within range; publish Instagram reels that are due. Safe to run often.
 
     path_for(name) returns a local path to the video; it is only called when a file is needed
@@ -440,6 +460,7 @@ def meta_run(folder: Path, client, now: Optional[datetime] = None, echo=print,
     folder = Path(folder)
     path_for = path_for or (lambda name: str(folder / name))
     now = now or datetime.now(timezone.utc)
+    reencode = ig_reencode or _default_ig_reencode
     log = load_log(folder)
     for name, s in sorted(log.items(), key=lambda kv: kv[1].day):
         when = datetime.fromisoformat(s.meta_at)
@@ -463,7 +484,13 @@ def meta_run(folder: Path, client, now: Optional[datetime] = None, echo=print,
             elif when - now <= IG_LEAD:
                 try:
                     echo(f"Instagram publish: {name}")
-                    s.ig_post_id = client.ig_publish(path_for(name), s.meta_caption, when)
+                    try:
+                        s.ig_post_id = client.ig_publish(path_for(name), s.meta_caption, when)
+                    except Exception as e:  # Meta rejects some camera files; retry once re-encoded
+                        if "ProcessingFailedError" not in str(e):
+                            raise
+                        echo(f"  Instagram rejected the file, re-encoding: {name}")
+                        s.ig_post_id = client.ig_publish(reencode(path_for(name)), s.meta_caption, when)
                     _set_error(s, "instagram", None)
                 except Exception as e:
                     _set_error(s, "instagram", e)

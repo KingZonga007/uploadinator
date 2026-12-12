@@ -1,0 +1,42 @@
+{
+  "request": {
+    "command": "check"
+  },
+  "ok": true,
+  "result": {
+    "drive": {
+      "ok": true,
+      "videos": [
+        "158W For Christ is born of Mary.mp4",
+        "158W This this is Christ the King.mp4",
+        "161W He comes to make His blessings flow.mp4",
+        "161W He rules the world.mp4",
+        "161W Joy to the world.mp4",
+        "161W Shepherds why this jubilee.mp4",
+        "161W Star of wonder.mp4",
+        "161W The Savior reigns.mp4",
+        "161W Worshiping God most high .mp4",
+        "162W Glorious now behold Him arise.mp4",
+        "162W Go tell it.mp4",
+        "162W God sent us salvation.mp4",
+        "162W King forever ceasing never.mp4",
+        "162W Sealed in the stone cold tomb.mp4",
+        "162W We three kings.mp4"
+      ],
+      "posted_folder": true
+    },
+    "youtube": {
+      "ok": true,
+      "channel": [
+        "West Coast Revival"
+      ]
+    },
+    "meta": {
+      "ok": true,
+      "page": "West Coast Revival",
+      "instagram": "westcoastrevival"
+    }
+  },
+  "log": [],
+  "finished_at": "2026-12-12T00:35:04.552021+00:00"
+}

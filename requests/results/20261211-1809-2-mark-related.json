@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "158W This this is Christ the King.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "158W This this is Christ the King.mp4",
+    "day": "2026-12-19",
+    "title": "This this is Christ the King | West Coast Revival",
+    "youtube_at": "2026-12-19T10:00:00-07:00",
+    "meta_at": "2026-12-19T10:00:00-07:00",
+    "youtube": "X4gUDQWAcCE",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=95bn-0tpCjE",
+    "meta": false,
+    "facebook": "1149940871175086",
+    "instagram": null,
+    "meta_caption": "This this is Christ the King | West Coast Revival\nMorning Devotional #158\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-12T01:10:14.420722+00:00"
+}

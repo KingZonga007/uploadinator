@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "158W For Christ is born of Mary.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "158W For Christ is born of Mary.mp4",
+    "day": "2026-12-11",
+    "title": "For Christ is born of Mary | West Coast Revival",
+    "youtube_at": "2026-12-11T18:45:00-07:00",
+    "meta_at": "2026-12-11T19:00:00-07:00",
+    "youtube": "eO4MW40V6hM",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=95bn-0tpCjE",
+    "meta": false,
+    "facebook": "2052076542153738",
+    "instagram": null,
+    "meta_caption": "For Christ is born of Mary | West Coast Revival\nMorning Devotional #158\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-12T01:10:14.130533+00:00"
+}

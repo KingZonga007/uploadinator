@@ -139,14 +139,12 @@
     "youtube_video_id": "eO4MW40V6hM",
     "playlist_done": true,
     "related_done": true,
-    "meta_done": false,
+    "meta_done": true,
     "fb_post_id": "2052076542153738",
-    "ig_post_id": null,
+    "ig_post_id": "18121101584597847",
     "fb_missed": false,
     "ig_missed": false,
-    "errors": [
-      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    ]
+    "errors": []
   },
   "161W He comes to make His blessings flow.mp4": {
     "file": "161W He comes to make His blessings flow.mp4",

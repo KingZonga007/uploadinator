@@ -193,10 +193,11 @@
     "fb_post_id": "2047759792557491",
     "ig_post_id": null,
     "fb_missed": false,
-    "ig_missed": false,
+    "ig_missed": true,
     "errors": [
       "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick",
-      "instagram: '162W Glorious now behold Him arise.mp4' is not in the WCR Shorts Drive folder"
+      "instagram: '162W Glorious now behold Him arise.mp4' is not in the WCR Shorts Drive folder",
+      "instagram: missed post time by more than 6 hours"
     ]
   },
   "161W He rules the world.mp4": {

@@ -1,0 +1,12 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "jJ1wbuhUvNM"
+  },
+  "ok": false,
+  "result": {
+    "error": "no English captions on jJ1wbuhUvNM"
+  },
+  "log": [],
+  "finished_at": "2026-12-16T21:48:37.957469+00:00"
+}

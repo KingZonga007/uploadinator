@@ -277,10 +277,11 @@
     "fb_post_id": "1656379699597665",
     "ig_post_id": null,
     "fb_missed": false,
-    "ig_missed": false,
+    "ig_missed": true,
     "errors": [
       "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick",
-      "instagram: '161W Joy to the world.mp4' is not in the WCR Shorts Drive folder"
+      "instagram: '161W Joy to the world.mp4' is not in the WCR Shorts Drive folder",
+      "instagram: missed post time by more than 6 hours"
     ]
   },
   "162W God sent us salvation.mp4": {

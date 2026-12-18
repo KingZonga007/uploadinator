@@ -305,10 +305,11 @@
     "fb_post_id": "1744287320362119",
     "ig_post_id": null,
     "fb_missed": false,
-    "ig_missed": false,
+    "ig_missed": true,
     "errors": [
       "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick",
-      "instagram: '162W God sent us salvation.mp4' is not in the WCR Shorts Drive folder"
+      "instagram: '162W God sent us salvation.mp4' is not in the WCR Shorts Drive folder",
+      "instagram: missed post time by more than 6 hours"
     ]
   },
   "161W Shepherds why this jubilee.mp4": {

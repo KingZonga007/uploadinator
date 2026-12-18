@@ -1,0 +1,12 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "YvtjHYQjQGU"
+  },
+  "ok": false,
+  "result": {
+    "error": "<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/captions/AUieDaYth9TJMzvEoIZ3WYD_OtGW9SWN5oUxfQJ6CYbg5FTv?tfmt=srt returned \"The permissions associated with the request are not sufficient to download the caption track. The request might not be properly authorized, or the video order might not have enabled third-party contributions for this caption.\". Details: \"[{'message': 'The permissions associated with the request are not sufficient to download the caption track. The request might not be properly authorized, or the video order might not have enabled third-party contributions for this caption.', 'domain': 'youtube.caption', 'reason': 'forbidden', 'location': 'id', 'locationType': 'parameter'}]\">"
+  },
+  "log": [],
+  "finished_at": "2026-12-18T17:42:05.750105+00:00"
+}

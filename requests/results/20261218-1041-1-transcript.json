@@ -1,0 +1,708 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "aCItBm0qXPc"
+  },
+  "ok": true,
+  "result": {
+    "video": "aCItBm0qXPc",
+    "track": "asr",
+    "text": "Every day the battle for your soul begins a new. What will [music] you love? Who will you serve? What will you worship? You're going to worship something. Let it [music] be Christ. As we sing this morning, let us fix our eyes upon [music] Jesus. And may the songs we sing draw our hearts to love him, to serve him, and be about the business of our King. [music] And in the same region there were [music] shepherds out in the field keeping watch over their flock by night. And an angel of [music] the Lord appeared to them, and the glory of the Lord shone around them. And they were filled [music] with great fear. And the angel said to them, \"Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David, a Savior, who is [music] Christ the Lord. And this will be a sign for you. You will find a [music] baby wrapped in swaddling clothes and lying in a manger. And suddenly there was with [music] the angel a multitude of the heavenly host praising God and saying, \"Glory to God in the highest and on earth peace among those with whom he is pleased. Oh [music] joy to the world, [singing] the Lord is [music] come. Let [singing] earth receive her king. Let [singing] every heart prepare him. And heaven and [music and singing] nature see. And heaven and nature [music] see. And heaven and heaven [singing] [music] and nature sing. [music] [music] Joy [singing] to the earth the Savior [music] reigns. And [singing] then their songs and floor [music] while fields and [music and singing] floods rock hills and flames repeat the sounding [music and singing] joy. Repeat the sounding joy. Repeat [music and singing] repeat the sounding [music] joy. [music] [music] No more let sins and sorrows grow. [music] No [singing] thorns infest the [music] ground. Oh, he comes to [music and singing] make his blessings flow [singing and music] far as the curse is found. Far as the curse is found. Far as far as the [music and singing] curse is found. You make all [music] things new. [music] Oh, he rules the world [singing] with [music] truth and grace and [singing] makes the nations [music] prove the [singing] glories of his rightuousness [singing and music] and Wonders of his love and [singing] wonders of his love and wonderers [music] wonders [singing] of his love. [music] All the wonders of your mercies, Lord. Such [music] mercy, such kindness towards us. [music] Rejoice greatly, O daughter of Zion. Shout aloud, O daughter of Jerusalem. Behold, your King is coming to you. Righteous and having salvation is he. Rejoice in the Lord always. Again I will say rejoice. Yet I will joy rejoice in the Lord. I will be joyful in God my savior. I will greatly rejoice in the Lord. My soul shall exalt in my God. Angels [music] we have heard on high, sweetly sing in all the plains. And the mountains [music and singing] in reply, echoing their joy strain, glory [singing and music] [music] in exalt day of glory [singing] [music] in ex shall see Hey [singing] you [music] shepherds, why this jubiley? [singing] Why [music] your joyouous strains prolong? What the gladome [music and singing] tidings be which inspire your heavenly [music and singing] song [music] in shall He is still glorious [music] [singing] [music] [singing] day. [music] Come [singing] to Bethlehem and see Christ whose [music] birth the angels sing. Come adore our knee. [music] Christ the Lord [singing] the new king. Oh [music] glorious [singing] day [music] [music] [singing] in I shall see you. [music] See him [music and singing] in a manger lane whom the quieting angels praise. [singing] Mary, Joseph, [music] let your rain while our hearts in love be [music and singing] glorious [music] day. Oh, [singing] [music] in a shall day. [singing] [music] Amen. Close with John [music] 15:11. These things I have spoken to you that my joy may be in you and that your joy may be full. Thank you for joining us this [music] Christmas season. We pray you have a blessed day and go in the grace of [music] God. Hit that subscribe button before you leave for more Worship is Warfare episodes, live streams, and songs from West Coast Revival. to partner with us in our mission of [music] Christ exalting worship. You can give a taxdeductible donation at the link in the comments. Thanks so much for joining us today.",
+    "lines": [
+      {
+        "t": 60,
+        "text": "Every day the battle for your soul"
+      },
+      {
+        "t": 62,
+        "text": "begins a new. What will [music] you"
+      },
+      {
+        "t": 64,
+        "text": "love? Who will you serve? What will you"
+      },
+      {
+        "t": 67,
+        "text": "worship? You're going to worship"
+      },
+      {
+        "t": 69,
+        "text": "something. Let it [music] be Christ. As"
+      },
+      {
+        "t": 72,
+        "text": "we sing this morning, let us fix our"
+      },
+      {
+        "t": 75,
+        "text": "eyes upon [music] Jesus. And may the"
+      },
+      {
+        "t": 78,
+        "text": "songs we sing draw our hearts to love"
+      },
+      {
+        "t": 80,
+        "text": "him, to serve him, and be about the"
+      },
+      {
+        "t": 83,
+        "text": "business of our King."
+      },
+      {
+        "t": 91,
+        "text": "[music]"
+      },
+      {
+        "t": 95,
+        "text": "And in the same region there were"
+      },
+      {
+        "t": 96,
+        "text": "[music] shepherds out in the field"
+      },
+      {
+        "t": 98,
+        "text": "keeping watch over their flock by night."
+      },
+      {
+        "t": 102,
+        "text": "And an angel of [music] the Lord"
+      },
+      {
+        "t": 103,
+        "text": "appeared to them, and the glory of the"
+      },
+      {
+        "t": 105,
+        "text": "Lord shone around them. And they were"
+      },
+      {
+        "t": 107,
+        "text": "filled [music] with great fear. And the"
+      },
+      {
+        "t": 109,
+        "text": "angel said to them, \"Fear not, for"
+      },
+      {
+        "t": 112,
+        "text": "behold, I bring you good news of great"
+      },
+      {
+        "t": 115,
+        "text": "joy that will be for all the people. For"
+      },
+      {
+        "t": 118,
+        "text": "unto you is born this day in the city of"
+      },
+      {
+        "t": 120,
+        "text": "David, a Savior, who is [music] Christ"
+      },
+      {
+        "t": 123,
+        "text": "the Lord. And this will be a sign for"
+      },
+      {
+        "t": 125,
+        "text": "you. You will find a [music] baby"
+      },
+      {
+        "t": 128,
+        "text": "wrapped in swaddling clothes and lying"
+      },
+      {
+        "t": 131,
+        "text": "in a manger. And suddenly there was with"
+      },
+      {
+        "t": 134,
+        "text": "[music] the angel a multitude of the"
+      },
+      {
+        "t": 136,
+        "text": "heavenly host praising God and saying,"
+      },
+      {
+        "t": 140,
+        "text": "\"Glory to God in the highest and on"
+      },
+      {
+        "t": 142,
+        "text": "earth peace among those with whom he is"
+      },
+      {
+        "t": 146,
+        "text": "pleased."
+      },
+      {
+        "t": 150,
+        "text": "Oh [music] joy to the world, [singing]"
+      },
+      {
+        "t": 154,
+        "text": "the Lord is [music] come."
+      },
+      {
+        "t": 158,
+        "text": "Let [singing] earth"
+      },
+      {
+        "t": 160,
+        "text": "receive"
+      },
+      {
+        "t": 162,
+        "text": "her king."
+      },
+      {
+        "t": 166,
+        "text": "Let [singing]"
+      },
+      {
+        "t": 167,
+        "text": "every heart"
+      },
+      {
+        "t": 170,
+        "text": "prepare him."
+      },
+      {
+        "t": 173,
+        "text": "And heaven and [music and singing]"
+      },
+      {
+        "t": 175,
+        "text": "nature see."
+      },
+      {
+        "t": 177,
+        "text": "And heaven and nature [music] see."
+      },
+      {
+        "t": 181,
+        "text": "And heaven and heaven [singing]"
+      },
+      {
+        "t": 185,
+        "text": "[music] and nature"
+      },
+      {
+        "t": 187,
+        "text": "sing."
+      },
+      {
+        "t": 191,
+        "text": "[music]"
+      },
+      {
+        "t": 199,
+        "text": "[music]"
+      },
+      {
+        "t": 203,
+        "text": "Joy [singing] to the earth the Savior"
+      },
+      {
+        "t": 206,
+        "text": "[music]"
+      },
+      {
+        "t": 208,
+        "text": "reigns."
+      },
+      {
+        "t": 210,
+        "text": "And [singing] then their songs"
+      },
+      {
+        "t": 214,
+        "text": "and floor [music]"
+      },
+      {
+        "t": 217,
+        "text": "while fields and [music and singing]"
+      },
+      {
+        "t": 219,
+        "text": "floods"
+      },
+      {
+        "t": 221,
+        "text": "rock hills and flames"
+      },
+      {
+        "t": 225,
+        "text": "repeat the sounding [music and singing]"
+      },
+      {
+        "t": 227,
+        "text": "joy."
+      },
+      {
+        "t": 228,
+        "text": "Repeat the sounding joy."
+      },
+      {
+        "t": 232,
+        "text": "Repeat [music and singing]"
+      },
+      {
+        "t": 234,
+        "text": "repeat"
+      },
+      {
+        "t": 236,
+        "text": "the sounding [music]"
+      },
+      {
+        "t": 238,
+        "text": "joy."
+      },
+      {
+        "t": 244,
+        "text": "[music]"
+      },
+      {
+        "t": 249,
+        "text": "[music]"
+      },
+      {
+        "t": 253,
+        "text": "No more let sins and sorrows"
+      },
+      {
+        "t": 258,
+        "text": "grow. [music]"
+      },
+      {
+        "t": 260,
+        "text": "No [singing] thorns"
+      },
+      {
+        "t": 262,
+        "text": "infest"
+      },
+      {
+        "t": 263,
+        "text": "the [music] ground."
+      },
+      {
+        "t": 267,
+        "text": "Oh, he comes to [music and singing] make"
+      },
+      {
+        "t": 271,
+        "text": "his blessings"
+      },
+      {
+        "t": 273,
+        "text": "flow"
+      },
+      {
+        "t": 275,
+        "text": "[singing and music] far as the curse is"
+      },
+      {
+        "t": 277,
+        "text": "found."
+      },
+      {
+        "t": 278,
+        "text": "Far as the curse is found. Far as far as"
+      },
+      {
+        "t": 286,
+        "text": "the [music and singing] curse is found."
+      },
+      {
+        "t": 293,
+        "text": "You make all [music] things new."
+      },
+      {
+        "t": 301,
+        "text": "[music]"
+      },
+      {
+        "t": 302,
+        "text": "Oh, he rules the world [singing]"
+      },
+      {
+        "t": 306,
+        "text": "with [music] truth and grace"
+      },
+      {
+        "t": 310,
+        "text": "and [singing] makes the nations [music]"
+      },
+      {
+        "t": 314,
+        "text": "prove"
+      },
+      {
+        "t": 317,
+        "text": "the [singing] glories"
+      },
+      {
+        "t": 319,
+        "text": "of his rightuousness [singing and music]"
+      },
+      {
+        "t": 324,
+        "text": "and Wonders of his love and [singing]"
+      },
+      {
+        "t": 328,
+        "text": "wonders of his love and wonderers"
+      },
+      {
+        "t": 332,
+        "text": "[music]"
+      },
+      {
+        "t": 334,
+        "text": "wonders"
+      },
+      {
+        "t": 336,
+        "text": "[singing] of his love."
+      },
+      {
+        "t": 339,
+        "text": "[music]"
+      },
+      {
+        "t": 344,
+        "text": "All the wonders of your mercies, Lord."
+      },
+      {
+        "t": 349,
+        "text": "Such [music] mercy, such kindness"
+      },
+      {
+        "t": 352,
+        "text": "towards us."
+      },
+      {
+        "t": 356,
+        "text": "[music]"
+      },
+      {
+        "t": 369,
+        "text": "Rejoice greatly, O daughter of Zion."
+      },
+      {
+        "t": 372,
+        "text": "Shout aloud, O daughter of Jerusalem."
+      },
+      {
+        "t": 375,
+        "text": "Behold, your King is coming to you."
+      },
+      {
+        "t": 378,
+        "text": "Righteous and having salvation is he."
+      },
+      {
+        "t": 382,
+        "text": "Rejoice in the Lord always. Again I will"
+      },
+      {
+        "t": 385,
+        "text": "say rejoice. Yet I will joy rejoice in"
+      },
+      {
+        "t": 389,
+        "text": "the Lord. I will be joyful in God my"
+      },
+      {
+        "t": 392,
+        "text": "savior. I will greatly rejoice in the"
+      },
+      {
+        "t": 395,
+        "text": "Lord. My soul shall exalt in my God."
+      },
+      {
+        "t": 404,
+        "text": "Angels [music] we have heard on high,"
+      },
+      {
+        "t": 408,
+        "text": "sweetly sing in all the plains. And the"
+      },
+      {
+        "t": 413,
+        "text": "mountains [music and singing]"
+      },
+      {
+        "t": 414,
+        "text": "in reply, echoing their joy strain,"
+      },
+      {
+        "t": 420,
+        "text": "glory [singing and music]"
+      },
+      {
+        "t": 426,
+        "text": "[music]"
+      },
+      {
+        "t": 428,
+        "text": "in exalt day of glory"
+      },
+      {
+        "t": 434,
+        "text": "[singing]"
+      },
+      {
+        "t": 436,
+        "text": "[music]"
+      },
+      {
+        "t": 439,
+        "text": "in ex shall see Hey [singing] you"
+      },
+      {
+        "t": 454,
+        "text": "[music]"
+      },
+      {
+        "t": 458,
+        "text": "shepherds, why this jubiley? [singing]"
+      },
+      {
+        "t": 462,
+        "text": "Why [music] your joyouous strains"
+      },
+      {
+        "t": 465,
+        "text": "prolong? What the gladome"
+      },
+      {
+        "t": 467,
+        "text": "[music and singing]"
+      },
+      {
+        "t": 468,
+        "text": "tidings be which inspire your heavenly"
+      },
+      {
+        "t": 472,
+        "text": "[music and singing] song"
+      },
+      {
+        "t": 480,
+        "text": "[music]"
+      },
+      {
+        "t": 481,
+        "text": "in shall He is still"
+      },
+      {
+        "t": 485,
+        "text": "glorious [music]"
+      },
+      {
+        "t": 487,
+        "text": "[singing]"
+      },
+      {
+        "t": 491,
+        "text": "[music]"
+      },
+      {
+        "t": 493,
+        "text": "[singing]"
+      },
+      {
+        "t": 494,
+        "text": "day."
+      },
+      {
+        "t": 507,
+        "text": "[music]"
+      },
+      {
+        "t": 511,
+        "text": "Come [singing] to Bethlehem and see"
+      },
+      {
+        "t": 515,
+        "text": "Christ whose [music] birth the angels"
+      },
+      {
+        "t": 518,
+        "text": "sing. Come adore our knee. [music]"
+      },
+      {
+        "t": 523,
+        "text": "Christ the Lord [singing] the new king."
+      },
+      {
+        "t": 527,
+        "text": "Oh"
+      },
+      {
+        "t": 529,
+        "text": "[music]"
+      },
+      {
+        "t": 532,
+        "text": "glorious [singing]"
+      },
+      {
+        "t": 536,
+        "text": "day"
+      },
+      {
+        "t": 537,
+        "text": "[music]"
+      },
+      {
+        "t": 543,
+        "text": "[music]"
+      },
+      {
+        "t": 544,
+        "text": "[singing]"
+      },
+      {
+        "t": 545,
+        "text": "in I shall see"
+      },
+      {
+        "t": 548,
+        "text": "you."
+      },
+      {
+        "t": 554,
+        "text": "[music]"
+      },
+      {
+        "t": 564,
+        "text": "See him [music and singing] in a manger"
+      },
+      {
+        "t": 566,
+        "text": "lane whom the quieting angels praise."
+      },
+      {
+        "t": 571,
+        "text": "[singing] Mary, Joseph, [music] let your"
+      },
+      {
+        "t": 574,
+        "text": "rain while our hearts in love be"
+      },
+      {
+        "t": 577,
+        "text": "[music and singing]"
+      },
+      {
+        "t": 578,
+        "text": "glorious"
+      },
+      {
+        "t": 586,
+        "text": "[music]"
+      },
+      {
+        "t": 588,
+        "text": "day."
+      },
+      {
+        "t": 590,
+        "text": "Oh,"
+      },
+      {
+        "t": 592,
+        "text": "[singing]"
+      },
+      {
+        "t": 596,
+        "text": "[music]"
+      },
+      {
+        "t": 597,
+        "text": "in a shall day."
+      },
+      {
+        "t": 600,
+        "text": "[singing]"
+      },
+      {
+        "t": 602,
+        "text": "[music]"
+      },
+      {
+        "t": 606,
+        "text": "Amen."
+      },
+      {
+        "t": 608,
+        "text": "Close with John [music] 15:11."
+      },
+      {
+        "t": 611,
+        "text": "These things I have spoken to you that"
+      },
+      {
+        "t": 614,
+        "text": "my joy may be in you and that your joy"
+      },
+      {
+        "t": 619,
+        "text": "may be full. Thank you for joining us"
+      },
+      {
+        "t": 622,
+        "text": "this [music] Christmas season. We pray"
+      },
+      {
+        "t": 624,
+        "text": "you have a blessed day and go in the"
+      },
+      {
+        "t": 627,
+        "text": "grace of [music] God. Hit that subscribe"
+      },
+      {
+        "t": 629,
+        "text": "button before you leave for more Worship"
+      },
+      {
+        "t": 631,
+        "text": "is Warfare episodes, live streams, and"
+      },
+      {
+        "t": 634,
+        "text": "songs from West Coast Revival. to"
+      },
+      {
+        "t": 636,
+        "text": "partner with us in our mission of"
+      },
+      {
+        "t": 637,
+        "text": "[music] Christ exalting worship. You can"
+      },
+      {
+        "t": 640,
+        "text": "give a taxdeductible donation at the"
+      },
+      {
+        "t": 642,
+        "text": "link in the comments. Thanks so much for"
+      },
+      {
+        "t": 644,
+        "text": "joining us today."
+      }
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-18T17:42:05.044734+00:00"
+}

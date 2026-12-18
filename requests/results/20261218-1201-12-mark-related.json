@@ -1,0 +1,27 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "161W Worshiping God most high .mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "161W Worshiping God most high .mp4",
+    "day": "2026-12-24",
+    "title": "Worshiping God most high | West Coast Revival",
+    "youtube_at": "2026-12-24T18:00:00-07:00",
+    "meta_at": "2026-12-24T11:30:00-07:00",
+    "youtube": "bu0jw9SqQPw",
+    "playlist": true,
+    "related": true,
+    "related_to": null,
+    "meta": false,
+    "facebook": "1422075946414851",
+    "instagram": null,
+    "meta_caption": "Worshiping God most high | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": [
+      "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-18T19:01:54.355860+00:00"
+}

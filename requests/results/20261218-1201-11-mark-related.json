@@ -1,0 +1,27 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "162W Sealed in the stone cold tomb.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "162W Sealed in the stone cold tomb.mp4",
+    "day": "2026-12-23",
+    "title": "Sealed in the stone cold tomb | West Coast Revival",
+    "youtube_at": "2026-12-23T18:00:00-07:00",
+    "meta_at": "2026-12-23T13:00:00-07:00",
+    "youtube": "KpLd7iVlbyo",
+    "playlist": true,
+    "related": true,
+    "related_to": null,
+    "meta": false,
+    "facebook": "1164016446410098",
+    "instagram": null,
+    "meta_caption": "Sealed in the stone cold tomb | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": [
+      "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-18T19:01:54.132382+00:00"
+}

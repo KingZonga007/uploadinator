@@ -1,0 +1,27 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "161W He comes to make His blessings flow.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "161W He comes to make His blessings flow.mp4",
+    "day": "2026-12-12",
+    "title": "He comes to make His blessings flow | West Coast Revival",
+    "youtube_at": "2026-12-12T10:00:00-07:00",
+    "meta_at": "2026-12-12T10:00:00-07:00",
+    "youtube": "_S8rPzcuYBA",
+    "playlist": true,
+    "related": true,
+    "related_to": null,
+    "meta": true,
+    "facebook": "1479730180641273",
+    "instagram": "18126746932942450",
+    "meta_caption": "He comes to make His blessings flow | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": [
+      "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-18T19:01:51.949023+00:00"
+}

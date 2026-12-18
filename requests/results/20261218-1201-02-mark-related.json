@@ -1,0 +1,29 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "162W Glorious now behold Him arise.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "162W Glorious now behold Him arise.mp4",
+    "day": "2026-12-13",
+    "title": "Glorious now behold Him arise | West Coast Revival",
+    "youtube_at": "2026-12-13T16:00:00-07:00",
+    "meta_at": "2026-12-13T12:00:00-07:00",
+    "youtube": "iU5ENmiIC00",
+    "playlist": true,
+    "related": true,
+    "related_to": null,
+    "meta": false,
+    "facebook": "2047759792557491",
+    "instagram": null,
+    "meta_caption": "Glorious now behold Him arise | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": [
+      "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick",
+      "instagram: '162W Glorious now behold Him arise.mp4' is not in the WCR Shorts Drive folder",
+      "instagram: missed post time by more than 6 hours"
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-18T19:01:52.167232+00:00"
+}

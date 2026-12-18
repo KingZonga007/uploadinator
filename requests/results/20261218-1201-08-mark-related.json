@@ -1,0 +1,27 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "161W Star of wonder.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "161W Star of wonder.mp4",
+    "day": "2026-12-20",
+    "title": "Star of wonder | West Coast Revival",
+    "youtube_at": "2026-12-20T16:00:00-07:00",
+    "meta_at": "2026-12-20T12:00:00-07:00",
+    "youtube": "-vqEgI9VW3A",
+    "playlist": true,
+    "related": true,
+    "related_to": null,
+    "meta": false,
+    "facebook": "1504359894961311",
+    "instagram": null,
+    "meta_caption": "Star of wonder | West Coast Revival\nMorning Devotional #161\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": [
+      "Episode 161 not found on the site; title has no scripture and Related video needs a manual pick"
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-18T19:01:53.475366+00:00"
+}

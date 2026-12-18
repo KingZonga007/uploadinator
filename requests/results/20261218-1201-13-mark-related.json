@@ -1,0 +1,27 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "162W We three kings.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "162W We three kings.mp4",
+    "day": "2026-12-25",
+    "title": "We three kings | West Coast Revival",
+    "youtube_at": "2026-12-25T15:00:00-07:00",
+    "meta_at": "2026-12-25T11:00:00-07:00",
+    "youtube": "3oWsH4pZm24",
+    "playlist": true,
+    "related": true,
+    "related_to": null,
+    "meta": false,
+    "facebook": "1799864065472928",
+    "instagram": null,
+    "meta_caption": "We three kings | West Coast Revival\nMorning Devotional #162\n#WorshipMusic #LiveWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": [
+      "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-18T19:01:54.574992+00:00"
+}

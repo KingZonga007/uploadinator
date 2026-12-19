@@ -362,7 +362,9 @@
     "ig_post_id": null,
     "fb_missed": false,
     "ig_missed": false,
-    "errors": []
+    "errors": [
+      "instagram: '158W This this is Christ the King.mp4' is not in the WCR Shorts Drive folder"
+    ]
   },
   "161W Star of wonder.mp4": {
     "file": "161W Star of wonder.mp4",

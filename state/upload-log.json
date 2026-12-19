@@ -361,9 +361,10 @@
     "fb_post_id": "1149940871175086",
     "ig_post_id": null,
     "fb_missed": false,
-    "ig_missed": false,
+    "ig_missed": true,
     "errors": [
-      "instagram: '158W This this is Christ the King.mp4' is not in the WCR Shorts Drive folder"
+      "instagram: '158W This this is Christ the King.mp4' is not in the WCR Shorts Drive folder",
+      "instagram: missed post time by more than 6 hours"
     ]
   },
   "161W Star of wonder.mp4": {

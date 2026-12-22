@@ -1,0 +1,692 @@
+{
+  "request": {
+    "command": "transcript",
+    "video": "jJ1wbuhUvNM"
+  },
+  "ok": true,
+  "result": {
+    "video": "jJ1wbuhUvNM",
+    "track": "asr",
+    "text": "Every day the battle for your soul begins a [music] new. What will you love? Who will you serve? What will you worship? You're [music] going to worship something. Let it be Christ. As we sing this morning, let us fix our eyes upon Jesus. And may the songs we sing draw our hearts to love him, to serve him, [music] and be about the business of our King. [music] Behold, wise men from the east [music] came to Jerusalem, saying, \"Where is he who has been born king of the Jews? [music] For we saw his star when it rose and have come to worship him.\" [music] When they saw the star, they rejoiced exceedingly with great joy. And going into the house, they saw the child with Mary, his mother, and they fell down and worshiped him. [music] And then they opened their treasures and they offered him gifts, gold and frankincense and myrr. So that at the name of Jesus every knee should bow in heaven and on earth and under the earth and every tongue confess that Jesus Christ is Lord to the glory of God the Father. We [music] three kings of Vor and bearing [music] gifts we travel so afar field [music and singing] and fountain roar and mountain following yonder are [music] born a king on Bethlehem's plain. [music] Gold [singing] I bring to crown him again. [music] King forever ceasing, [singing] never over us all [music] to reign. Oh, [music] [singing] star of wonder, star of night, star with royal [music] beauty bright, westward [music] [singing] leading, still proceeding, guide us to thy [music and singing] perfect light. Frankincense [music] to offer. Have I inc. [music and singing] Incense zones a deity night. Prayer [singing and music] and praising all and raising worshiping God most high. Oh, [music] star [singing] of wonder, star of night, star [music] with royal beauty bright. Westward [music] leading, still proceeding, guide us to thy [music and singing] perfect light. [music] Mr. is mine. It's bitter perfume. Breathe [singing] a light of gathering gloom. Sorrow sighing, bleeding, dying, sealed in the stone cold tomb. Ooh. Star of wonder, star [singing] of night, star with royal beauty [singing and music] bright, westward leading, [singing and music] still proceeding. Guide us to thy perfect [singing] life. [music] Glorious now. [singing] Behold him. Arise, [music] king [singing] of God and sacrifice. Hallelujah. [music and singing] Hallelu. Heaven to earth replies. Oh, [music and singing] star of wonder, star [music and singing] of night, star with royal [music] beauty bright. Westward [music and singing] leading, still proceeding, guide us to thy [music and singing] perfect light. Star of wonder, [singing and music] star of night, star [music and singing] with royal beauty bright. Westward leading, [music and singing] still proceeding, guide us to thy perfect [music] light. And when they saw it, they made known the saying that had been told them concerning this child. And all who heard it wondered at what the shepherds told them. [music] While shepherds kept their watching [music] or silent flocks by night, behold throughout the [music] heavens they're shown a holy light. [singing] Go tell it on [music] the mountain, over the hills and everywhere. [singing] Go tell it on the mountain. [music] Jesus Christ is [singing] born of oh [music and singing] the shepherds [music] feared and trembled when low above the earth Ring out the [music] angel chorus that held the Savior's birth. Go tell it on the mountain, over the hills and [music and singing] everywhere. Go tell it on the mountain. Jesus Christ is born. [singing] Oh. [music] Oh. [music] Down in a [singing] lonely manger, the humble Christ was born. And God sent us salvation. [music] That blessed Christmas morning. [singing] Go tell [music] it on the mountain, over the hills [singing] and everywhere. Go tell it on the mountain. [music] Jesus Christ is born. Jesus Christ is born [singing] this day. [music] [music] Go tell Go tell it on the mountain, over the hills and everywhere. [singing] Go tell it on the mountain. And Jesus Christ [music] is born. Go tell it on the mountain. [music] Over the [singing] hills and everywhere. Go tell it on the mountain. [music] Jesus Christ is [singing] born. [music] [singing] [music] Going to leave you this morning with Matthew 11 4-6. [music] And Jesus answered them, \"Go and tell John what you hear and see. The blind receive their sight and the lame walk. Lepers are cleansed and the deaf hear. And the dead are raised up and the poor have good news preached to them. And blessed is the one who is not offended by me. Thank you for joining us this Christmas season. We pray you go in the grace of God. Hit that subscribe before you leave for more Worship is Warfare episodes, live streams, and songs from [music] West Coast Revival. To partner with us in our mission of Christ exalting worship, you can give a taxdeductible donation at the link in the comments. Thanks so much for joining us today.",
+    "lines": [
+      {
+        "t": 59,
+        "text": "Every day the battle for your soul"
+      },
+      {
+        "t": 61,
+        "text": "begins a [music] new. What will you"
+      },
+      {
+        "t": 63,
+        "text": "love? Who will you serve? What will you"
+      },
+      {
+        "t": 66,
+        "text": "worship? You're [music] going to worship"
+      },
+      {
+        "t": 68,
+        "text": "something. Let it be Christ. As we sing"
+      },
+      {
+        "t": 72,
+        "text": "this morning, let us fix our eyes upon"
+      },
+      {
+        "t": 75,
+        "text": "Jesus. And may the songs we sing draw"
+      },
+      {
+        "t": 78,
+        "text": "our hearts to love him, to serve him,"
+      },
+      {
+        "t": 80,
+        "text": "[music]"
+      },
+      {
+        "t": 81,
+        "text": "and be about the business of our King."
+      },
+      {
+        "t": 89,
+        "text": "[music]"
+      },
+      {
+        "t": 91,
+        "text": "Behold, wise men from the east [music]"
+      },
+      {
+        "t": 94,
+        "text": "came to Jerusalem, saying, \"Where is he"
+      },
+      {
+        "t": 97,
+        "text": "who has been born king of the Jews?"
+      },
+      {
+        "t": 100,
+        "text": "[music] For we saw his star when it rose"
+      },
+      {
+        "t": 102,
+        "text": "and have come to worship him.\" [music]"
+      },
+      {
+        "t": 106,
+        "text": "When they saw the star, they rejoiced"
+      },
+      {
+        "t": 107,
+        "text": "exceedingly with great joy. And going"
+      },
+      {
+        "t": 111,
+        "text": "into the house, they saw the child with"
+      },
+      {
+        "t": 113,
+        "text": "Mary, his mother, and they fell down and"
+      },
+      {
+        "t": 116,
+        "text": "worshiped him. [music]"
+      },
+      {
+        "t": 118,
+        "text": "And then they opened their treasures and"
+      },
+      {
+        "t": 120,
+        "text": "they offered him gifts, gold and"
+      },
+      {
+        "t": 123,
+        "text": "frankincense and myrr."
+      },
+      {
+        "t": 127,
+        "text": "So that at the name of Jesus every knee"
+      },
+      {
+        "t": 129,
+        "text": "should bow in heaven and on earth and"
+      },
+      {
+        "t": 132,
+        "text": "under the earth and every tongue confess"
+      },
+      {
+        "t": 135,
+        "text": "that Jesus Christ is Lord to the glory"
+      },
+      {
+        "t": 138,
+        "text": "of God the Father."
+      },
+      {
+        "t": 151,
+        "text": "We [music] three kings of Vor and"
+      },
+      {
+        "t": 158,
+        "text": "bearing [music] gifts we travel so afar"
+      },
+      {
+        "t": 165,
+        "text": "field [music and singing] and fountain"
+      },
+      {
+        "t": 167,
+        "text": "roar and mountain following yonder are"
+      },
+      {
+        "t": 179,
+        "text": "[music]"
+      },
+      {
+        "t": 180,
+        "text": "born a king on Bethlehem's plain."
+      },
+      {
+        "t": 185,
+        "text": "[music]"
+      },
+      {
+        "t": 187,
+        "text": "Gold [singing] I bring to crown him"
+      },
+      {
+        "t": 189,
+        "text": "again. [music]"
+      },
+      {
+        "t": 194,
+        "text": "King forever ceasing, [singing]"
+      },
+      {
+        "t": 197,
+        "text": "never over us all [music] to reign."
+      },
+      {
+        "t": 204,
+        "text": "Oh, [music]"
+      },
+      {
+        "t": 205,
+        "text": "[singing] star of wonder, star of night,"
+      },
+      {
+        "t": 212,
+        "text": "star with royal [music] beauty bright,"
+      },
+      {
+        "t": 219,
+        "text": "westward [music]"
+      },
+      {
+        "t": 220,
+        "text": "[singing] leading, still proceeding,"
+      },
+      {
+        "t": 223,
+        "text": "guide us to thy [music and singing]"
+      },
+      {
+        "t": 225,
+        "text": "perfect light."
+      },
+      {
+        "t": 234,
+        "text": "Frankincense [music]"
+      },
+      {
+        "t": 236,
+        "text": "to offer. Have I"
+      },
+      {
+        "t": 241,
+        "text": "inc. [music and singing]"
+      },
+      {
+        "t": 245,
+        "text": "Incense zones a deity night."
+      },
+      {
+        "t": 247,
+        "text": "Prayer [singing and music] and praising"
+      },
+      {
+        "t": 249,
+        "text": "all and raising worshiping God most"
+      },
+      {
+        "t": 253,
+        "text": "high."
+      },
+      {
+        "t": 257,
+        "text": "Oh, [music]"
+      },
+      {
+        "t": 259,
+        "text": "star [singing] of wonder, star of night,"
+      },
+      {
+        "t": 266,
+        "text": "star [music] with royal beauty bright."
+      },
+      {
+        "t": 273,
+        "text": "Westward [music] leading, still"
+      },
+      {
+        "t": 275,
+        "text": "proceeding, guide us to thy"
+      },
+      {
+        "t": 278,
+        "text": "[music and singing] perfect light."
+      },
+      {
+        "t": 284,
+        "text": "[music]"
+      },
+      {
+        "t": 285,
+        "text": "Mr. is mine. It's bitter perfume."
+      },
+      {
+        "t": 293,
+        "text": "Breathe [singing] a light of gathering"
+      },
+      {
+        "t": 296,
+        "text": "gloom."
+      },
+      {
+        "t": 300,
+        "text": "Sorrow sighing, bleeding, dying, sealed"
+      },
+      {
+        "t": 304,
+        "text": "in the stone cold tomb."
+      },
+      {
+        "t": 310,
+        "text": "Ooh."
+      },
+      {
+        "t": 312,
+        "text": "Star of wonder, star [singing] of night,"
+      },
+      {
+        "t": 319,
+        "text": "star with royal beauty"
+      },
+      {
+        "t": 321,
+        "text": "[singing and music]"
+      },
+      {
+        "t": 322,
+        "text": "bright,"
+      },
+      {
+        "t": 326,
+        "text": "westward leading, [singing and music]"
+      },
+      {
+        "t": 328,
+        "text": "still proceeding. Guide us to thy"
+      },
+      {
+        "t": 332,
+        "text": "perfect [singing] life."
+      },
+      {
+        "t": 338,
+        "text": "[music]"
+      },
+      {
+        "t": 341,
+        "text": "Glorious now. [singing] Behold him."
+      },
+      {
+        "t": 343,
+        "text": "Arise,"
+      },
+      {
+        "t": 345,
+        "text": "[music]"
+      },
+      {
+        "t": 347,
+        "text": "king [singing] of God and sacrifice."
+      },
+      {
+        "t": 354,
+        "text": "Hallelujah. [music and singing]"
+      },
+      {
+        "t": 356,
+        "text": "Hallelu."
+      },
+      {
+        "t": 358,
+        "text": "Heaven to earth replies."
+      },
+      {
+        "t": 362,
+        "text": "Oh, [music and singing]"
+      },
+      {
+        "t": 366,
+        "text": "star of wonder, star [music and singing]"
+      },
+      {
+        "t": 368,
+        "text": "of night,"
+      },
+      {
+        "t": 373,
+        "text": "star with royal [music] beauty bright."
+      },
+      {
+        "t": 379,
+        "text": "Westward [music and singing] leading,"
+      },
+      {
+        "t": 381,
+        "text": "still proceeding, guide us to thy"
+      },
+      {
+        "t": 385,
+        "text": "[music and singing] perfect light."
+      },
+      {
+        "t": 390,
+        "text": "Star of wonder, [singing and music] star"
+      },
+      {
+        "t": 392,
+        "text": "of night,"
+      },
+      {
+        "t": 396,
+        "text": "star [music and singing] with royal"
+      },
+      {
+        "t": 399,
+        "text": "beauty bright."
+      },
+      {
+        "t": 403,
+        "text": "Westward leading, [music and singing]"
+      },
+      {
+        "t": 405,
+        "text": "still proceeding, guide us to thy"
+      },
+      {
+        "t": 409,
+        "text": "perfect [music] light."
+      },
+      {
+        "t": 419,
+        "text": "And when they saw it, they made known"
+      },
+      {
+        "t": 422,
+        "text": "the saying that had been told them"
+      },
+      {
+        "t": 424,
+        "text": "concerning this child. And all who heard"
+      },
+      {
+        "t": 427,
+        "text": "it wondered at what the shepherds told"
+      },
+      {
+        "t": 430,
+        "text": "them."
+      },
+      {
+        "t": 437,
+        "text": "[music]"
+      },
+      {
+        "t": 448,
+        "text": "While shepherds kept their watching"
+      },
+      {
+        "t": 450,
+        "text": "[music]"
+      },
+      {
+        "t": 451,
+        "text": "or silent flocks by night, behold"
+      },
+      {
+        "t": 455,
+        "text": "throughout the [music] heavens they're"
+      },
+      {
+        "t": 457,
+        "text": "shown a holy light."
+      },
+      {
+        "t": 461,
+        "text": "[singing]"
+      },
+      {
+        "t": 462,
+        "text": "Go tell it on [music] the mountain, over"
+      },
+      {
+        "t": 465,
+        "text": "the hills and everywhere. [singing]"
+      },
+      {
+        "t": 467,
+        "text": "Go tell it on the mountain."
+      },
+      {
+        "t": 470,
+        "text": "[music]"
+      },
+      {
+        "t": 470,
+        "text": "Jesus Christ is [singing] born of"
+      },
+      {
+        "t": 478,
+        "text": "oh [music and singing]"
+      },
+      {
+        "t": 482,
+        "text": "the shepherds [music] feared and"
+      },
+      {
+        "t": 484,
+        "text": "trembled when low above the earth Ring"
+      },
+      {
+        "t": 488,
+        "text": "out the [music] angel chorus that held"
+      },
+      {
+        "t": 491,
+        "text": "the Savior's birth."
+      },
+      {
+        "t": 495,
+        "text": "Go tell it on the mountain, over the"
+      },
+      {
+        "t": 498,
+        "text": "hills and [music and singing]"
+      },
+      {
+        "t": 499,
+        "text": "everywhere."
+      },
+      {
+        "t": 500,
+        "text": "Go tell it on the mountain. Jesus Christ"
+      },
+      {
+        "t": 504,
+        "text": "is born. [singing]"
+      },
+      {
+        "t": 507,
+        "text": "Oh. [music]"
+      },
+      {
+        "t": 510,
+        "text": "Oh."
+      },
+      {
+        "t": 513,
+        "text": "[music]"
+      },
+      {
+        "t": 515,
+        "text": "Down in a [singing] lonely manger, the"
+      },
+      {
+        "t": 518,
+        "text": "humble Christ was born. And God sent us"
+      },
+      {
+        "t": 522,
+        "text": "salvation. [music] That blessed"
+      },
+      {
+        "t": 524,
+        "text": "Christmas morning. [singing]"
+      },
+      {
+        "t": 528,
+        "text": "Go tell [music] it on the mountain, over"
+      },
+      {
+        "t": 530,
+        "text": "the hills [singing] and everywhere."
+      },
+      {
+        "t": 533,
+        "text": "Go tell it on the mountain."
+      },
+      {
+        "t": 535,
+        "text": "[music]"
+      },
+      {
+        "t": 535,
+        "text": "Jesus Christ is born."
+      },
+      {
+        "t": 539,
+        "text": "Jesus Christ is born [singing] this day."
+      },
+      {
+        "t": 542,
+        "text": "[music]"
+      },
+      {
+        "t": 546,
+        "text": "[music] Go tell Go tell it on the"
+      },
+      {
+        "t": 549,
+        "text": "mountain, over the hills and everywhere."
+      },
+      {
+        "t": 552,
+        "text": "[singing]"
+      },
+      {
+        "t": 553,
+        "text": "Go tell it on the mountain. And Jesus"
+      },
+      {
+        "t": 556,
+        "text": "Christ [music] is born."
+      },
+      {
+        "t": 559,
+        "text": "Go tell it on the mountain. [music] Over"
+      },
+      {
+        "t": 561,
+        "text": "the [singing] hills and everywhere."
+      },
+      {
+        "t": 564,
+        "text": "Go tell it on the mountain. [music]"
+      },
+      {
+        "t": 566,
+        "text": "Jesus Christ is [singing] born."
+      },
+      {
+        "t": 573,
+        "text": "[music]"
+      },
+      {
+        "t": 576,
+        "text": "[singing]"
+      },
+      {
+        "t": 579,
+        "text": "[music]"
+      },
+      {
+        "t": 582,
+        "text": "Going to leave you this morning with"
+      },
+      {
+        "t": 584,
+        "text": "Matthew 11 4-6. [music]"
+      },
+      {
+        "t": 587,
+        "text": "And Jesus answered them, \"Go and tell"
+      },
+      {
+        "t": 590,
+        "text": "John what you hear and see. The blind"
+      },
+      {
+        "t": 592,
+        "text": "receive their sight and the lame walk."
+      },
+      {
+        "t": 595,
+        "text": "Lepers are cleansed and the deaf hear."
+      },
+      {
+        "t": 597,
+        "text": "And the dead are raised up and the poor"
+      },
+      {
+        "t": 600,
+        "text": "have good news preached to them. And"
+      },
+      {
+        "t": 602,
+        "text": "blessed is the one who is not offended"
+      },
+      {
+        "t": 606,
+        "text": "by me."
+      },
+      {
+        "t": 608,
+        "text": "Thank you for joining us this Christmas"
+      },
+      {
+        "t": 610,
+        "text": "season. We pray you go in the grace of"
+      },
+      {
+        "t": 613,
+        "text": "God. Hit that subscribe before you leave"
+      },
+      {
+        "t": 616,
+        "text": "for more Worship is Warfare episodes,"
+      },
+      {
+        "t": 618,
+        "text": "live streams, and songs from [music]"
+      },
+      {
+        "t": 620,
+        "text": "West Coast Revival. To partner with us"
+      },
+      {
+        "t": 622,
+        "text": "in our mission of Christ exalting"
+      },
+      {
+        "t": 625,
+        "text": "worship, you can give a taxdeductible"
+      },
+      {
+        "t": 627,
+        "text": "donation at the link in the comments."
+      },
+      {
+        "t": 629,
+        "text": "Thanks so much for joining us today."
+      }
+    ]
+  },
+  "log": [],
+  "finished_at": "2026-12-22T23:49:12.518070+00:00"
+}

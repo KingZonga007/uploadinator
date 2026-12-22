@@ -5,6 +5,7 @@ in this repo (committed by the workflow after each run).
   cloud upload --start YYYY-MM-DD   plan new Drive files (one per day from START), upload to YouTube
   cloud tick                        every 10 minutes: Facebook scheduling, Instagram posts that are
                                     due, devotional posts (hourly), comment replies (every 2 hours),
+                                    aired status for the website (hourly, state/aired.json),
                                     and moving finished files to Drive's Posted folder
   cloud mark --file F --step related
   cloud status
@@ -26,6 +27,8 @@ WORK = Path(os.environ.get("UPLOADINATOR_WORK", ".work"))
 TIMERS = "timers.json"
 DEVOS_EVERY = timedelta(hours=1)
 COMMENTS_EVERY = timedelta(hours=2)
+AIRED_EVERY = timedelta(hours=1)
+AIRED_NAME = "aired.json"
 POSTED = "Posted"
 SECRETS = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "META_PAGE_ID",
            "META_PAGE_TOKEN", "META_IG_USER_ID", "GOOGLE_SERVICE_ACCOUNT_JSON")
@@ -170,11 +173,11 @@ def finish(drive: Drive) -> list[str]:
 
 def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_fn: Callable,
          comments_fn: Callable, now: Optional[datetime] = None,
-         meta_comments_fn: Optional[Callable] = None) -> dict:
+         meta_comments_fn: Optional[Callable] = None, aired_fn: Optional[Callable] = None) -> dict:
     """One scheduled pass. Each part runs independently so one failure doesn't block the rest."""
     now = now or datetime.now(timezone.utc)
-    report = {"meta": None, "devos": None, "comments": None, "meta_comments": None, "finished": [],
-              "errors": []}
+    report = {"meta": None, "devos": None, "comments": None, "meta_comments": None, "aired": None,
+              "finished": [], "errors": []}
 
     if S.load_log(STATE) and drive is not None and meta_client is not None:
         try:
@@ -214,6 +217,14 @@ def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_f
         except Exception as e:  # noqa: BLE001
             report["errors"].append(f"meta comments: {redact(e)}")
 
+    if aired_fn is not None and due("aired", AIRED_EVERY, now):
+        try:
+            aired_fn(youtube_factory())
+            stamp("aired", now)
+            report["aired"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            report["errors"].append(f"aired: {redact(e)}")
+
     if drive is not None:
         try:
             report["finished"] = finish(drive)
@@ -223,6 +234,38 @@ def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_f
     for e in report["errors"]:
         log(f"ERROR {e}")
     return report
+
+
+def aired(youtube, now: Optional[datetime] = None) -> dict:
+    """Aired status of the channel's 50 newest uploads, written to state/aired.json.
+
+    westcoastrevival.org reads this public file to tell aired episodes from scheduled
+    livestreams (the channel feed lists those early). Only public fields are kept, in the
+    shape of a YouTube Data API videos.list item, so the site checks it with the same code.
+    """
+    now = now or datetime.now(timezone.utc)
+    ch = youtube.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    rows = youtube.playlistItems().list(part="contentDetails", playlistId=uploads,
+                                        maxResults=50).execute().get("items", [])
+    ids = [r["contentDetails"]["videoId"] for r in rows]
+    items = {}
+    if ids:
+        for v in youtube.videos().list(part="snippet,liveStreamingDetails", id=",".join(ids),
+                                       maxResults=50).execute().get("items", []):
+            sn = v.get("snippet", {})
+            item = {"snippet": {"liveBroadcastContent": sn.get("liveBroadcastContent"),
+                                "publishedAt": sn.get("publishedAt")}}
+            live = {k: v["liveStreamingDetails"][k] for k in
+                    ("scheduledStartTime", "actualStartTime", "actualEndTime")
+                    if k in v.get("liveStreamingDetails", {})}
+            if live:
+                item["liveStreamingDetails"] = live
+            items[v["id"]] = item
+    out = {"updated": now.isoformat(), "items": items}
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / AIRED_NAME).write_text(json.dumps(out, indent=2, sort_keys=True))
+    return out
 
 
 def transcript(youtube, video_id: str) -> dict:

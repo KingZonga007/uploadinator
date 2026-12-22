@@ -276,7 +276,8 @@ def _run_tick() -> dict:
     devos_fn = lambda: D.run(C.STATE, meta.fb_photo_post, render, echo=C.log)  # noqa: E731
     comments_fn = lambda yt: CM.run(C.STATE, yt, CM.load_matrix(C.STATE / CM.MATRIX_NAME), echo=C.log)  # noqa: E731
     report = C.tick(_env_drive(), meta, _env_youtube, devos_fn, comments_fn,
-                    meta_comments_fn=(lambda: _meta_collect(meta)) if C.settings().get("meta_queue_file") else None)
+                    meta_comments_fn=(lambda: _meta_collect(meta)) if C.settings().get("meta_queue_file") else None,
+                    aired_fn=C.aired)
     report["oneoff"] = _run_oneoff(meta, report["errors"])
     return report
 

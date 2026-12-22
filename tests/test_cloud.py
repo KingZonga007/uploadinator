@@ -575,3 +575,81 @@ def test_meta_comments_every_two_hours_and_errors_reported():
            meta_comments_fn=mc)
     assert len(calls) == 2
     assert r1["meta_comments"] == {"liked": 1} and r1["errors"] == ["meta comments: like c1: boom"]
+
+
+# ---------- aired status for westcoastrevival.org (state/aired.json) ----------
+
+class AiredYouTube:
+    """Fake YouTube client: uploads playlist with one aired stream, one scheduled stream, one upload."""
+
+    def __init__(self):
+        self.calls = []
+
+    def _req(self, name, result, **kw):
+        self.calls.append((name, kw))
+
+        class R:
+            def execute(self_inner):
+                return result
+        return R()
+
+    def channels(self):
+        outer = self
+
+        class X:
+            def list(self, **kw):
+                return outer._req("channels", {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]}, **kw)
+        return X()
+
+    def playlistItems(self):
+        outer = self
+
+        class X:
+            def list(self, **kw):
+                return outer._req("playlistItems", {"items": [{"contentDetails": {"videoId": v}} for v in ("AIR", "SCH", "UPL")]}, **kw)
+        return X()
+
+    def videos(self):
+        outer = self
+
+        class X:
+            def list(self, **kw):
+                return outer._req("videos", {"items": [
+                    {"id": "AIR", "snippet": {"title": "Go and Tell", "liveBroadcastContent": "none", "publishedAt": "2030-01-01T13:00:00Z"},
+                     "liveStreamingDetails": {"scheduledStartTime": "2030-01-01T13:30:00Z", "actualStartTime": "2030-01-01T13:31:00Z",
+                                              "actualEndTime": "2030-01-01T14:10:00Z", "concurrentViewers": "4"}},
+                    {"id": "SCH", "snippet": {"title": "Next", "liveBroadcastContent": "upcoming", "publishedAt": "2030-01-01T15:00:00Z"},
+                     "liveStreamingDetails": {"scheduledStartTime": "2030-01-03T13:30:00Z"}},
+                    {"id": "UPL", "snippet": {"title": "Short", "liveBroadcastContent": "none", "publishedAt": "2030-01-02T01:00:00Z"}},
+                ]}, **kw)
+        return X()
+
+
+def test_aired_writes_public_status_of_newest_uploads():
+    now = datetime(2030, 1, 2, 12, tzinfo=timezone.utc)
+    yt = AiredYouTube()
+    out = C.aired(yt, now=now)
+    saved = json.loads((C.STATE / C.AIRED_NAME).read_text())
+    assert saved == out and saved["updated"] == now.isoformat()
+    assert saved["items"]["AIR"] == {"snippet": {"liveBroadcastContent": "none", "publishedAt": "2030-01-01T13:00:00Z"},
+                                     "liveStreamingDetails": {"scheduledStartTime": "2030-01-01T13:30:00Z",
+                                                              "actualStartTime": "2030-01-01T13:31:00Z",
+                                                              "actualEndTime": "2030-01-01T14:10:00Z"}}
+    assert saved["items"]["SCH"]["snippet"]["liveBroadcastContent"] == "upcoming"
+    assert "liveStreamingDetails" not in saved["items"]["UPL"]
+    assert "title" not in json.dumps(saved)  # only the fields the site needs
+    assert ("videos", {"part": "snippet,liveStreamingDetails", "id": "AIR,SCH,UPL", "maxResults": 50}) in yt.calls
+
+
+def test_tick_refreshes_aired_status_hourly_and_reports_failures():
+    t0 = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    runs = []
+    r1 = C.tick(None, None, lambda: "yt", lambda: None, lambda yt: None, now=t0, aired_fn=runs.append)
+    C.tick(None, None, lambda: "yt", lambda: None, lambda yt: None, now=t0 + timedelta(minutes=30), aired_fn=runs.append)
+    C.tick(None, None, lambda: "yt", lambda: None, lambda yt: None, now=t0 + timedelta(minutes=61), aired_fn=runs.append)
+    assert runs == ["yt", "yt"] and r1["aired"] == "ok"
+
+    def boom(yt):
+        raise RuntimeError("quota")
+    r = C.tick(None, None, lambda: "yt", lambda: None, lambda yt: None, now=t0 + timedelta(hours=3), aired_fn=boom)
+    assert r["aired"] is None and r["errors"] == ["aired: quota"]

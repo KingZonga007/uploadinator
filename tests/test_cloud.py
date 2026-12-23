@@ -29,6 +29,9 @@ class FakeDrive:
     def move_to_posted(self, file_id):
         self.posted.append(next(n for n, i in self.ids.items() if i == file_id))
 
+    def posted_videos(self):
+        return {n: self.ids[n] for n in self.posted if n.endswith(".mp4")}
+
 
 class FakeInsert:
     def __init__(self, vid):
@@ -214,6 +217,22 @@ def test_missing_drive_file_is_reported_on_the_short_not_crashing():
     r, _ = _tick(drive, FakeMeta(), now)
     s = S.load_log(C.STATE)["134W Better is one day.mp4"]
     assert any("not in the WCR Shorts Drive folder" in e for e in s.errors)
+
+
+def test_instagram_still_publishes_when_the_file_was_moved_to_posted_early():
+    # Dec 2026: Shorts were moved into Posted after Facebook was scheduled, so every
+    # Instagram publish failed with "not in the WCR Shorts Drive folder".
+    now = datetime(2030, 1, 1, 12, tzinfo=timezone.utc)
+    drive = FakeDrive({"134W Better is one day.mp4": b"v"})
+    drive.posted.append("134W Better is one day.mp4")
+    meta = FakeMeta()
+    _seed(now, timedelta(minutes=5), fb="fb-existing")
+    r, _ = _tick(drive, meta, now)
+    assert len(meta.ig) == 1
+    s = S.load_log(C.STATE)["134W Better is one day.mp4"]
+    assert s.ig_post_id and s.meta_done
+    assert not any("not in the WCR Shorts Drive folder" in e for e in s.errors)
+    assert r["finished"] == []  # already in Posted; nothing to move
 
 
 def test_redact_covers_meta_and_google_tokens():

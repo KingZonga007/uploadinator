@@ -79,6 +79,12 @@ class Drive:
                            "and mimeType != 'application/vnd.google-apps.folder'")
         return {f["name"]: f["id"] for f in files if Path(f["name"]).suffix.lower() in S.VIDEO_EXT}
 
+    def posted_videos(self) -> dict[str, str]:
+        """{file name: file id} for videos already in Posted."""
+        files = self._list(f"'{self.posted_id()}' in parents and trashed = false "
+                           "and mimeType != 'application/vnd.google-apps.folder'")
+        return {f["name"]: f["id"] for f in files if Path(f["name"]).suffix.lower() in S.VIDEO_EXT}
+
     def posted_id(self) -> str:
         if self._posted_id:
             return self._posted_id
@@ -181,7 +187,9 @@ def tick(drive: Optional[Drive], meta_client, youtube_factory: Callable, devos_f
 
     if S.load_log(STATE) and drive is not None and meta_client is not None:
         try:
-            listing = drive.videos()
+            # A Short can reach Posted before Instagram's post time (moved by hand or on the Mac),
+            # so Meta also looks in Posted. The main folder wins on a name clash.
+            listing = {**drive.posted_videos(), **drive.videos()}
             before = {n: set(v.errors) for n, v in S.load_log(STATE).items()}
             after = S.meta_run(STATE, meta_client, now=now, echo=log, path_for=downloader(drive, listing))
             report["meta"] = "ok"

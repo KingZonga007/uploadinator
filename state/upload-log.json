@@ -468,14 +468,13 @@
     "youtube_video_id": "KpLd7iVlbyo",
     "playlist_done": true,
     "related_done": true,
-    "meta_done": false,
+    "meta_done": true,
     "fb_post_id": "1164016446410098",
-    "ig_post_id": null,
+    "ig_post_id": "17962117485288778",
     "fb_missed": false,
     "ig_missed": false,
     "errors": [
-      "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick",
-      "instagram: '162W Sealed in the stone cold tomb.mp4' is not in the WCR Shorts Drive folder"
+      "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
     ]
   },
   "161W Worshiping God most high .mp4": {

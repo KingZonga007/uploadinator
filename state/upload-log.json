@@ -528,7 +528,8 @@
     "fb_missed": false,
     "ig_missed": false,
     "errors": [
-      "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick"
+      "Episode 162 not found on the site; title has no scripture and Related video needs a manual pick",
+      "instagram: '162W We three kings.mp4' is not in the WCR Shorts Drive folder"
     ]
   }
 }

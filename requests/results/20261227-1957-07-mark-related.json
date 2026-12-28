@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "137W Jesus still my wandering heart.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "137W Jesus still my wandering heart.mp4",
+    "day": "2027-01-02",
+    "title": "Jesus still my wandering heart | West Coast Revival",
+    "youtube_at": "2027-01-02T10:00:00-07:00",
+    "meta_at": "2027-01-02T10:00:00-07:00",
+    "youtube": "AYdm_KsQGNg",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=y8_SaOky5wE",
+    "meta": false,
+    "facebook": "1910079833509151",
+    "instagram": null,
+    "meta_caption": "Jesus still my wandering heart | West Coast Revival\nMorning Devotional #137\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:11.987990+00:00"
+}

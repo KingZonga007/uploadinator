@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "138E God Himself offered Himself for us.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "138E God Himself offered Himself for us.mp4",
+    "day": "2027-01-05",
+    "title": "God Himself offered Himself for us | Luke 11:9-13 | West Coast Revival",
+    "youtube_at": "2027-01-05T18:00:00-07:00",
+    "meta_at": "2027-01-05T12:00:00-07:00",
+    "youtube": "-Cj71kixpXs",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=RfKJK67tSeI",
+    "meta": false,
+    "facebook": "4721534778128453",
+    "instagram": null,
+    "meta_caption": "God Himself offered Himself for us | Luke 11:9-13 | West Coast Revival\nMorning Devotional #138\n#MorningDevotional #DailyEncouragement #WordOfGod #ChristianInspiration #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:12.829433+00:00"
+}

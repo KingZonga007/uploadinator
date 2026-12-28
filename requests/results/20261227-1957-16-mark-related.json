@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "138W isn't He beautiful Jesus.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "138W isn't He beautiful Jesus.mp4",
+    "day": "2027-01-11",
+    "title": "Isn't He beautiful Jesus | West Coast Revival",
+    "youtube_at": "2027-01-11T16:00:00-07:00",
+    "meta_at": "2027-01-11T12:00:00-07:00",
+    "youtube": "HlJxb4Qygc0",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=RfKJK67tSeI",
+    "meta": false,
+    "facebook": "1520153086117940",
+    "instagram": null,
+    "meta_caption": "Isn't He beautiful Jesus | West Coast Revival\nMorning Devotional #138\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:14.499926+00:00"
+}

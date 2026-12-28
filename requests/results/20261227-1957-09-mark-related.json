@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "137W Keep me humble I'll stay mindful.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "137W Keep me humble I'll stay mindful.mp4",
+    "day": "2027-01-04",
+    "title": "Keep me humble I'll stay mindful | West Coast Revival",
+    "youtube_at": "2027-01-04T16:00:00-07:00",
+    "meta_at": "2027-01-04T12:00:00-07:00",
+    "youtube": "5SD6EcV-svQ",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=y8_SaOky5wE",
+    "meta": false,
+    "facebook": "1482074787466454",
+    "instagram": null,
+    "meta_caption": "Keep me humble I'll stay mindful | West Coast Revival\nMorning Devotional #137\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:12.551306+00:00"
+}

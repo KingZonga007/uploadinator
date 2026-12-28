@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "137W No greater joy can be.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "137W No greater joy can be.mp4",
+    "day": "2027-01-06",
+    "title": "No greater joy can be | West Coast Revival",
+    "youtube_at": "2027-01-06T18:00:00-07:00",
+    "meta_at": "2027-01-06T13:00:00-07:00",
+    "youtube": "617WNZbuD94",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=y8_SaOky5wE",
+    "meta": false,
+    "facebook": "1719069229660153",
+    "instagram": null,
+    "meta_caption": "No greater joy can be | West Coast Revival\nMorning Devotional #137\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:13.104055+00:00"
+}

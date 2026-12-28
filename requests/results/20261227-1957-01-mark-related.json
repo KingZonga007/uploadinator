@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "137W All that thrills my soul is Jesus.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "137W All that thrills my soul is Jesus.mp4",
+    "day": "2026-12-27",
+    "title": "All that thrills my soul is Jesus | West Coast Revival",
+    "youtube_at": "2026-12-27T20:20:00-07:00",
+    "meta_at": "2026-12-27T20:30:00-07:00",
+    "youtube": "CjQODdJ0O-M",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=y8_SaOky5wE",
+    "meta": false,
+    "facebook": "1173011558861278",
+    "instagram": null,
+    "meta_caption": "All that thrills my soul is Jesus | West Coast Revival\nMorning Devotional #137\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:10.299520+00:00"
+}

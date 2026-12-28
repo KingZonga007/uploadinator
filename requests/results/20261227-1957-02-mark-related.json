@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "138W Awaken our hearts to the Son of God.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "138W Awaken our hearts to the Son of God.mp4",
+    "day": "2026-12-28",
+    "title": "Awaken our hearts to the Son of God | West Coast Revival",
+    "youtube_at": "2026-12-28T16:00:00-07:00",
+    "meta_at": "2026-12-28T12:00:00-07:00",
+    "youtube": "_S_pf8P6Lf4",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=RfKJK67tSeI",
+    "meta": false,
+    "facebook": "1190638363516470",
+    "instagram": null,
+    "meta_caption": "Awaken our hearts to the Son of God | West Coast Revival\nMorning Devotional #138\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:10.579650+00:00"
+}

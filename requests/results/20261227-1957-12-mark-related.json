@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "138W My whole life long.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "138W My whole life long.mp4",
+    "day": "2027-01-07",
+    "title": "My whole life long | West Coast Revival",
+    "youtube_at": "2027-01-07T18:00:00-07:00",
+    "meta_at": "2027-01-07T11:30:00-07:00",
+    "youtube": "UZVOBt5LgYk",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=RfKJK67tSeI",
+    "meta": false,
+    "facebook": "1850621029521006",
+    "instagram": null,
+    "meta_caption": "My whole life long | West Coast Revival\nMorning Devotional #138\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:13.381270+00:00"
+}

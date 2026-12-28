@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "138W Lord renew my life.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "138W Lord renew my life.mp4",
+    "day": "2027-01-03",
+    "title": "Lord renew my life | West Coast Revival",
+    "youtube_at": "2027-01-03T16:00:00-07:00",
+    "meta_at": "2027-01-03T12:00:00-07:00",
+    "youtube": "jOrRmh326po",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=RfKJK67tSeI",
+    "meta": false,
+    "facebook": "3162696484087535",
+    "instagram": null,
+    "meta_caption": "Lord renew my life | West Coast Revival\nMorning Devotional #138\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:12.271567+00:00"
+}

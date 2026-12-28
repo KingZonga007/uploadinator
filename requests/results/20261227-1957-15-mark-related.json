@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "137W Show me Jesus as I ought to see Him.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "137W Show me Jesus as I ought to see Him.mp4",
+    "day": "2027-01-10",
+    "title": "Show me Jesus as I ought to see Him | West Coast Revival",
+    "youtube_at": "2027-01-10T16:00:00-07:00",
+    "meta_at": "2027-01-10T12:00:00-07:00",
+    "youtube": "ZhwV9cgk35w",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=y8_SaOky5wE",
+    "meta": false,
+    "facebook": "2176663262940370",
+    "instagram": null,
+    "meta_caption": "Show me Jesus as I ought to see Him | West Coast Revival\nMorning Devotional #137\n#WorshipMusic #ChristianWorship #PraiseAndWorship #BeholdOurGod #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:14.223883+00:00"
+}

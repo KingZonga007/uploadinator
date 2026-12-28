@@ -1,0 +1,25 @@
+{
+  "request": {
+    "command": "mark-related",
+    "file": "137E His power made perfect in weakness.mp4"
+  },
+  "ok": true,
+  "result": {
+    "file": "137E His power made perfect in weakness.mp4",
+    "day": "2026-12-29",
+    "title": "His power made perfect in weakness | 2 Corinthians 4:5-6 | West Coast Revival",
+    "youtube_at": "2026-12-29T18:00:00-07:00",
+    "meta_at": "2026-12-29T12:00:00-07:00",
+    "youtube": "Ylx5__VfcUg",
+    "playlist": true,
+    "related": true,
+    "related_to": "https://www.youtube.com/watch?v=y8_SaOky5wE",
+    "meta": false,
+    "facebook": "1170449915843815",
+    "instagram": null,
+    "meta_caption": "His power made perfect in weakness | 2 Corinthians 4:5-6 | West Coast Revival\nMorning Devotional #137\n#MorningDevotional #DailyEncouragement #WordOfGod #ChristianInspiration #shorts",
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-28T02:59:10.872435+00:00"
+}

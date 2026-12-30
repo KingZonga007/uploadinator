@@ -401,6 +401,12 @@ def cloud_request(path):
                      "fb_reels": len(data["facebook"]["reels"]),
                      "ig_media": len((data["instagram"] or {}).get("media", [])),
                      "metric_errors": len(data["errors"])}
+            elif cmd == "meta-shares":
+                from uploadinator import meta_engage as E
+                meta = _env_meta()
+                if meta is None:
+                    raise RuntimeError("Meta is not configured")
+                r, _ = E.share_probe(E.Graph(meta), meta.page_id, datetime.now(timezone.utc))
             elif cmd == "meta-token":
                 from uploadinator import meta_engage as E
                 info = E.token_info(E.Graph(_env_meta()))

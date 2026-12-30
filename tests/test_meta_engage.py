@@ -276,3 +276,28 @@ def test_page_token_from_user_token():
 def test_page_token_kept_when_already_a_page_token():
     assert E.resolve_page_token("p", "PAGE", http=Http({"error": {"message": "x"}}, 400)) == "PAGE"
     assert E.resolve_page_token("p", "PAGE", http=Http({"id": "p"})) == "PAGE"
+
+
+class ShareGraph:
+    """Canned Page posts and their public reshares."""
+
+    def pages(self, path, limit_pages=3, **params):
+        if path == f"{PAGE}/published_posts":
+            return [{"id": "p1", "shares": {"count": 3}}, {"id": "p2"}, {"id": "p3", "shares": {"count": 2}}]
+        if path == "p1/sharedposts":
+            return [{"from": {"id": "u1", "name": "Ann Lee"}}, {"from": {"id": "u1", "name": "Ann Lee"}}, {}]
+        if path == "p3/sharedposts":
+            raise RuntimeError("Meta API: (#10) not permitted")
+        return []
+
+
+def test_share_probe_counts_without_names():
+    r, people = E.share_probe(ShareGraph(), PAGE, now=NOW)
+    assert r["posts_with_shares"] == 2
+    assert r["shares_counted"] == 5
+    assert r["shares_returned"] == 3
+    assert r["shares_with_name"] == 2
+    assert r["unique_names"] == 1
+    assert r["errors"] == ["Meta API: (#10) not permitted"]
+    assert "Ann" not in str(r)
+    assert people == [{"id": "u1", "name": "Ann Lee", "posts": ["p1", "p1"]}]

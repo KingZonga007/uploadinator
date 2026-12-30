@@ -109,6 +109,38 @@ class Graph:
         return out
 
 
+# ---------- who shared (read only) ----------
+
+def share_probe(g: Graph, page_id: str, now: datetime, max_posts: int = 100) -> tuple[dict, list[dict]]:
+    """Public reshares of the past year's Page posts. The first value holds counts only and is safe
+    for the public repo and logs. The second holds names and must only go to a private file."""
+    since = int((now - timedelta(days=365)).timestamp())
+    posts = g.pages(f"{page_id}/published_posts", fields="id,created_time,shares", since=since,
+                    limit=100, limit_pages=20)
+    shared = sorted((p for p in posts if p.get("shares", {}).get("count")),
+                    key=lambda p: p["shares"]["count"], reverse=True)
+    people, returned, named, errors = {}, 0, 0, []
+    for p in shared[:max_posts]:
+        try:
+            items = g.pages(f"{p['id']}/sharedposts", fields="id,from{id,name},created_time,message,permalink_url",
+                            limit=100, limit_pages=10)
+        except RuntimeError as e:
+            if str(e) not in errors:
+                errors.append(str(e))
+            continue
+        for it in items:
+            returned += 1
+            who = it.get("from") or {}
+            if who.get("name") and who.get("id") != page_id:
+                named += 1
+                person = people.setdefault(who["id"], {"id": who["id"], "name": who["name"], "posts": []})
+                person["posts"].append(p["id"])
+    counts = {"posts_checked": len(posts), "posts_with_shares": len(shared),
+              "shares_counted": sum(p["shares"]["count"] for p in shared), "shares_returned": returned,
+              "shares_with_name": named, "unique_names": len(people), "errors": errors[:5]}
+    return counts, list(people.values())
+
+
 # ---------- reading comments ----------
 
 FB_FIELDS = ("id,message,created_time,from{id,name},can_reply_privately,user_likes,"

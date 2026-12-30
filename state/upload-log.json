@@ -625,14 +625,12 @@
     "youtube_video_id": "iSBdjMaEMaU",
     "playlist_done": true,
     "related_done": true,
-    "meta_done": false,
+    "meta_done": true,
     "fb_post_id": "1805779463836289",
-    "ig_post_id": null,
+    "ig_post_id": "17973363405208601",
     "fb_missed": false,
     "ig_missed": false,
-    "errors": [
-      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    ]
+    "errors": []
   },
   "137W Day after day I'll search to find You.mp4": {
     "file": "137W Day after day I'll search to find You.mp4",

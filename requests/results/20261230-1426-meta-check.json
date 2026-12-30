@@ -1,0 +1,39 @@
+{
+  "request": {
+    "command": "meta-check",
+    "comments": [
+      {
+        "platform": "facebook",
+        "id": "1842261131241375_2071766184210451"
+      },
+      {
+        "platform": "facebook",
+        "id": "1842261131241375_1936551950715826"
+      },
+      {
+        "platform": "facebook",
+        "id": "1842261131241375_1223624863723544"
+      }
+    ]
+  },
+  "ok": true,
+  "result": {
+    "checked": [
+      {
+        "id": "1842261131241375_2071766184210451",
+        "would_skip": "already answered"
+      },
+      {
+        "id": "1842261131241375_1936551950715826",
+        "would_skip": "already answered"
+      },
+      {
+        "id": "1842261131241375_1223624863723544",
+        "would_skip": "already answered"
+      }
+    ],
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-30T21:26:19.922091+00:00"
+}

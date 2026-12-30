@@ -386,6 +386,13 @@ def cloud_request(path):
                     r["marked_done"] = len(req["done"])
                 ok = not r["errors"]
                 req = {"command": cmd, "replies": len(req.get("replies", []))}  # keep reply text out of results
+            elif cmd == "meta-check":
+                from uploadinator import meta_engage as E
+                meta = _env_meta()
+                if meta is None:
+                    raise RuntimeError("Meta is not configured")
+                r = E.check(E.Graph(meta), meta.page_id, meta.ig, req.get("comments", []))
+                ok = not r["errors"]
             elif cmd == "meta-hide":
                 from uploadinator import meta_engage as E
                 r = E.hide(C.STATE, E.Graph(_env_meta()), req.get("comments", []))

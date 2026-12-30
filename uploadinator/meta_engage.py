@@ -331,6 +331,17 @@ def no_reply_reason(g: Graph, r: dict, page_id: str, ig_id: Optional[str]) -> Op
     return "already answered" if answered else None
 
 
+def check(g: Graph, page_id: str, ig_id: Optional[str], comments: list[dict]) -> dict:
+    """Read-only: what the one-reply check says for these comments right now. Posts and saves nothing."""
+    checked, errors = [], []
+    for c in comments:
+        try:
+            checked.append({"id": c["id"], "would_skip": no_reply_reason(g, c, page_id, ig_id)})
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{c.get('id')}: {e}")
+    return {"checked": checked, "errors": errors}
+
+
 def reply(folder: Path, g: Graph, page_id: str, replies: list[dict], now: Optional[datetime] = None,
           echo=print, ig_id: Optional[str] = None) -> dict:
     """Post Claude-written replies: one per comment, only on top-level comments. "force" answers a

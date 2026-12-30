@@ -338,3 +338,13 @@ def test_no_reply_when_the_thread_cannot_be_checked(tmp_path):
     g = ThreadGraph({"c1": RuntimeError("Meta API: rate limit")})
     r = E.reply(tmp_path, g, PAGE, [one("c1")], now=NOW, echo=lambda m: None)
     assert g.posts == [] and r["errors"] and "c1" not in E.load_state(tmp_path)["handled"]
+
+
+def test_check_reads_the_live_thread_and_posts_nothing(tmp_path):
+    g = ThreadGraph({"c1": {"comments": {"data": [{"from": {"id": PAGE}}]}}, "r1": {"parent": {"id": "c1"}},
+                     "c2": {}, "bad": RuntimeError("Meta API: nope")})
+    r = E.check(g, PAGE, IG, [{"platform": "facebook", "id": i} for i in ("c1", "r1", "c2", "bad")])
+    assert g.posts == [] and g.json_posts == []
+    assert r["checked"] == [{"id": "c1", "would_skip": "already answered"}, {"id": "r1", "would_skip": "it is a reply"},
+                            {"id": "c2", "would_skip": None}]
+    assert r["errors"] == ["bad: Meta API: nope"]

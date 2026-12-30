@@ -24,6 +24,8 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
   handled without a reply>"]}`. Add `"force": true` to a reply to answer a flagged comment.
   One reply per comment and never a reply to a reply: each comment is checked on Meta just before
   posting and skipped if it is a reply or WCR already answered it, even with `force`.
+- Read-only test of the one-reply check (posts nothing): `{"command": "meta-check", "comments":
+  [{"platform": "facebook", "id": "<comment id>"}]}`
 - Hide comments (reversible in Business Suite):
   `{"command": "meta-hide", "comments": [{"platform": "facebook", "id": "<comment id>"}]}`
 - Weekly Facebook/Instagram numbers and posts that tag WCR, read-only:

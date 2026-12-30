@@ -1,0 +1,17 @@
+{
+  "request": {
+    "command": "meta-reply",
+    "replies": 2
+  },
+  "ok": true,
+  "result": {
+    "replied": 2,
+    "skipped": [],
+    "errors": []
+  },
+  "log": [
+    "Replied on facebook 1842261131241375_1223624863723544",
+    "Replied on facebook 1842261131241375_29673085665641242"
+  ],
+  "finished_at": "2026-12-30T16:27:00.998383+00:00"
+}

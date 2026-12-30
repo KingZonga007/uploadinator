@@ -276,3 +276,65 @@ def test_page_token_from_user_token():
 def test_page_token_kept_when_already_a_page_token():
     assert E.resolve_page_token("p", "PAGE", http=Http({"error": {"message": "x"}}, 400)) == "PAGE"
     assert E.resolve_page_token("p", "PAGE", http=Http({"id": "p"})) == "PAGE"
+
+
+class ThreadGraph(FakeGraph):
+    """Serves the live view of a comment, read just before replying."""
+
+    def __init__(self, nodes, **kw):
+        super().__init__(**kw)
+        self.nodes = nodes
+
+    def get(self, path, **params):
+        node = self.nodes[path]
+        if isinstance(node, Exception):
+            raise node
+        return node
+
+
+def one(cid, platform="facebook", **extra):
+    return {"platform": platform, "id": cid, "message": f"Thank you, {cid}!", **extra}
+
+
+def test_never_replies_to_a_reply_even_when_forced(tmp_path):
+    seeded(tmp_path)
+    g = ThreadGraph({"r1": {"parent": {"id": "c1"}}, "r2": {"parent_id": "i1"}})
+    r = E.reply(tmp_path, g, PAGE, [one("r1", force=True, private="Chart link"), one("r2", "instagram")],
+                now=NOW, echo=lambda m: None, ig_id=IG)
+    assert g.posts == [] and g.json_posts == []
+    assert r["replied"] == 0 and r["skipped"] == ["r1", "r2"] and r["errors"] == []
+    assert {"r1", "r2"} <= set(E.load_state(tmp_path)["handled"])
+
+
+def test_only_one_reply_when_wcr_already_answered_even_when_forced(tmp_path):
+    seeded(tmp_path)
+    g = ThreadGraph({
+        "c1": {"comments": {"data": [{"from": {"id": "u9"}}, {"from": {"id": PAGE}}]}},
+        "i1": {"replies": {"data": [{"username": "westcoastrevival", "from": {"id": "other-id"}}]}},
+        IG: {"username": "westcoastrevival"},
+    })
+    r = E.reply(tmp_path, g, PAGE, [one("c1", force=True), one("i1", "instagram", force=True)],
+                now=NOW, echo=lambda m: None, ig_id=IG)
+    assert g.posts == [] and r["skipped"] == ["c1", "i1"]
+
+
+def test_others_answering_a_comment_does_not_block_our_one_reply(tmp_path):
+    seeded(tmp_path)
+    g = ThreadGraph({"c1": {"comments": {"data": [{"from": {"id": "u9"}}]}}})
+    r = E.reply(tmp_path, g, PAGE, [one("c1")], now=NOW, echo=lambda m: None)
+    assert r["replied"] == 1
+
+
+def test_same_comment_twice_in_one_batch_is_answered_once(tmp_path):
+    seeded(tmp_path)
+    g = FakeGraph()
+    twice = [one("c1", force=True), {**one("c1", force=True), "message": "And again"}]
+    r = E.reply(tmp_path, g, PAGE, twice, now=NOW, echo=lambda m: None)
+    assert r["replied"] == 1 and len(g.posts) == 1 and r["skipped"] == ["c1"]
+
+
+def test_no_reply_when_the_thread_cannot_be_checked(tmp_path):
+    seeded(tmp_path)
+    g = ThreadGraph({"c1": RuntimeError("Meta API: rate limit")})
+    r = E.reply(tmp_path, g, PAGE, [one("c1")], now=NOW, echo=lambda m: None)
+    assert g.posts == [] and r["errors"] and "c1" not in E.load_state(tmp_path)["handled"]

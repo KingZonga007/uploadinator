@@ -379,7 +379,8 @@ def cloud_request(path):
                 meta = _env_meta()
                 if meta is None:
                     raise RuntimeError("Meta is not configured")
-                r = E.reply(C.STATE, E.Graph(meta), meta.page_id, req.get("replies", []), echo=C.log)
+                r = E.reply(C.STATE, E.Graph(meta), meta.page_id, req.get("replies", []), echo=C.log,
+                            ig_id=meta.ig)
                 if req.get("done"):
                     E.flag_done(C.STATE, req["done"])
                     r["marked_done"] = len(req["done"])

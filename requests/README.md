@@ -22,6 +22,8 @@ Claude adds a JSON file here and pushes; the `command` workflow runs it and writ
   refused): `{"command": "meta-reply", "replies": [{"platform": "facebook", "id": "<comment id>",
   "message": "...", "author_key": "<from queue>", "private": "optional one DM"}], "done": ["<ids
   handled without a reply>"]}`. Add `"force": true` to a reply to answer a flagged comment.
+  One reply per comment and never a reply to a reply: each comment is checked on Meta just before
+  posting and skipped if it is a reply or WCR already answered it, even with `force`.
 - Hide comments (reversible in Business Suite):
   `{"command": "meta-hide", "comments": [{"platform": "facebook", "id": "<comment id>"}]}`
 - Weekly Facebook/Instagram numbers and posts that tag WCR, read-only:

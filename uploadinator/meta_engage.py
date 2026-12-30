@@ -309,9 +309,32 @@ def validate(replies: list[dict]) -> None:
         seen.add(m)
 
 
+def no_reply_reason(g: Graph, r: dict, page_id: str, ig_id: Optional[str]) -> Optional[str]:
+    """Ryan's rule: one reply per comment and never a reply to a reply. Read the comment as it is now,
+    so the rule holds whatever the request says."""
+    if r["platform"] == "facebook":
+        c = g.get(r["id"], fields="parent{id},comments.limit(100){from{id}}")
+        if c.get("parent"):
+            return "it is a reply"
+        answered = any((x.get("from") or {}).get("id") == page_id
+                       for x in (c.get("comments") or {}).get("data", []))
+    else:
+        c = g.get(r["id"], fields="parent_id,replies{username,from{id}}")
+        if c.get("parent_id"):
+            return "it is a reply"
+        answers = (c.get("replies") or {}).get("data", [])
+        answered = False
+        if answers and ig_id:  # WCR's own reply is recognised by account id or username
+            me = g.get(ig_id, fields="username").get("username")
+            answered = any((x.get("from") or {}).get("id") == ig_id or (me and x.get("username") == me)
+                           for x in answers)
+    return "already answered" if answered else None
+
+
 def reply(folder: Path, g: Graph, page_id: str, replies: list[dict], now: Optional[datetime] = None,
-          echo=print) -> dict:
-    """Post Claude-written replies. Skips comments already handled or answered."""
+          echo=print, ig_id: Optional[str] = None) -> dict:
+    """Post Claude-written replies: one per comment, only on top-level comments. "force" answers a
+    comment collect marked handled (a flagged one); it never allows a second reply."""
     validate(replies)
     folder = Path(folder)
     now = now or datetime.now(timezone.utc)
@@ -320,10 +343,16 @@ def reply(folder: Path, g: Graph, page_id: str, replies: list[dict], now: Option
     done, skipped, errors = [], [], []
     for r in replies:
         cid = r["id"]
-        if cid in handled and not r.get("force"):
+        if cid in done or (cid in handled and not r.get("force")):
             skipped.append(cid)
             continue
         try:
+            why = no_reply_reason(g, r, page_id, ig_id)
+            if why:
+                skipped.append(cid)
+                handled.add(cid)
+                echo(f"No reply on {r['platform']} {cid}: {why}")
+                continue
             if r.get("message"):
                 if r["platform"] == "facebook":
                     g.post(f"{cid}/comments", message=r["message"])

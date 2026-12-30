@@ -1,0 +1,17 @@
+{
+  "request": {
+    "command": "meta-shares"
+  },
+  "ok": true,
+  "result": {
+    "posts_checked": 397,
+    "posts_with_shares": 87,
+    "shares_counted": 592,
+    "shares_returned": 5,
+    "shares_with_name": 0,
+    "unique_names": 0,
+    "errors": []
+  },
+  "log": [],
+  "finished_at": "2026-12-30T20:10:08.246526+00:00"
+}

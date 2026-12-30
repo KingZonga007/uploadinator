@@ -630,7 +630,9 @@
     "ig_post_id": null,
     "fb_missed": false,
     "ig_missed": false,
-    "errors": []
+    "errors": [
+      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    ]
   },
   "137W Day after day I'll search to find You.mp4": {
     "file": "137W Day after day I'll search to find You.mp4",

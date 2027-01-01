@@ -673,14 +673,12 @@
     "youtube_video_id": "TPaeNlm1HgQ",
     "playlist_done": true,
     "related_done": true,
-    "meta_done": false,
+    "meta_done": true,
     "fb_post_id": "2185894572035957",
-    "ig_post_id": null,
+    "ig_post_id": "18123788407794864",
     "fb_missed": false,
     "ig_missed": false,
-    "errors": [
-      "instagram: Meta API: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    ]
+    "errors": []
   },
   "137W Jesus still my wandering heart.mp4": {
     "file": "137W Jesus still my wandering heart.mp4",

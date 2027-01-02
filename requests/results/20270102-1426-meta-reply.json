@@ -1,0 +1,15 @@
+{
+  "request": {
+    "command": "meta-reply",
+    "replies": 0
+  },
+  "ok": true,
+  "result": {
+    "replied": 0,
+    "skipped": [],
+    "errors": [],
+    "marked_done": 1
+  },
+  "log": [],
+  "finished_at": "2027-01-02T14:26:52.801243+00:00"
+}
